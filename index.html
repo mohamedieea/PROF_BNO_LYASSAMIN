@@ -9,85 +9,37 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body>
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h2>Connexion Requise</h2>
-    <input type="password" id="password-input" placeholder="Mot de passe">
-    <button onclick="checkPassword()">Entrer</button>
-</div>
-<script>
-function checkPassword() {
-    const password = document.getElementById('password-input').value;
-    if (password === '24121627') {
-        document.getElementById('login-overlay').style.display = 'none';
-    } else {
-        alert('Mot de passe incorrect');
-    }
-}
-</script>
+    <!-- Bloc de connexion -->
+    <div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h2>Connexion Requise</h2>
+        <input type="password" id="password-input" placeholder="Mot de passe">
+        <button onclick="checkPassword()">Entrer</button>
+    </div>
 
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h2>Connexion Requise</h2>
-    <input type="password" id="password-input" placeholder="Mot de passe">
-    <button onclick="checkPassword()">Entrer</button>
-</div>
-<script>
-function checkPassword() {
-    const password = document.getElementById('password-input').value;
-    if (password === '2412@#1627') {
-        document.getElementById('login-overlay').style.display = 'none';
-    } else {
-        alert('Mot de passe incorrect');
-    }
-}
-</script>
+    <script>
+    function checkPassword() {
+        const enteredPassword = document.getElementById('password-input').value;
+        console.log("Texte saisi :", enteredPassword);
 
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h2>Connexion Requise</h2>
-    <input type="password" id="password-input" placeholder="Mot de passe">
-    <button onclick="checkPassword()">Entrer</button>
-</div>
-<script>
-function checkPassword() {
-    const password = document.getElementById('password-input').value;
-    if (password === '2412@#1627') {
-        document.getElementById('login-overlay').style.display = 'none';
-    } else {
-        alert('Mot de passe incorrect');
+        if (enteredPassword === '2412@#1627') {
+            document.getElementById('login-overlay').style.display = 'none';
+            console.log("Accès autorisé");
+        } else {
+            alert('Mot de passe incorrect');
+            console.log("Accès refusé");
+        }
     }
-}
-</script>
+    </script>
 
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h2>Connexion Requise</h2>
-    <input type="password" id="password-input" placeholder="Mot de passe">
-    <button onclick="checkPassword()">Entrer</button>
-</div>
-<script>
-function checkPassword() {
-    const password = document.getElementById('password-input').value;
-    if (password === '2412@#1627') {
-        document.getElementById('login-overlay').style.display = 'none';
-    } else {
-        alert('Mot de passe incorrect');
-    }
-}
-</script>
 
-<div id="login-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h2>Connexion Requise</h2>
-    <input type="password" id="password-input" placeholder="Mot de passe">
-    <button onclick="checkPassword()">Entrer</button>
-</div>
-<script>
-function checkPassword() {
-    const password = document.getElementById('password-input').value;
-    if (password === 'VOTRE_MOT_DE_PASSE') {
-        document.getElementById('login-overlay').style.display = 'none';
-    } else {
-        alert('Mot de passe incorrect');
-    }
-}
-</script>
+
+
+
+
+
+
+
+
 
   <div class="app-container">
     <aside class="sidebar" id="sidebar">
