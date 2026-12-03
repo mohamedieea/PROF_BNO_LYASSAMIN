@@ -29,8 +29,6 @@ class AppController {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener(event, handler);
-    } else {
-      console.warn(`Élément introuvable dans le DOM : #${id}`);
     }
   }
 
