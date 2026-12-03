@@ -24,14 +24,16 @@ class AppController {
 
     this.init();
   }
-on(id, event, handler) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.addEventListener(event, handler);
-  } else {
-    console.warn(`Élément introuvable dans le DOM : #${id}`);
+
+  on(id, event, handler) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener(event, handler);
+    } else {
+      console.warn(`Élément introuvable dans le DOM : #${id}`);
+    }
   }
-}
+
   init() {
     this.bindNavigation();
     this.bindDashboardEvents();
@@ -125,14 +127,21 @@ on(id, event, handler) {
   }
 
   /* ==================== 1. DASHBOARD ==================== */
-this.on("mobile-menu-toggle", "click", () => {
-  document.getElementById("sidebar")?.classList.toggle("open");
-});
+  bindDashboardEvents() {
+    this.on("mobile-menu-toggle", "click", () => {
+      document.getElementById("sidebar")?.classList.toggle("open");
+    });
 
-this.on("btn-export-xlsx", "click", () => {
-  this.exportService.exportClasseurXlsx();
-  this.showToast("Classeur Excel (.xlsx) exporté avec succès.");
-});
+    this.on("btn-export-xlsx", "click", () => {
+      this.exportService.exportClasseurXlsx();
+      if (typeof this.showToast === "function") {
+        this.showToast("Classeur Excel (.xlsx) exporté avec succès.");
+      }
+    });
+
+    this.on("dash-class-select", "change", () => {
+      this.renderDashboardNotes();
+    });
 
     document.querySelectorAll("#view-dashboard .seg-btn[data-sem]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -143,7 +152,7 @@ this.on("btn-export-xlsx", "click", () => {
       });
     });
 
-    document.getElementById("btn-export-xlsx-dash").addEventListener("click", () => {
+    this.on("btn-export-xlsx-dash", "click", () => {
       this.exportService.exportClasseurXlsx();
     });
   }
@@ -172,10 +181,15 @@ this.on("btn-export-xlsx", "click", () => {
 
     const generalAvg = countMoy > 0 ? (sumMoy / countMoy).toFixed(2) : "0.00";
 
-    document.getElementById("kpi-classes-count").textContent = activeClasses;
-    document.getElementById("kpi-students-count").textContent = totalStudents;
-    document.getElementById("kpi-seances-count").textContent = totalSeances;
-    document.getElementById("kpi-general-avg").textContent = generalAvg;
+    const kpiClasses = document.getElementById("kpi-classes-count");
+    const kpiStudents = document.getElementById("kpi-students-count");
+    const kpiSeances = document.getElementById("kpi-seances-count");
+    const kpiAvg = document.getElementById("kpi-general-avg");
+
+    if (kpiClasses) kpiClasses.textContent = activeClasses;
+    if (kpiStudents) kpiStudents.textContent = totalStudents;
+    if (kpiSeances) kpiSeances.textContent = totalSeances;
+    if (kpiAvg) kpiAvg.textContent = generalAvg;
 
     const schoolEl = document.getElementById("dash-school-subtitle");
     if (schoolEl) {
@@ -184,11 +198,13 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderDashboardNotes() {
-    const cls = document.getElementById("dash-class-select").value;
-    const students = this.store.getClassStudents(cls);
+    const cls = document.getElementById("dash-class-select")?.value;
     const tbody = document.getElementById("dash-notes-tbody");
+    if (!tbody) return;
     tbody.innerHTML = "";
+    if (!cls) return;
 
+    const students = this.store.getClassStudents(cls);
     students.forEach((stu, idx) => {
       const notes = stu.notes?.[this.currentSem] || createEmptySemNotes();
       const moy = DataStore.computeMoyenne(notes, stu.bonus);
@@ -212,13 +228,15 @@ this.on("btn-export-xlsx", "click", () => {
 
   /* ==================== 2. CLASSES & ÉLÈVES ==================== */
   bindClassesEvents() {
-    document.getElementById("btn-open-add-student").addEventListener("click", () => {
-      document.getElementById("modal-add-student").classList.remove("hidden");
+    this.on("btn-open-add-student", "click", () => {
+      document.getElementById("modal-add-student")?.classList.remove("hidden");
     });
-    document.getElementById("btn-close-modal").addEventListener("click", () => {
-      document.getElementById("modal-add-student").classList.add("hidden");
+
+    this.on("btn-close-modal", "click", () => {
+      document.getElementById("modal-add-student")?.classList.add("hidden");
     });
-    document.getElementById("form-add-student").addEventListener("submit", (e) => {
+
+    this.on("form-add-student", "submit", (e) => {
       e.preventDefault();
       const targetClass = document.getElementById("classes-target-select").value;
       try {
@@ -229,22 +247,22 @@ this.on("btn-export-xlsx", "click", () => {
           groupe: document.getElementById("stu-groupe").value
         });
         e.target.reset();
-        document.getElementById("modal-add-student").classList.add("hidden");
+        document.getElementById("modal-add-student")?.classList.add("hidden");
         this.refreshAllViews();
       } catch (err) {
         alert(err.message);
       }
     });
 
-    document.getElementById("classes-target-select").addEventListener("change", () => {
+    this.on("classes-target-select", "change", () => {
       this.renderClassesStudentsTable();
     });
 
-    document.getElementById("btn-import-single-excel").addEventListener("click", () => {
-      document.getElementById("file-input-single-excel").click();
+    this.on("btn-import-single-excel", "click", () => {
+      document.getElementById("file-input-single-excel")?.click();
     });
 
-    document.getElementById("file-input-single-excel").addEventListener("change", async (e) => {
+    this.on("file-input-single-excel", "change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const targetClass = document.getElementById("classes-target-select").value;
@@ -259,11 +277,11 @@ this.on("btn-export-xlsx", "click", () => {
       }
     });
 
-    document.getElementById("btn-import-multi-excel").addEventListener("click", () => {
-      document.getElementById("file-input-multi-excel").click();
+    this.on("btn-import-multi-excel", "click", () => {
+      document.getElementById("file-input-multi-excel")?.click();
     });
 
-    document.getElementById("file-input-multi-excel").addEventListener("change", async (e) => {
+    this.on("file-input-multi-excel", "change", async (e) => {
       const files = Array.from(e.target.files);
       if (files.length === 0) return;
       try {
@@ -277,7 +295,7 @@ this.on("btn-export-xlsx", "click", () => {
       }
     });
 
-    document.getElementById("btn-clear-class-students").addEventListener("click", () => {
+    this.on("btn-clear-class-students", "click", () => {
       const targetClass = document.getElementById("classes-target-select").value;
       if (confirm(`Voulez-vous vraiment vider tous les élèves de la classe ${targetClass} ?`)) {
         this.store.clearClassStudents(targetClass);
@@ -289,7 +307,8 @@ this.on("btn-export-xlsx", "click", () => {
   renderClassesView() {
     const grid = document.getElementById("classes-cards-grid");
     const classes = this.classesService.getClasses();
-    const activeClass = document.getElementById("classes-target-select").value;
+    const activeClass = document.getElementById("classes-target-select")?.value;
+    if (!grid) return;
     grid.innerHTML = "";
 
     classes.forEach((cls) => {
@@ -301,7 +320,8 @@ this.on("btn-export-xlsx", "click", () => {
         <div class="class-mini-count">${count} élève(s)</div>
       `;
       card.addEventListener("click", () => {
-        document.getElementById("classes-target-select").value = cls;
+        const sel = document.getElementById("classes-target-select");
+        if (sel) sel.value = cls;
         this.renderClassesView();
         this.renderClassesStudentsTable();
       });
@@ -312,11 +332,13 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderClassesStudentsTable() {
-    const targetClass = document.getElementById("classes-target-select").value;
-    const students = this.store.getClassStudents(targetClass);
+    const targetClass = document.getElementById("classes-target-select")?.value;
     const tbody = document.getElementById("classes-students-tbody");
+    if (!tbody) return;
     tbody.innerHTML = "";
+    if (!targetClass) return;
 
+    const students = this.store.getClassStudents(targetClass);
     students.forEach((stu, idx) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -342,7 +364,7 @@ this.on("btn-export-xlsx", "click", () => {
 
   /* ==================== 3. SAISIE DES NOTES ==================== */
   bindNotesEvents() {
-    document.getElementById("notes-class-select").addEventListener("change", () => {
+    this.on("notes-class-select", "change", () => {
       this.renderSaisieNotes();
     });
 
@@ -364,7 +386,7 @@ this.on("btn-export-xlsx", "click", () => {
       });
     });
 
-    document.getElementById("btn-save-notes").addEventListener("click", () => {
+    this.on("btn-save-notes", "click", () => {
       this.saveNotesFromInputs();
       alert("Notes enregistrées avec succès.");
       this.renderDashboardKPIs();
@@ -374,11 +396,13 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderSaisieNotes() {
-    const cls = document.getElementById("notes-class-select").value;
-    const students = this.store.getClassStudents(cls);
+    const cls = document.getElementById("notes-class-select")?.value;
     const tbody = document.getElementById("saisie-notes-tbody");
+    if (!tbody) return;
     tbody.innerHTML = "";
+    if (!cls) return;
 
+    const students = this.store.getClassStudents(cls);
     students.forEach((stu, idx) => {
       const notes = stu.notes?.[this.currentSem] || createEmptySemNotes();
       const moy = DataStore.computeMoyenne(notes, stu.bonus);
@@ -409,7 +433,8 @@ this.on("btn-export-xlsx", "click", () => {
           this.saveNotesFromInputs(false);
           const updatedStu = students.find((s) => s.matricule === stu.matricule);
           const newMoy = DataStore.computeMoyenne(updatedStu.notes[this.currentSem], updatedStu.bonus);
-          document.getElementById(`moy-${stu.matricule}`).textContent = newMoy !== null ? newMoy.toFixed(2) : "-";
+          const moyEl = document.getElementById(`moy-${stu.matricule}`);
+          if (moyEl) moyEl.textContent = newMoy !== null ? newMoy.toFixed(2) : "-";
         });
 
         inp.addEventListener("keydown", (e) => {
@@ -433,7 +458,8 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   saveNotesFromInputs(shouldPersist = true) {
-    const cls = document.getElementById("notes-class-select").value;
+    const cls = document.getElementById("notes-class-select")?.value;
+    if (!cls) return;
     const students = this.store.getClassStudents(cls);
     const inputs = document.querySelectorAll("#saisie-notes-tbody input.note-input");
 
@@ -470,21 +496,21 @@ this.on("btn-export-xlsx", "click", () => {
   /* ==================== 4. CAHIER DE TEXTE & ABSENCES ==================== */
   bindCahierEvents() {
     const dateInput = document.getElementById("cahier-date");
-    if (!dateInput.value) {
+    if (dateInput && !dateInput.value) {
       dateInput.value = new Date().toISOString().slice(0, 10);
     }
 
-    document.getElementById("cahier-class-select").addEventListener("change", () => {
+    this.on("cahier-class-select", "change", () => {
       this.selectedCahierStudentNums.clear();
       this.lastSelectedCahierNum = null;
       this.renderCahierView();
     });
 
-    dateInput.addEventListener("change", () => {
+    this.on("cahier-date", "change", () => {
       this.renderCahierView();
     });
 
-    document.getElementById("btn-select-all-absent").addEventListener("click", () => {
+    this.on("btn-select-all-absent", "click", () => {
       const cls = document.getElementById("cahier-class-select").value;
       const students = this.store.getClassStudents(cls);
       this.selectedCahierStudentNums.clear();
@@ -492,13 +518,13 @@ this.on("btn-export-xlsx", "click", () => {
       this.renderCahierStudentsGrid();
     });
 
-    document.getElementById("btn-clear-absent-selection").addEventListener("click", () => {
+    this.on("btn-clear-absent-selection", "click", () => {
       this.selectedCahierStudentNums.clear();
       this.lastSelectedCahierNum = null;
       this.renderCahierStudentsGrid();
     });
 
-    document.getElementById("btn-apply-bonus-selected").addEventListener("click", () => {
+    this.on("btn-apply-bonus-selected", "click", () => {
       const cls = document.getElementById("cahier-class-select").value;
       const bonusDelta = parseFloat(document.getElementById("cahier-bonus-delta").value) || 0.5;
       if (this.selectedCahierStudentNums.size === 0) {
@@ -513,7 +539,7 @@ this.on("btn-export-xlsx", "click", () => {
       this.renderSaisieNotes();
     });
 
-    document.getElementById("btn-validate-seance").addEventListener("click", () => {
+    this.on("btn-validate-seance", "click", () => {
       const cls = document.getElementById("cahier-class-select").value;
       const date = document.getElementById("cahier-date").value;
       const semestre = document.getElementById("cahier-semestre").value;
@@ -549,7 +575,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert("Séance enregistrée et absences synchronisées.");
     });
 
-    document.getElementById("btn-export-xlsx-cahier").addEventListener("click", () => {
+    this.on("btn-export-xlsx-cahier", "click", () => {
       this.exportService.exportClasseurXlsx();
     });
   }
@@ -560,12 +586,14 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderCahierStudentsGrid() {
-    const cls = document.getElementById("cahier-class-select").value;
-    const date = document.getElementById("cahier-date").value;
-    const students = this.store.getClassStudents(cls);
+    const cls = document.getElementById("cahier-class-select")?.value;
+    const date = document.getElementById("cahier-date")?.value;
     const grid = document.getElementById("cahier-students-grid");
+    if (!grid) return;
     grid.innerHTML = "";
+    if (!cls) return;
 
+    const students = this.store.getClassStudents(cls);
     students.forEach((stu, idx) => {
       const num = idx + 1;
       const isSelected = this.selectedCahierStudentNums.has(num);
@@ -602,11 +630,13 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderCahierHistoryList() {
-    const cls = document.getElementById("cahier-class-select").value;
+    const cls = document.getElementById("cahier-class-select")?.value;
     const container = document.getElementById("cahier-history-list");
-    const list = this.store.state.cahier_journal.filter((s) => s.classe === cls);
+    if (!container) return;
     container.innerHTML = "";
+    if (!cls) return;
 
+    const list = this.store.state.cahier_journal.filter((s) => s.classe === cls);
     if (list.length === 0) {
       container.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem;">Aucune séance enregistrée pour ${cls}.</div>`;
       return;
@@ -641,7 +671,7 @@ this.on("btn-export-xlsx", "click", () => {
 
   /* ==================== 5. SUIVI TP & POSTES ==================== */
   bindTpEvents() {
-    document.getElementById("tp-class-select").addEventListener("change", () => {
+    this.on("tp-class-select", "change", () => {
       this.selectedTpStudentMatricule = null;
       this.swapFirstStudent = null;
       this.renderTpView();
@@ -674,16 +704,18 @@ this.on("btn-export-xlsx", "click", () => {
       });
     });
 
-    document.getElementById("btn-swap-mode").addEventListener("click", () => {
+    this.on("btn-swap-mode", "click", () => {
       this.swapModeActive = !this.swapModeActive;
       this.swapFirstStudent = null;
       const btn = document.getElementById("btn-swap-mode");
-      btn.classList.toggle("active", this.swapModeActive);
-      btn.textContent = this.swapModeActive ? "Échanger places (Actif)" : "Échanger places";
+      if (btn) {
+        btn.classList.toggle("active", this.swapModeActive);
+        btn.textContent = this.swapModeActive ? "Échanger places (Actif)" : "Échanger places";
+      }
       this.renderTpView();
     });
 
-    document.getElementById("btn-group-g1").addEventListener("click", () => {
+    this.on("btn-group-g1", "click", () => {
       const cls = document.getElementById("tp-class-select").value;
       const n = this.classesService.regrouperPostes(cls, "G1");
       this.store.save();
@@ -692,7 +724,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert(`Groupe G1 affecté sur ${n} poste(s) (Haut).`);
     });
 
-    document.getElementById("btn-group-g2").addEventListener("click", () => {
+    this.on("btn-group-g2", "click", () => {
       const cls = document.getElementById("tp-class-select").value;
       const n = this.classesService.regrouperPostes(cls, "G2");
       this.store.save();
@@ -701,7 +733,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert(`Groupe G2 affecté sur ${n} poste(s) (Bas).`);
     });
 
-    document.getElementById("btn-reset-postes").addEventListener("click", () => {
+    this.on("btn-reset-postes", "click", () => {
       const cls = document.getElementById("tp-class-select").value;
       this.classesService.regrouperPostes(cls, "ALL");
       this.store.save();
@@ -710,7 +742,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert("Répartition initiale des postes restaurée.");
     });
 
-    document.getElementById("btn-tp-bonus").addEventListener("click", () => {
+    this.on("btn-tp-bonus", "click", () => {
       if (!this.selectedTpStudentMatricule) {
         alert("Cliquez d'abord sur un élève dans la salle TP.");
         return;
@@ -727,7 +759,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert(`Bonus +0.5 ajouté à ${stu.nom} (Total bonus : +${stu.bonus}).`);
     });
 
-    document.getElementById("btn-tp-absent").addEventListener("click", () => {
+    this.on("btn-tp-absent", "click", () => {
       if (!this.selectedTpStudentMatricule) {
         alert("Cliquez d'abord sur un élève dans la salle TP.");
         return;
@@ -742,7 +774,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert(`Absence du ${today} enregistrée pour ${students[idx].nom}.`);
     });
 
-    document.getElementById("btn-tp-save").addEventListener("click", () => {
+    this.on("btn-tp-save", "click", () => {
       const code = prompt("Entrez le code de validation pour enregistrer les notes TP :");
       if (code === null) return;
       if (code.trim() !== "1234") {
@@ -779,11 +811,13 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   renderTpView() {
-    const cls = document.getElementById("tp-class-select").value;
-    const allStudents = this.store.getClassStudents(cls);
+    const cls = document.getElementById("tp-class-select")?.value;
     const container = document.getElementById("tp-room-container");
+    if (!container) return;
     container.innerHTML = "";
+    if (!cls) return;
 
+    const allStudents = this.store.getClassStudents(cls);
     const postMap = new Map();
     allStudents.forEach((stu, idx) => {
       const pCode = stu.poste || `P${Math.floor(idx / 2) + 1}`;
@@ -953,7 +987,7 @@ this.on("btn-export-xlsx", "click", () => {
 
   /* ==================== 6. STATISTIQUES & IMPRESSION ==================== */
   bindStatsEvents() {
-    document.getElementById("stats-class-select").addEventListener("change", () => {
+    this.on("stats-class-select", "change", () => {
       this.renderStats();
     });
 
@@ -966,27 +1000,37 @@ this.on("btn-export-xlsx", "click", () => {
       });
     });
 
-    document.getElementById("btn-print-stats").addEventListener("click", () => {
+    this.on("btn-print-stats", "click", () => {
       window.print();
     });
 
-    document.getElementById("btn-export-xlsx-stats").addEventListener("click", () => {
+    this.on("btn-export-xlsx-stats", "click", () => {
       this.exportService.exportClasseurXlsx();
     });
   }
 
   renderStats() {
-    const cls = document.getElementById("stats-class-select").value;
+    const cls = document.getElementById("stats-class-select")?.value;
+    const barsContainer = document.getElementById("stats-bars-container");
+    if (!barsContainer) return;
+    barsContainer.innerHTML = "";
+    if (!cls) return;
+
     const students = this.store.getClassStudents(cls);
     const moyennes = students
       .map((s) => DataStore.computeMoyenne(s.notes?.[this.currentStatsSem], s.bonus))
       .filter((m) => m !== null);
 
-    document.getElementById("stat-effectif").textContent = moyennes.length;
+    const effEl = document.getElementById("stat-effectif");
+    const moyEl = document.getElementById("stat-moyenne");
+    const minMaxEl = document.getElementById("stat-minmax");
+    const tauxEl = document.getElementById("stat-taux");
+
+    if (effEl) effEl.textContent = moyennes.length;
     if (moyennes.length === 0) {
-      document.getElementById("stat-moyenne").textContent = "0.00";
-      document.getElementById("stat-minmax").textContent = "- / -";
-      document.getElementById("stat-taux").textContent = "0%";
+      if (moyEl) moyEl.textContent = "0.00";
+      if (minMaxEl) minMaxEl.textContent = "- / -";
+      if (tauxEl) tauxEl.textContent = "0%";
     } else {
       const avg = moyennes.reduce((a, b) => a + b, 0) / moyennes.length;
       const minVal = Math.min(...moyennes);
@@ -994,9 +1038,9 @@ this.on("btn-export-xlsx", "click", () => {
       const admis = moyennes.filter((m) => m >= 10).length;
       const taux = Math.round((admis / moyennes.length) * 100);
 
-      document.getElementById("stat-moyenne").textContent = avg.toFixed(2);
-      document.getElementById("stat-minmax").textContent = `${minVal.toFixed(2)} / ${maxVal.toFixed(2)}`;
-      document.getElementById("stat-taux").textContent = `${taux}%`;
+      if (moyEl) moyEl.textContent = avg.toFixed(2);
+      if (minMaxEl) minMaxEl.textContent = `${minVal.toFixed(2)} / ${maxVal.toFixed(2)}`;
+      if (tauxEl) tauxEl.textContent = `${taux}%`;
     }
 
     const tiers = [
@@ -1007,8 +1051,6 @@ this.on("btn-export-xlsx", "click", () => {
     ];
 
     const maxCount = Math.max(1, ...tiers.map((t) => t.count));
-    const barsContainer = document.getElementById("stats-bars-container");
-    barsContainer.innerHTML = "";
 
     tiers.forEach((t) => {
       const pct = Math.round((t.count / maxCount) * 100);
@@ -1027,12 +1069,12 @@ this.on("btn-export-xlsx", "click", () => {
 
   /* ==================== 7. PARAMÈTRES & SAUVEGARDE ==================== */
   bindSettingsEvents() {
-    document.getElementById("cfg-nb-classes").addEventListener("change", (e) => {
+    this.on("cfg-nb-classes", "change", (e) => {
       const count = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
       this.renderClassesInputsGrid(count);
     });
 
-    document.getElementById("form-settings").addEventListener("submit", (e) => {
+    this.on("form-settings", "submit", (e) => {
       e.preventDefault();
       const classInputs = Array.from(document.querySelectorAll("#py-classes-inputs-grid .py-class-name-field"));
       const classes = classInputs.map((inp, idx) => inp.value.trim() || `TCSF-${idx + 1}`);
@@ -1050,15 +1092,15 @@ this.on("btn-export-xlsx", "click", () => {
       alert("Paramètres enregistrés avec succès.");
     });
 
-    document.getElementById("dict-filter-module").addEventListener("change", () => {
+    this.on("dict-filter-module", "change", () => {
       this.populateDictionaryEditorSelect();
     });
 
-    document.getElementById("dict-select-seance").addEventListener("change", () => {
+    this.on("dict-select-seance", "change", () => {
       this.loadSelectedDictionaryItem();
     });
 
-    document.getElementById("btn-save-dict-item").addEventListener("click", () => {
+    this.on("btn-save-dict-item", "click", () => {
       const id = document.getElementById("dict-select-seance").value;
       const titre = document.getElementById("dict-titre-input").value.trim();
       const contenu = document.getElementById("dict-contenu-textarea").value.trim();
@@ -1072,7 +1114,7 @@ this.on("btn-export-xlsx", "click", () => {
       }
     });
 
-    document.getElementById("btn-add-dict-item").addEventListener("click", () => {
+    this.on("btn-add-dict-item", "click", () => {
       const modSel = document.getElementById("dict-filter-module").value;
       const moduleCode = modSel === "ALL" ? "M1" : modSel;
       const titre = document.getElementById("dict-titre-input").value.trim() || "Nouvelle séance";
@@ -1089,7 +1131,7 @@ this.on("btn-export-xlsx", "click", () => {
       alert("Nouvelle séance ajoutée au dictionnaire.");
     });
 
-    document.getElementById("btn-export-json").addEventListener("click", () => {
+    this.on("btn-export-json", "click", () => {
       const blob = new Blob([JSON.stringify(this.store.state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1099,11 +1141,11 @@ this.on("btn-export-xlsx", "click", () => {
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("btn-import-json").addEventListener("click", () => {
-      document.getElementById("file-input-json").click();
+    this.on("btn-import-json", "click", () => {
+      document.getElementById("file-input-json")?.click();
     });
 
-    document.getElementById("file-input-json").addEventListener("change", (e) => {
+    this.on("file-input-json", "change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1121,7 +1163,7 @@ this.on("btn-export-xlsx", "click", () => {
       e.target.value = "";
     });
 
-    document.getElementById("btn-reset-all").addEventListener("click", () => {
+    this.on("btn-reset-all", "click", () => {
       if (confirm("Réinitialiser toutes les données de l'application ?")) {
         this.store.resetAll();
         this.refreshAllViews();
@@ -1132,12 +1174,19 @@ this.on("btn-export-xlsx", "click", () => {
 
   renderSettingsView() {
     const cfg = this.appConfigService.getConfig();
-    document.getElementById("cfg-etablissement").value = cfg.etablissement || "";
-    document.getElementById("cfg-matiere").value = cfg.matiere || "";
-    document.getElementById("cfg-professeur").value = cfg.professeur || "";
-    document.getElementById("cfg-annee").value = cfg.annee_scolaire || "";
+    const etab = document.getElementById("cfg-etablissement");
+    const mat = document.getElementById("cfg-matiere");
+    const prof = document.getElementById("cfg-professeur");
+    const ann = document.getElementById("cfg-annee");
+    const nbEl = document.getElementById("cfg-nb-classes");
+
+    if (etab) etab.value = cfg.etablissement || "";
+    if (mat) mat.value = cfg.matiere || "";
+    if (prof) prof.value = cfg.professeur || "";
+    if (ann) ann.value = cfg.annee_scolaire || "";
+
     const nbClasses = cfg.classes?.length || cfg.nb_classes || 6;
-    document.getElementById("cfg-nb-classes").value = nbClasses;
+    if (nbEl) nbEl.value = nbClasses;
     this.renderClassesInputsGrid(nbClasses, cfg.classes);
     this.populateDictionaryEditorSelect();
   }
@@ -1145,6 +1194,7 @@ this.on("btn-export-xlsx", "click", () => {
   renderClassesInputsGrid(count, existingClasses = null) {
     const cfgClasses = existingClasses || this.appConfigService.getConfig().classes;
     const container = document.getElementById("py-classes-inputs-grid");
+    if (!container) return;
     let html = "";
     for (let i = 0; i < count; i++) {
       const val = cfgClasses[i] || `TCSF-${i + 1}`;
@@ -1159,8 +1209,9 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   populateDictionaryEditorSelect(selectedId = null) {
-    const mod = document.getElementById("dict-filter-module").value;
+    const mod = document.getElementById("dict-filter-module")?.value || "ALL";
     const sel = document.getElementById("dict-select-seance");
+    if (!sel) return;
     const list = mod === "ALL"
       ? this.store.state.dictionnaire_seances
       : this.store.state.dictionnaire_seances.filter((s) => s.module === mod);
@@ -1178,10 +1229,12 @@ this.on("btn-export-xlsx", "click", () => {
   }
 
   loadSelectedDictionaryItem() {
-    const id = document.getElementById("dict-select-seance").value;
+    const id = document.getElementById("dict-select-seance")?.value;
     const item = this.store.state.dictionnaire_seances.find((s) => s.id === id);
-    document.getElementById("dict-titre-input").value = item ? item.titre : "";
-    document.getElementById("dict-contenu-textarea").value = item ? item.contenu : "";
+    const titreInp = document.getElementById("dict-titre-input");
+    const contArea = document.getElementById("dict-contenu-textarea");
+    if (titreInp) titreInp.value = item ? item.titre : "";
+    if (contArea) contArea.value = item ? item.contenu : "";
   }
 }
 
@@ -1191,7 +1244,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     await initSupabaseSync(window.app.store);
   }
 });
-
 
 /* ==================== MODULE AUTONOME SCANNER DOCUMENT (OCR) ==================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -1340,7 +1392,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (window.app.store) window.app.store.save();
-      if (typeof window.app.refreshAllViews === "function") {window.app.refreshAllViews();}
+      if (typeof window.app.refreshAllViews === "function") {
+        window.app.refreshAllViews();
+      }
       modal.classList.add("hidden");
       modal.style.display = "none";
       alert(`${updated} note(s) injectée(s) dans ${cls} (${sem}).`);
