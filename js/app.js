@@ -735,7 +735,6 @@ class AppController {
       }
 
       const cls = document.getElementById("tp-classe")?.value;
-      const students = this.store.getClassStudents(cls);
       const semKey = String(this.currentTpSem).startsWith("S") ? this.currentTpSem : `S${this.currentTpSem}`;
 
       this.store.save();
