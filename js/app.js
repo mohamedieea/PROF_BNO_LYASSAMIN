@@ -125,10 +125,14 @@ on(id, event, handler) {
   }
 
   /* ==================== 1. DASHBOARD ==================== */
-  bindDashboardEvents() {
-    document.getElementById("dash-class-select").addEventListener("change", () => {
-      this.renderDashboardNotes();
-    });
+this.on("mobile-menu-toggle", "click", () => {
+  document.getElementById("sidebar")?.classList.toggle("open");
+});
+
+this.on("btn-export-xlsx", "click", () => {
+  this.exportService.exportClasseurXlsx();
+  this.showToast("Classeur Excel (.xlsx) exporté avec succès.");
+});
 
     document.querySelectorAll("#view-dashboard .seg-btn[data-sem]").forEach((btn) => {
       btn.addEventListener("click", () => {
