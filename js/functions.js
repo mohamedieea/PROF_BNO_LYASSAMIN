@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://uwzryqtjxogtrzvepshf.supabase.co";
-const SUPABASE_ANON_KEY = "VOTRE_CLE_ANON_SUPABASE";
+const SUPABASE_ANON_KEY = "sb_publishable_CxN6Z3CgYYLRbwxkTgpX1Q_bvE5C6su";
 const SUPABASE_TABLE = "gestion_notes_state";
 const SUPABASE_DOC_ID = "default_state";
 
