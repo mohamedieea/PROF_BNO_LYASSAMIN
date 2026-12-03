@@ -125,8 +125,7 @@ class AppController {
       }
     });
   }
-
-  /* ==================== 1. DASHBOARD ==================== */
+/* ==================== 1. DASHBOARD ==================== */
   bindDashboardEvents() {
     this.on("mobile-menu-toggle", "click", () => {
       document.getElementById("sidebar")?.classList.toggle("open");
@@ -156,7 +155,6 @@ class AppController {
       this.exportService.exportClasseurXlsx();
     });
   }
-
   renderDashboardKPIs() {
     const cfg = this.appConfigService.getConfig();
     const activeClasses = this.classesService.getActiveClassesCount();
