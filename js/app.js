@@ -24,7 +24,14 @@ class AppController {
 
     this.init();
   }
-
+on(id, event, handler) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener(event, handler);
+  } else {
+    console.warn(`Élément introuvable dans le DOM : #${id}`);
+  }
+}
   init() {
     this.bindNavigation();
     this.bindDashboardEvents();
@@ -1329,7 +1336,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (window.app.store) window.app.store.save();
-      if (window.app.refreshAllUI) window.app.refreshAllUI();
+      if (typeof window.app.refreshAllViews === "function") {window.app.refreshAllViews();}
       modal.classList.add("hidden");
       modal.style.display = "none";
       alert(`${updated} note(s) injectée(s) dans ${cls} (${sem}).`);
