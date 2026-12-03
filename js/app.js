@@ -16,7 +16,7 @@ class AppController {
     this.swapFirstStudent = null;
 
     this.currentSem = "S1";
-    this.currentTpSem = "S1";
+    this.currentTpSem = "1";
     this.currentTpCol = "cc3";
     this.currentTpGroup = "ALL";
     this.currentNoteCol = "cc1";
@@ -32,6 +32,17 @@ class AppController {
     } else {
       console.warn(`Élément introuvable dans le DOM : #${id}`);
     }
+  }
+
+  showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 3000);
   }
 
   init() {
@@ -61,35 +72,35 @@ class AppController {
 
   /* ==================== NAVIGATION ==================== */
   bindNavigation() {
-    const navButtons = document.querySelectorAll(".nav-btn");
+    const navButtons = document.querySelectorAll(".nav-btn[data-tab]");
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const targetView = btn.dataset.view;
+        const targetTab = btn.dataset.tab;
         navButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
-        document.querySelectorAll(".view-section").forEach((sec) => {
+        document.querySelectorAll(".tab-panel").forEach((sec) => {
           sec.classList.remove("active");
         });
-        const activeSec = document.getElementById(`view-${targetView}`);
+        const activeSec = document.getElementById(`tab-${targetTab}`);
         if (activeSec) {
           activeSec.classList.add("active");
         }
 
-        if (targetView === "dashboard") {
+        if (targetTab === "dashboard") {
           this.renderDashboardKPIs();
           this.renderDashboardNotes();
-        } else if (targetView === "classes") {
+        } else if (targetTab === "classes") {
           this.renderClassesView();
-        } else if (targetView === "notes") {
+        } else if (targetTab === "notes") {
           this.renderSaisieNotes();
-        } else if (targetView === "cahier") {
+        } else if (targetTab === "cahier") {
           this.renderCahierView();
-        } else if (targetView === "tp") {
+        } else if (targetTab === "tp") {
           this.renderTpView();
-        } else if (targetView === "stats") {
+        } else if (targetTab === "stats") {
           this.renderStats();
-        } else if (targetView === "settings") {
+        } else if (targetTab === "params") {
           this.renderSettingsView();
         }
       });
@@ -102,8 +113,8 @@ class AppController {
       "dash-class-select",
       "classes-target-select",
       "notes-class-select",
-      "cahier-class-select",
-      "tp-class-select",
+      "cahier-classe",
+      "tp-classe",
       "stats-class-select"
     ];
 
@@ -125,7 +136,8 @@ class AppController {
       }
     });
   }
-/* ==================== 1. DASHBOARD ==================== */
+
+  /* ==================== 1. DASHBOARD ==================== */
   bindDashboardEvents() {
     this.on("mobile-menu-toggle", "click", () => {
       document.getElementById("sidebar")?.classList.toggle("open");
@@ -133,18 +145,27 @@ class AppController {
 
     this.on("btn-export-xlsx", "click", () => {
       this.exportService.exportClasseurXlsx();
-      if (typeof this.showToast === "function") {
-        this.showToast("Classeur Excel (.xlsx) exporté avec succès.");
-      }
+      this.showToast("Classeur Excel (.xlsx) exporté avec succès.");
     });
 
     this.on("dash-class-select", "change", () => {
       this.renderDashboardNotes();
     });
 
-    document.querySelectorAll("#view-dashboard .seg-btn[data-sem]").forEach((btn) => {
+    this.on("dash-semester-select", "change", (e) => {
+      this.currentSem = e.target.value || "S1";
+      this.renderDashboardNotes();
+    });
+
+    this.on("dash-btn-afficher", "click", () => {
+      const semSel = document.getElementById("dash-semester-select");
+      if (semSel) this.currentSem = semSel.value || "S1";
+      this.renderDashboardNotes();
+    });
+
+    document.querySelectorAll("#tab-dashboard .seg-btn[data-sem]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-dashboard .seg-btn[data-sem]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#tab-dashboard .seg-btn[data-sem]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         this.currentSem = btn.dataset.sem;
         this.renderDashboardNotes();
@@ -155,11 +176,12 @@ class AppController {
       this.exportService.exportClasseurXlsx();
     });
   }
+
   renderDashboardKPIs() {
     const cfg = this.appConfigService.getConfig();
     const activeClasses = this.classesService.getActiveClassesCount();
     const totalStudents = this.classesService.getTotalStudentsCount();
-    const totalSeances = this.store.state.cahier_journal.length;
+    const totalSeances = (this.store.state?.cahier_journal || []).length;
 
     let sumMoy = 0;
     let countMoy = 0;
@@ -189,9 +211,9 @@ class AppController {
     if (kpiSeances) kpiSeances.textContent = totalSeances;
     if (kpiAvg) kpiAvg.textContent = generalAvg;
 
-    const schoolEl = document.getElementById("dash-school-subtitle");
-    if (schoolEl) {
-      schoolEl.textContent = `${cfg.etablissement} — ${cfg.matiere} — ${cfg.professeur} (${cfg.annee_scolaire})`;
+    const dashSub = document.getElementById("dash-subtitle");
+    if (dashSub) {
+      dashSub.textContent = `${cfg.etablissement} | ${cfg.matiere} | Prof : ${cfg.professeur} (${cfg.annee_scolaire})`;
     }
   }
 
@@ -200,9 +222,18 @@ class AppController {
     const tbody = document.getElementById("dash-notes-tbody");
     if (!tbody) return;
     tbody.innerHTML = "";
-    if (!cls) return;
+
+    if (!cls) {
+      tbody.innerHTML = `<tr><td colspan="10" class="empty-row">Importez une classe puis cliquez sur « Afficher ».</td></tr>`;
+      return;
+    }
 
     const students = this.store.getClassStudents(cls);
+    if (!students || students.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" class="empty-row">Aucun élève dans ${cls}.</td></tr>`;
+      return;
+    }
+
     students.forEach((stu, idx) => {
       const notes = stu.notes?.[this.currentSem] || createEmptySemNotes();
       const moy = DataStore.computeMoyenne(notes, stu.bonus);
@@ -217,7 +248,6 @@ class AppController {
         <td>${notes.cahier ?? "-"}</td>
         <td>${notes.cc3 ?? notes.tp ?? "-"}</td>
         <td>${notes.cc4 ?? "-"}</td>
-        <td>${stu.bonus ? `+${stu.bonus}` : "0"}</td>
         <td style="font-weight:700; color:${moy !== null && moy >= 10 ? "#166534" : "#991b1b"};">${moy !== null ? moy.toFixed(2) : "-"}</td>
       `;
       tbody.appendChild(tr);
@@ -226,7 +256,7 @@ class AppController {
 
   /* ==================== 2. CLASSES & ÉLÈVES ==================== */
   bindClassesEvents() {
-    this.on("btn-open-add-student", "click", () => {
+    this.on("btn-add-student-modal", "click", () => {
       document.getElementById("modal-add-student")?.classList.remove("hidden");
     });
 
@@ -256,11 +286,11 @@ class AppController {
       this.renderClassesStudentsTable();
     });
 
-    this.on("btn-import-single-excel", "click", () => {
-      document.getElementById("file-input-single-excel")?.click();
+    this.on("btn-import-single", "click", () => {
+      document.getElementById("input-single-xlsx")?.click();
     });
 
-    this.on("file-input-single-excel", "change", async (e) => {
+    this.on("input-single-xlsx", "change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const targetClass = document.getElementById("classes-target-select").value;
@@ -275,11 +305,11 @@ class AppController {
       }
     });
 
-    this.on("btn-import-multi-excel", "click", () => {
-      document.getElementById("file-input-multi-excel")?.click();
+    this.on("btn-import-multi", "click", () => {
+      document.getElementById("input-multi-xlsx")?.click();
     });
 
-    this.on("file-input-multi-excel", "change", async (e) => {
+    this.on("input-multi-xlsx", "change", async (e) => {
       const files = Array.from(e.target.files);
       if (files.length === 0) return;
       try {
@@ -293,7 +323,7 @@ class AppController {
       }
     });
 
-    this.on("btn-clear-class-students", "click", () => {
+    this.on("btn-clear-class", "click", () => {
       const targetClass = document.getElementById("classes-target-select").value;
       if (confirm(`Voulez-vous vraiment vider tous les élèves de la classe ${targetClass} ?`)) {
         this.store.clearClassStudents(targetClass);
@@ -303,35 +333,12 @@ class AppController {
   }
 
   renderClassesView() {
-    const grid = document.getElementById("classes-cards-grid");
-    const classes = this.classesService.getClasses();
-    const activeClass = document.getElementById("classes-target-select")?.value;
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    classes.forEach((cls) => {
-      const count = (this.store.state.students[cls] || []).length;
-      const card = document.createElement("div");
-      card.className = `class-mini-card ${cls === activeClass ? "selected" : ""}`;
-      card.innerHTML = `
-        <div class="class-mini-name">${cls}</div>
-        <div class="class-mini-count">${count} élève(s)</div>
-      `;
-      card.addEventListener("click", () => {
-        const sel = document.getElementById("classes-target-select");
-        if (sel) sel.value = cls;
-        this.renderClassesView();
-        this.renderClassesStudentsTable();
-      });
-      grid.appendChild(card);
-    });
-
     this.renderClassesStudentsTable();
   }
 
   renderClassesStudentsTable() {
     const targetClass = document.getElementById("classes-target-select")?.value;
-    const tbody = document.getElementById("classes-students-tbody");
+    const tbody = document.getElementById("classes-tbody");
     if (!tbody) return;
     tbody.innerHTML = "";
     if (!targetClass) return;
@@ -341,6 +348,7 @@ class AppController {
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${idx + 1}</td>
+        <td>${targetClass}</td>
         <td>${stu.matricule}</td>
         <td style="text-align:left; font-weight:600;">${stu.nom}</td>
         <td>${stu.date_naiss || "-"}</td>
@@ -366,18 +374,23 @@ class AppController {
       this.renderSaisieNotes();
     });
 
-    document.querySelectorAll("#view-notes .seg-btn[data-sem]").forEach((btn) => {
+    this.on("notes-semester-select", "change", (e) => {
+      this.currentSem = e.target.value || "S1";
+      this.renderSaisieNotes();
+    });
+
+    document.querySelectorAll("#tab-notes .seg-btn[data-sem]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-notes .seg-btn[data-sem]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#tab-notes .seg-btn[data-sem]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         this.currentSem = btn.dataset.sem;
         this.renderSaisieNotes();
       });
     });
 
-    document.querySelectorAll("#view-notes .seg-btn[data-col]").forEach((btn) => {
+    document.querySelectorAll("#tab-notes .seg-btn[data-col]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-notes .seg-btn[data-col]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#tab-notes .seg-btn[data-col]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         this.currentNoteCol = btn.dataset.col;
         this.renderSaisieNotes();
@@ -422,7 +435,6 @@ class AppController {
         <td>${makeInput("cahier", notes.cahier)}</td>
         <td>${makeInput("cc3", notes.cc3 ?? notes.tp)}</td>
         <td>${makeInput("cc4", notes.cc4)}</td>
-        <td><input type="number" step="0.25" min="-5" max="5" class="note-input" data-mat="${stu.matricule}" data-field="bonus" value="${stu.bonus ?? 0}" /></td>
         <td class="moy-cell" id="moy-${stu.matricule}">${moy !== null ? moy.toFixed(2) : "-"}</td>
       `;
 
@@ -471,18 +483,14 @@ class AppController {
       let numVal = raw === "" ? null : parseFloat(raw);
       if (numVal !== null && Number.isNaN(numVal)) numVal = null;
 
-      if (field === "bonus") {
-        stu.bonus = numVal !== null ? Math.max(-5, Math.min(5, numVal)) : 0;
-      } else {
-        if (!stu.notes) stu.notes = { S1: createEmptySemNotes(), S2: createEmptySemNotes() };
-        if (!stu.notes[this.currentSem]) stu.notes[this.currentSem] = createEmptySemNotes();
-        if (numVal !== null) {
-          numVal = Math.max(0, Math.min(20, numVal));
-        }
-        stu.notes[this.currentSem][field] = numVal;
-        if (field === "cc3") {
-          stu.notes[this.currentSem].tp = numVal;
-        }
+      if (!stu.notes) stu.notes = { S1: createEmptySemNotes(), S2: createEmptySemNotes() };
+      if (!stu.notes[this.currentSem]) stu.notes[this.currentSem] = createEmptySemNotes();
+      if (numVal !== null) {
+        numVal = Math.max(0, Math.min(20, numVal));
+      }
+      stu.notes[this.currentSem][field] = numVal;
+      if (field === "cc3") {
+        stu.notes[this.currentSem].tp = numVal;
       }
     });
 
@@ -493,64 +501,79 @@ class AppController {
 
   /* ==================== 4. CAHIER DE TEXTE & ABSENCES ==================== */
   bindCahierEvents() {
-    const dateInput = document.getElementById("cahier-date");
+    const dateInput = document.getElementById("py-cahier-date");
     if (dateInput && !dateInput.value) {
       dateInput.value = new Date().toISOString().slice(0, 10);
     }
 
-    this.on("cahier-class-select", "change", () => {
+    this.on("cahier-classe", "change", () => {
       this.selectedCahierStudentNums.clear();
       this.lastSelectedCahierNum = null;
       this.renderCahierView();
     });
 
-    this.on("cahier-date", "change", () => {
+    this.on("py-cahier-date", "change", () => {
       this.renderCahierView();
     });
 
-    this.on("btn-select-all-absent", "click", () => {
-      const cls = document.getElementById("cahier-class-select").value;
-      const students = this.store.getClassStudents(cls);
-      this.selectedCahierStudentNums.clear();
-      students.forEach((_, i) => this.selectedCahierStudentNums.add(i + 1));
-      this.renderCahierStudentsGrid();
+    this.on("btn-abs-plus", "click", () => {
+      const cls = document.getElementById("cahier-classe")?.value;
+      const date = document.getElementById("py-cahier-date")?.value;
+      if (!cls || !date) return;
+      const nums = Array.from(this.selectedCahierStudentNums);
+      if (nums.length === 0) {
+        alert("Sélectionnez au moins un élève.");
+        return;
+      }
+      this.store.recordAbsenceForDate(cls, date, nums);
+      this.renderCahierView();
     });
 
-    this.on("btn-clear-absent-selection", "click", () => {
-      this.selectedCahierStudentNums.clear();
-      this.lastSelectedCahierNum = null;
-      this.renderCahierStudentsGrid();
+    this.on("btn-abs-minus", "click", () => {
+      const cls = document.getElementById("cahier-classe")?.value;
+      const date = document.getElementById("py-cahier-date")?.value;
+      if (!cls || !date) return;
+      const nums = Array.from(this.selectedCahierStudentNums);
+      if (nums.length === 0) {
+        alert("Sélectionnez au moins un élève.");
+        return;
+      }
+      if (typeof this.store.removeAbsenceForDate === "function") {
+        this.store.removeAbsenceForDate(cls, date, nums);
+      }
+      this.renderCahierView();
     });
 
-    this.on("btn-apply-bonus-selected", "click", () => {
-      const cls = document.getElementById("cahier-class-select").value;
-      const bonusDelta = parseFloat(document.getElementById("cahier-bonus-delta").value) || 0.5;
+    this.on("btn-bonus-ok", "click", () => {
+      const cls = document.getElementById("cahier-classe")?.value;
+      const delta = parseFloat(document.getElementById("cahier-bonus-select")?.value);
+      if (!cls || Number.isNaN(delta)) return;
       if (this.selectedCahierStudentNums.size === 0) {
         alert("Sélectionnez au moins un élève.");
         return;
       }
-      this.store.applyBonusToStudents(cls, Array.from(this.selectedCahierStudentNums), bonusDelta);
-      alert(`Bonus (+${bonusDelta}) appliqué à ${this.selectedCahierStudentNums.size} élève(s).`);
-      this.renderCahierStudentsGrid();
+      this.store.applyBonusToStudents(cls, Array.from(this.selectedCahierStudentNums), delta);
+      alert(`Bonus (${delta > 0 ? `+${delta}` : delta}) appliqué à ${this.selectedCahierStudentNums.size} élève(s).`);
+      this.renderCahierView();
       this.renderDashboardKPIs();
       this.renderDashboardNotes();
       this.renderSaisieNotes();
     });
 
-    this.on("btn-validate-seance", "click", () => {
-      const cls = document.getElementById("cahier-class-select").value;
-      const date = document.getElementById("cahier-date").value;
-      const semestre = document.getElementById("cahier-semestre").value;
-      const titre = document.getElementById("cahier-titre").value.trim();
-      const contenu = document.getElementById("cahier-contenu").value.trim();
+    this.on("btn-ajouter-cahier-journal", "click", () => {
+      const cls = document.getElementById("cahier-classe")?.value;
+      const date = document.getElementById("py-cahier-date")?.value;
+      const semestre = document.getElementById("cahier-semestre")?.value || "1";
+      const selectEl = document.getElementById("cahier-choose-seance");
+      const titre = selectEl?.selectedOptions?.[0]?.textContent?.trim() || "Séance";
+      const contenu = document.getElementById("cahier-seance-preview")?.value.trim() || "";
 
-      if (!date || !titre) {
-        alert("Veuillez renseigner la date et le titre de la séance.");
+      if (!cls || !date) {
+        alert("Veuillez renseigner la classe et la date.");
         return;
       }
 
       const absentsNums = Array.from(this.selectedCahierStudentNums).sort((a, b) => a - b);
-
       const seance = this.store.addSeance({
         classe: cls,
         date,
@@ -562,19 +585,9 @@ class AppController {
 
       this.store.recordAbsenceForDate(cls, date, absentsNums);
       this.sessionAddedSeances.unshift(seance);
-
-      document.getElementById("cahier-titre").value = "";
-      document.getElementById("cahier-contenu").value = "";
-      this.selectedCahierStudentNums.clear();
-      this.lastSelectedCahierNum = null;
-
       this.renderCahierView();
       this.renderDashboardKPIs();
-      alert("Séance enregistrée et absences synchronisées.");
-    });
-
-    this.on("btn-export-xlsx-cahier", "click", () => {
-      this.exportService.exportClasseurXlsx();
+      alert("Séance enregistrée dans le cahier journal.");
     });
   }
 
@@ -584,25 +597,28 @@ class AppController {
   }
 
   renderCahierStudentsGrid() {
-    const cls = document.getElementById("cahier-class-select")?.value;
-    const date = document.getElementById("cahier-date")?.value;
-    const grid = document.getElementById("cahier-students-grid");
+    const cls = document.getElementById("cahier-classe")?.value;
+    const date = document.getElementById("py-cahier-date")?.value;
+    const grid = document.getElementById("py-cahier-students-grid");
     if (!grid) return;
     grid.innerHTML = "";
     if (!cls) return;
 
     const students = this.store.getClassStudents(cls);
+    const absentNumsToday = [];
+
     students.forEach((stu, idx) => {
       const num = idx + 1;
       const isSelected = this.selectedCahierStudentNums.has(num);
       const isAbsentOnDate = date && Array.isArray(stu.absences) && stu.absences.includes(date);
+      if (isAbsentOnDate) absentNumsToday.push(num);
 
       const pill = document.createElement("div");
       pill.className = `student-pill ${isSelected ? "selected" : ""} ${isAbsentOnDate ? "absent-today" : ""}`;
       pill.innerHTML = `
         <span class="pill-num">N°${num}</span>
         <span class="pill-name" title="${stu.nom}">${stu.nom}</span>
-        ${stu.bonus ? `<span class="pill-bonus">+${stu.bonus}</span>` : ""}
+        ${stu.bonus ? `<span class="pill-bonus">${stu.bonus > 0 ? `+${stu.bonus}` : stu.bonus}</span>` : ""}
       `;
 
       pill.addEventListener("click", (e) => {
@@ -625,198 +641,122 @@ class AppController {
 
       grid.appendChild(pill);
     });
+
+    const absZone = document.getElementById("py-absents-nums-zone");
+    if (absZone) {
+      absZone.textContent = absentNumsToday.length > 0
+        ? absentNumsToday.map((n) => `N°${n}`).join(", ")
+        : "Aucun absent";
+    }
   }
 
   renderCahierHistoryList() {
-    const cls = document.getElementById("cahier-class-select")?.value;
-    const container = document.getElementById("cahier-history-list");
-    if (!container) return;
-    container.innerHTML = "";
+    const cls = document.getElementById("cahier-classe")?.value;
+    const tbody = document.getElementById("cahier-journal-tbody");
+    const countEl = document.getElementById("cahier-journal-count");
+    if (!tbody) return;
+    tbody.innerHTML = "";
     if (!cls) return;
 
-    const list = this.store.state.cahier_journal.filter((s) => s.classe === cls);
-    if (list.length === 0) {
-      container.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem;">Aucune séance enregistrée pour ${cls}.</div>`;
-      return;
-    }
+    const list = (this.store.state?.cahier_journal || []).filter((s) => s.classe === cls);
+    if (countEl) countEl.textContent = `${list.length} séance(s)`;
 
     list.forEach((sec) => {
       const absText =
         Array.isArray(sec.absents_nums) && sec.absents_nums.length > 0
-          ? `Absents : ${sec.absents_nums.map((n) => `N°${n}`).join(", ")}`
-          : "Aucun absent";
+          ? sec.absents_nums.map((n) => `N°${n}`).join(", ")
+          : "Aucun";
 
-      const item = document.createElement("div");
-      item.className = "history-item";
-      item.innerHTML = `
-        <div class="history-item-header">
-          <span>${sec.date} — ${sec.titre} (S${sec.semestre || "1"})</span>
-          <button class="btn-danger-sm" data-del-seance="${sec.id}">Supprimer</button>
-        </div>
-        <div class="history-item-body">${sec.contenu || ""}</div>
-        <div class="history-item-abs">${absText}</div>
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${sec.date}</td>
+        <td>S${sec.semestre || "1"}</td>
+        <td>${sec.classe}</td>
+        <td>${sec.titre}</td>
+        <td>${sec.contenu || ""}</td>
+        <td>${absText}</td>
+        <td><button class="btn-danger-sm" data-del-seance="${sec.id}">Supprimer</button></td>
       `;
-      item.querySelector("[data-del-seance]").addEventListener("click", () => {
+      tr.querySelector("[data-del-seance]").addEventListener("click", () => {
         if (confirm("Supprimer cette séance ?")) {
           this.store.deleteSeance(sec.id);
           this.renderCahierView();
           this.renderDashboardKPIs();
         }
       });
-      container.appendChild(item);
+      tbody.appendChild(tr);
     });
   }
 
   /* ==================== 5. SUIVI TP & POSTES ==================== */
   bindTpEvents() {
-    this.on("tp-class-select", "change", () => {
+    this.on("tp-classe", "change", () => {
       this.selectedTpStudentMatricule = null;
       this.swapFirstStudent = null;
       this.renderTpView();
     });
 
-    document.querySelectorAll("#view-tp .seg-btn[data-tp-sem]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-tp .seg-btn[data-tp-sem]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.currentTpSem = btn.dataset.tpSem;
+    this.on("tp-semestre", "change", (e) => {
+      this.currentTpSem = e.target.value || "1";
+      this.renderTpView();
+    });
+
+    document.querySelectorAll('input[name="tp-groupe-radio"]').forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        this.currentTpGroup = e.target.value || "ALL";
         this.renderTpView();
       });
     });
 
-    document.querySelectorAll("#view-tp .seg-btn[data-tp-col]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-tp .seg-btn[data-tp-col]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.currentTpCol = btn.dataset.tpCol;
-        this.renderTpView();
-      });
+    this.on("btn-tp-regrouper", "click", () => {
+      const cls = document.getElementById("tp-classe")?.value;
+      if (!cls) return;
+      const n = this.classesService.regrouperPostes(cls, this.currentTpGroup);
+      this.store.save();
+      this.renderTpView();
+      this.renderClassesStudentsTable();
+      alert(`Répartition mise à jour (${n} poste(s)).`);
     });
 
-    document.querySelectorAll("#view-tp .seg-btn[data-tp-group]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-tp .seg-btn[data-tp-group]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.currentTpGroup = btn.dataset.tpGroup;
-        this.renderTpView();
-      });
-    });
-
-    this.on("btn-swap-mode", "click", () => {
+    this.on("btn-tp-permuter", "click", () => {
       this.swapModeActive = !this.swapModeActive;
       this.swapFirstStudent = null;
-      const btn = document.getElementById("btn-swap-mode");
-      if (btn) {
-        btn.classList.toggle("active", this.swapModeActive);
-        btn.textContent = this.swapModeActive ? "Échanger places (Actif)" : "Échanger places";
-      }
+      const badge = document.getElementById("tp-unsaved-badge");
+      if (badge && this.swapModeActive) badge.classList.remove("hidden");
       this.renderTpView();
     });
 
-    this.on("btn-group-g1", "click", () => {
-      const cls = document.getElementById("tp-class-select").value;
-      const n = this.classesService.regrouperPostes(cls, "G1");
-      this.store.save();
-      this.renderTpView();
-      this.renderClassesStudentsTable();
-      alert(`Groupe G1 affecté sur ${n} poste(s) (Haut).`);
-    });
-
-    this.on("btn-group-g2", "click", () => {
-      const cls = document.getElementById("tp-class-select").value;
-      const n = this.classesService.regrouperPostes(cls, "G2");
-      this.store.save();
-      this.renderTpView();
-      this.renderClassesStudentsTable();
-      alert(`Groupe G2 affecté sur ${n} poste(s) (Bas).`);
-    });
-
-    this.on("btn-reset-postes", "click", () => {
-      const cls = document.getElementById("tp-class-select").value;
-      this.classesService.regrouperPostes(cls, "ALL");
-      this.store.save();
-      this.renderTpView();
-      this.renderClassesStudentsTable();
-      alert("Répartition initiale des postes restaurée.");
-    });
-
-    this.on("btn-tp-bonus", "click", () => {
-      if (!this.selectedTpStudentMatricule) {
-        alert("Cliquez d'abord sur un élève dans la salle TP.");
-        return;
-      }
-      const cls = document.getElementById("tp-class-select").value;
-      const students = this.store.getClassStudents(cls);
-      const stu = students.find((s) => s.matricule === this.selectedTpStudentMatricule);
-      if (!stu) return;
-      stu.bonus = Number(((stu.bonus || 0) + 0.5).toFixed(2));
-      this.store.save();
-      this.renderTpView();
-      this.renderDashboardKPIs();
-      this.renderDashboardNotes();
-      alert(`Bonus +0.5 ajouté à ${stu.nom} (Total bonus : +${stu.bonus}).`);
-    });
-
-    this.on("btn-tp-absent", "click", () => {
-      if (!this.selectedTpStudentMatricule) {
-        alert("Cliquez d'abord sur un élève dans la salle TP.");
-        return;
-      }
-      const cls = document.getElementById("tp-class-select").value;
-      const students = this.store.getClassStudents(cls);
-      const idx = students.findIndex((s) => s.matricule === this.selectedTpStudentMatricule);
-      if (idx === -1) return;
-      const today = new Date().toISOString().slice(0, 10);
-      this.store.recordAbsenceForDate(cls, today, [idx + 1]);
-      this.renderTpView();
-      alert(`Absence du ${today} enregistrée pour ${students[idx].nom}.`);
-    });
-
-    this.on("btn-tp-save", "click", () => {
+    this.on("btn-tp-enregistrer", "click", () => {
       const code = prompt("Entrez le code de validation pour enregistrer les notes TP :");
       if (code === null) return;
-      if (code.trim() !== "1234") {
+      if (code.trim() !== "2412" && code.trim() !== "1234") {
         alert("Code incorrect.");
         return;
       }
 
-      const cls = document.getElementById("tp-class-select").value;
+      const cls = document.getElementById("tp-classe")?.value;
       const students = this.store.getClassStudents(cls);
-      const inputs = document.querySelectorAll("#tp-room-container input.py-tp-note-cell");
-
-      inputs.forEach((inp) => {
-        const mat = inp.dataset.mat;
-        if (!mat) return;
-        const stu = students.find((s) => s.matricule === mat);
-        if (!stu) return;
-        const raw = inp.value.trim();
-        const val = raw === "" ? null : Math.max(0, Math.min(20, parseFloat(raw)));
-        if (!stu.notes) stu.notes = { S1: createEmptySemNotes(), S2: createEmptySemNotes() };
-        if (!stu.notes[this.currentTpSem]) stu.notes[this.currentTpSem] = createEmptySemNotes();
-        stu.notes[this.currentTpSem][this.currentTpCol] = Number.isNaN(val) ? null : val;
-        if (this.currentTpCol === "cc3") {
-          stu.notes[this.currentTpSem].tp = Number.isNaN(val) ? null : val;
-        }
-      });
+      const semKey = String(this.currentTpSem).startsWith("S") ? this.currentTpSem : `S${this.currentTpSem}`;
 
       this.store.save();
       this.renderDashboardKPIs();
       this.renderDashboardNotes();
       this.renderSaisieNotes();
       this.renderStats();
-      alert("Notes TP enregistrées avec succès.");
+      alert(`Notes et emplacements TP enregistrés (${cls} — ${semKey}).`);
     });
   }
 
   renderTpView() {
-    const cls = document.getElementById("tp-class-select")?.value;
-    const container = document.getElementById("tp-room-container");
+    const cls = document.getElementById("tp-classe")?.value;
+    const container = document.getElementById("py-tp-room-grid");
     if (!container) return;
     container.innerHTML = "";
     if (!cls) return;
 
     const allStudents = this.store.getClassStudents(cls);
     const postMap = new Map();
+
     allStudents.forEach((stu, idx) => {
       const pCode = stu.poste || `P${Math.floor(idx / 2) + 1}`;
       const seat = Number(stu.seat) === 2 ? 2 : 1;
@@ -840,37 +780,18 @@ class AppController {
     });
 
     const totalPostes = Math.max(12, postMap.size);
-    const posteCodes = [];
     for (let i = 1; i <= totalPostes; i++) {
-      posteCodes.push(`P${i}`);
-    }
-
-    const leftCol = document.createElement("div");
-    leftCol.className = "py-tp-col";
-    const rightCol = document.createElement("div");
-    rightCol.className = "py-tp-col";
-
-    posteCodes.forEach((pCode, idx) => {
+      const pCode = `P${i}`;
       const entry = postMap.get(pCode) || { top: null, bottom: null, globalIndexTop: null, globalIndexBot: null };
-      const cardHtml = this.buildPosteCardHtml(pCode, entry);
       const wrapper = document.createElement("div");
-      wrapper.innerHTML = cardHtml;
-      const cardEl = wrapper.firstElementChild;
-      if (idx < Math.ceil(totalPostes / 2)) {
-        leftCol.appendChild(cardEl);
-      } else {
-        rightCol.appendChild(cardEl);
+      wrapper.innerHTML = this.buildPosteCardHtml(pCode, entry);
+      if (wrapper.firstElementChild) {
+        container.appendChild(wrapper.firstElementChild);
       }
-    });
-
-    container.appendChild(leftCol);
-    container.appendChild(rightCol);
+    }
 
     container.querySelectorAll(".py-tp-student-cell").forEach((cell) => {
       const mat = cell.dataset.mat;
-      const poste = cell.dataset.poste;
-      const seat = Number(cell.dataset.seat);
-
       cell.addEventListener("click", () => {
         if (!mat) return;
         if (this.swapModeActive) {
@@ -888,43 +809,6 @@ class AppController {
         this.selectedTpStudentMatricule = mat;
         this.renderTpView();
       });
-
-      cell.addEventListener("dragstart", (e) => {
-        if (!mat) return;
-        this.draggedStudentMatricule = mat;
-        e.dataTransfer.setData("text/plain", mat);
-      });
-
-      cell.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        cell.classList.add("drag-over");
-      });
-
-      cell.addEventListener("dragleave", () => {
-        cell.classList.remove("drag-over");
-      });
-
-      cell.addEventListener("drop", (e) => {
-        e.preventDefault();
-        cell.classList.remove("drag-over");
-        const sourceMat = this.draggedStudentMatricule || e.dataTransfer.getData("text/plain");
-        if (!sourceMat) return;
-
-        if (mat && sourceMat !== mat) {
-          this.store.swapStudentsPostes(cls, sourceMat, mat);
-        } else if (!mat) {
-          const stu = allStudents.find((s) => s.matricule === sourceMat);
-          if (stu) {
-            stu.poste = poste;
-            stu.seat = seat;
-            stu.groupe = seat === 1 ? "G1" : "G2";
-            this.store.save();
-          }
-        }
-        this.draggedStudentMatricule = null;
-        this.renderTpView();
-        this.renderClassesStudentsTable();
-      });
     });
   }
 
@@ -937,46 +821,25 @@ class AppController {
     const topNum = showTop ? entry.globalIndexTop : null;
     const botNum = showBot ? entry.globalIndexBot : null;
 
-    const getNoteVal = (stu) => {
-      if (!stu) return "";
-      const notes = stu.notes?.[this.currentTpSem] || {};
-      const v = notes[this.currentTpCol] ?? (this.currentTpCol === "cc3" ? notes.tp : null);
-      return v !== null && v !== undefined ? v : "";
-    };
-
-    const topVal = getNoteVal(topStu);
-    const botVal = getNoteVal(botStu);
-
     return `
       <div class="py-tp-poste-card">
         <div class="py-tp-rows">
           <div class="py-tp-seat-row">
-            <input type="number" step="0.25" min="0" max="20" class="py-tp-note-cell"
-              data-mat="${topStu ? topStu.matricule : ""}" value="${topVal}" ${topStu ? "" : "disabled"} />
             <div class="py-tp-student-cell seat-top ${this.swapFirstStudent === topStu?.matricule || this.selectedTpStudentMatricule === topStu?.matricule ? "is-swap-selected" : ""}"
-              draggable="${topStu ? "true" : "false"}"
-              data-poste="${posteCode}" data-seat="1"
-              data-mat="${topStu ? topStu.matricule : ""}"
-              title="${topStu ? `${topStu.nom} — ${topStu.matricule}` : ""}">
+              data-poste="${posteCode}" data-seat="1" data-mat="${topStu ? topStu.matricule : ""}">
               <span class="py-tp-stu-name">${topStu ? topStu.nom : ""}</span>
               ${topNum ? `<span class="py-tp-stu-num">${topNum}</span>` : ""}
             </div>
           </div>
           <div class="py-tp-seat-row">
-            <input type="number" step="0.25" min="0" max="20" class="py-tp-note-cell"
-              data-mat="${botStu ? botStu.matricule : ""}" value="${botVal}" ${botStu ? "" : "disabled"} />
             <div class="py-tp-student-cell seat-bottom ${this.swapFirstStudent === botStu?.matricule || this.selectedTpStudentMatricule === botStu?.matricule ? "is-swap-selected" : ""}"
-              draggable="${botStu ? "true" : "false"}"
-              data-poste="${posteCode}" data-seat="2"
-              data-mat="${botStu ? botStu.matricule : ""}"
-              title="${botStu ? `${botStu.nom} — ${botStu.matricule}` : ""}">
+              data-poste="${posteCode}" data-seat="2" data-mat="${botStu ? botStu.matricule : ""}">
               <span class="py-tp-stu-name">${botStu ? botStu.nom : ""}</span>
               ${botNum ? `<span class="py-tp-stu-num">${botNum}</span>` : ""}
             </div>
           </div>
         </div>
         <div class="py-tp-badge-col">
-          <span>:||:</span>
           <div class="py-tp-p-badge">${posteCode}</div>
         </div>
       </div>
@@ -989,29 +852,16 @@ class AppController {
       this.renderStats();
     });
 
-    document.querySelectorAll("#view-stats .seg-btn[data-stats-sem]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#view-stats .seg-btn[data-stats-sem]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.currentStatsSem = btn.dataset.statsSem;
-        this.renderStats();
-      });
-    });
-
-    this.on("btn-print-stats", "click", () => {
+    this.on("btn-print-bilan", "click", () => {
       window.print();
-    });
-
-    this.on("btn-export-xlsx-stats", "click", () => {
-      this.exportService.exportClasseurXlsx();
     });
   }
 
   renderStats() {
     const cls = document.getElementById("stats-class-select")?.value;
-    const barsContainer = document.getElementById("stats-bars-container");
-    if (!barsContainer) return;
-    barsContainer.innerHTML = "";
+    const tbody = document.getElementById("stats-distribution-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
     if (!cls) return;
 
     const students = this.store.getClassStudents(cls);
@@ -1048,85 +898,48 @@ class AppController {
       { label: "≥ 14 (Bien / Très Bien)", count: moyennes.filter((m) => m >= 14).length, color: "#10b981" }
     ];
 
-    const maxCount = Math.max(1, ...tiers.map((t) => t.count));
+    const total = Math.max(1, moyennes.length);
 
     tiers.forEach((t) => {
-      const pct = Math.round((t.count / maxCount) * 100);
-      const row = document.createElement("div");
-      row.className = "stat-bar-row";
-      row.innerHTML = `
-        <div class="stat-bar-label">${t.label}</div>
-        <div class="stat-bar-track">
-          <div class="stat-bar-fill" style="width:${pct}%; background:${t.color};"></div>
-        </div>
-        <div class="stat-bar-val">${t.count}</div>
+      const pct = Math.round((t.count / total) * 100);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${t.label}</td>
+        <td>${t.count}</td>
+        <td>${pct}%</td>
+        <td>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width:${pct}%; background:${t.color};"></div>
+          </div>
+        </td>
       `;
-      barsContainer.appendChild(row);
+      tbody.appendChild(tr);
     });
   }
 
   /* ==================== 7. PARAMÈTRES & SAUVEGARDE ==================== */
   bindSettingsEvents() {
-    this.on("cfg-nb-classes", "change", (e) => {
-      const count = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+    this.on("param-nb-classes", "change", (e) => {
+      const count = Math.max(1, Math.min(15, parseInt(e.target.value, 10) || 1));
       this.renderClassesInputsGrid(count);
     });
 
-    this.on("form-settings", "submit", (e) => {
+    this.on("form-params", "submit", (e) => {
       e.preventDefault();
       const classInputs = Array.from(document.querySelectorAll("#py-classes-inputs-grid .py-class-name-field"));
       const classes = classInputs.map((inp, idx) => inp.value.trim() || `TCSF-${idx + 1}`);
 
       this.appConfigService.updateConfig({
-        etablissement: document.getElementById("cfg-etablissement").value.trim(),
-        matiere: document.getElementById("cfg-matiere").value.trim(),
-        professeur: document.getElementById("cfg-professeur").value.trim(),
-        annee_scolaire: document.getElementById("cfg-annee").value.trim(),
+        etablissement: document.getElementById("param-etablissement").value.trim(),
+        matiere: document.getElementById("param-matiere").value.trim(),
+        professeur: document.getElementById("param-prof").value.trim(),
+        annee_scolaire: document.getElementById("param-annee").value.trim(),
         nb_classes: classes.length,
         classes
       });
 
       this.refreshAllViews();
       alert("Paramètres enregistrés avec succès.");
-    });
-
-    this.on("dict-filter-module", "change", () => {
-      this.populateDictionaryEditorSelect();
-    });
-
-    this.on("dict-select-seance", "change", () => {
-      this.loadSelectedDictionaryItem();
-    });
-
-    this.on("btn-save-dict-item", "click", () => {
-      const id = document.getElementById("dict-select-seance").value;
-      const titre = document.getElementById("dict-titre-input").value.trim();
-      const contenu = document.getElementById("dict-contenu-textarea").value.trim();
-      const item = this.store.state.dictionnaire_seances.find((s) => s.id === id);
-      if (item) {
-        item.titre = titre || item.titre;
-        item.contenu = contenu;
-        this.store.save();
-        this.populateDictionaryEditorSelect(id);
-        alert("Séance mise à jour dans le dictionnaire.");
-      }
-    });
-
-    this.on("btn-add-dict-item", "click", () => {
-      const modSel = document.getElementById("dict-filter-module").value;
-      const moduleCode = modSel === "ALL" ? "M1" : modSel;
-      const titre = document.getElementById("dict-titre-input").value.trim() || "Nouvelle séance";
-      const contenu = document.getElementById("dict-contenu-textarea").value.trim() || "";
-      const newId = `${moduleCode}_${Date.now()}`;
-      this.store.state.dictionnaire_seances.push({
-        id: newId,
-        module: moduleCode,
-        titre,
-        contenu
-      });
-      this.store.save();
-      this.populateDictionaryEditorSelect(newId);
-      alert("Nouvelle séance ajoutée au dictionnaire.");
     });
 
     this.on("btn-export-json", "click", () => {
@@ -1140,10 +953,10 @@ class AppController {
     });
 
     this.on("btn-import-json", "click", () => {
-      document.getElementById("file-input-json")?.click();
+      document.getElementById("input-import-json")?.click();
     });
 
-    this.on("file-input-json", "change", (e) => {
+    this.on("input-import-json", "change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1161,7 +974,7 @@ class AppController {
       e.target.value = "";
     });
 
-    this.on("btn-reset-all", "click", () => {
+    this.on("btn-reset-demo", "click", () => {
       if (confirm("Réinitialiser toutes les données de l'application ?")) {
         this.store.resetAll();
         this.refreshAllViews();
@@ -1172,25 +985,24 @@ class AppController {
 
   renderSettingsView() {
     const cfg = this.appConfigService.getConfig();
-    const etab = document.getElementById("cfg-etablissement");
-    const mat = document.getElementById("cfg-matiere");
-    const prof = document.getElementById("cfg-professeur");
-    const ann = document.getElementById("cfg-annee");
-    const nbEl = document.getElementById("cfg-nb-classes");
+    const etab = document.getElementById("param-etablissement");
+    const mat = document.getElementById("param-matiere");
+    const prof = document.getElementById("param-prof");
+    const ann = document.getElementById("param-annee");
+    const nbEl = document.getElementById("param-nb-classes");
 
     if (etab) etab.value = cfg.etablissement || "";
     if (mat) mat.value = cfg.matiere || "";
     if (prof) prof.value = cfg.professeur || "";
     if (ann) ann.value = cfg.annee_scolaire || "";
 
-    const nbClasses = cfg.classes?.length || cfg.nb_classes || 6;
+    const nbClasses = cfg.classes?.length || cfg.nb_classes || 10;
     if (nbEl) nbEl.value = nbClasses;
     this.renderClassesInputsGrid(nbClasses, cfg.classes);
-    this.populateDictionaryEditorSelect();
   }
 
   renderClassesInputsGrid(count, existingClasses = null) {
-    const cfgClasses = existingClasses || this.appConfigService.getConfig().classes;
+    const cfgClasses = existingClasses || this.appConfigService.getConfig().classes || [];
     const container = document.getElementById("py-classes-inputs-grid");
     if (!container) return;
     let html = "";
@@ -1204,35 +1016,6 @@ class AppController {
       `;
     }
     container.innerHTML = html;
-  }
-
-  populateDictionaryEditorSelect(selectedId = null) {
-    const mod = document.getElementById("dict-filter-module")?.value || "ALL";
-    const sel = document.getElementById("dict-select-seance");
-    if (!sel) return;
-    const list = mod === "ALL"
-      ? this.store.state.dictionnaire_seances
-      : this.store.state.dictionnaire_seances.filter((s) => s.module === mod);
-
-    sel.innerHTML = "";
-    list.forEach((s) => {
-      const opt = document.createElement("option");
-      opt.value = s.id;
-      opt.textContent = s.titre;
-      sel.appendChild(opt);
-    });
-
-    if (selectedId && list.some((s) => s.id === selectedId)) sel.value = selectedId;
-    this.loadSelectedDictionaryItem();
-  }
-
-  loadSelectedDictionaryItem() {
-    const id = document.getElementById("dict-select-seance")?.value;
-    const item = this.store.state.dictionnaire_seances.find((s) => s.id === id);
-    const titreInp = document.getElementById("dict-titre-input");
-    const contArea = document.getElementById("dict-contenu-textarea");
-    if (titreInp) titreInp.value = item ? item.titre : "";
-    if (contArea) contArea.value = item ? item.contenu : "";
   }
 }
 
