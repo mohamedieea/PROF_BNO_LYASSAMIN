@@ -1,3 +1,75 @@
+const SUPABASE_URL = "https://uwzryqtjxogtrzvepshf.supabase.co";
+const SUPABASE_ANON_KEY = "VOTRE_CLE_ANON_SUPABASE";
+const SUPABASE_TABLE = "gestion_notes_state";
+const SUPABASE_DOC_ID = "default_state";
+
+function getSupabaseClient() {
+  if (typeof window !== "undefined" && window.supabase && typeof window.supabase.createClient === "function") {
+    return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+  return null;
+}
+
+async function initSupabaseSync(store, docId = SUPABASE_DOC_ID) {
+  if (!store || typeof store.save !== "function") return;
+  const sb = getSupabaseClient();
+  if (!sb) {
+    console.warn("Supabase JS non chargé : vérifiez la balise <script src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'></script>.");
+    return;
+  }
+
+  const originalSave = store.save.bind(store);
+
+  // 1. Chargement initial depuis Supabase
+  try {
+    const { data, error } = await sb
+      .from(SUPABASE_TABLE)
+      .select("payload")
+      .eq("id", docId)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Erreur lecture Supabase :", error.message);
+    } else if (data && data.payload && typeof data.payload === "object") {
+      store.state = {
+        ...store.state,
+        ...data.payload,
+        config: { ...(store.state?.config || {}), ...(data.payload.config || {}) },
+        students: { ...(store.state?.students || {}), ...(data.payload.students || {}) }
+      };
+      originalSave();
+      if (window.app && typeof window.app.refreshAllViews === "function") {
+        window.app.refreshAllViews();
+      }
+    }
+  } catch (err) {
+    console.error("Exception lecture Supabase :", err);
+  }
+
+  // 2. Sauvegarde automatique vers Supabase à chaque store.save()
+  store.save = async function (...args) {
+    const localResult = originalSave(...args);
+    try {
+      const { error: upsertError } = await sb
+        .from(SUPABASE_TABLE)
+        .upsert(
+          {
+            id: docId,
+            payload: store.state,
+            updated_at: new Date().toISOString()
+          },
+          { onConflict: "id" }
+        );
+      if (upsertError) {
+        console.error("Erreur écriture Supabase :", upsertError.message);
+      }
+    } catch (err) {
+      console.error("Exception écriture Supabase :", err);
+    }
+    return localResult;
+  };
+}
+
 class AppConfigService {
   constructor(store) {
     this.store = store;
@@ -7,7 +79,7 @@ class AppConfigService {
     return this.store.state.config;
   }
 
-  updateConfig(newConfig) {
+  async updateConfig(newConfig) {
     this.store.state.config = {
       ...this.store.state.config,
       ...newConfig
@@ -17,7 +89,7 @@ class AppConfigService {
         this.store.state.students[cls] = [];
       }
     });
-    this.store.save();
+    await this.store.save();
   }
 }
 
@@ -176,7 +248,7 @@ class ExcelService {
         });
       }
     });
-    this.store.save();
+    await this.store.save();
     return parsed.students.length;
   }
 
