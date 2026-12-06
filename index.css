@@ -1,0 +1,187 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'lato';
+    list-style: none;
+    text-decoration: none;
+}
+body{
+    background-color: #A9EAFE;
+}
+
+/*--------------------------------------------------------------------------------*/
+
+#menu-accordeon {
+  padding:0;
+  margin:10px;
+  list-style:none;
+  text-align: center;
+  width: auto;
+
+}
+#menu-accordeon ul {
+  padding:0;
+  margin:0;
+  list-style:none;
+  text-align: center;
+  text-decoration: underline;
+}
+#menu-accordeon li {
+   background-color:#ff6f61; 
+   overflow: hidden;
+   border-radius:1px ;
+   border-top: 1px solid #ef584a;
+   border-color: #ef584a
+   margin-bottom:0px;
+
+  
+}
+#menu-accordeon li li {
+   max-height:0;
+   overflow: hidden;
+   transition: all .5s;
+   border-radius:0;
+   background: #019ffF;
+   box-shadow: none;
+   border:none;
+   border-color: #ef584a
+   margin:0
+
+}
+#menu-accordeon a {
+  display:block;
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 0;
+  font-family: verdana;
+  font-size:1.4em
+
+}
+#menu-accordeon ul li a, #menu-accordeon li:hover li a {
+  font-size:1.2em
+}
+#menu-accordeon li:hover {
+   background: #ff6f61
+}
+#menu-accordeon li li:hover {
+   background: #999;
+
+}
+#menu-accordeon ul li:last-child {
+   border-radius: 0 0 6px 6px;
+   border:none;
+}
+#menu-accordeon li:hover li {
+  max-height: 15em;
+}
+
+
+.item:target .subMenu{
+    max-height: 10em;
+}
+
+/*--------------------------------------------------------------------------------*/
+
+footer {
+    background-color: #222;
+    color: #fff;
+    font-size: 1em;
+    bottom: 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 999;
+}
+
+footer p {
+    margin: 10px 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida  Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   
+     }
+      
+footer .fa-heart{
+    color: red;
+}
+footer .fa-dev{
+    color: #fff;
+}
+footer .fa-twitter-square{
+  color:#1da0f1;
+}
+footer .fa-instagram{
+  color: #f0007c;
+}
+fotter .fa-linkedin{
+  color:#0073b1;
+}
+footer .fa-codepen{
+  color:#fff
+}
+footer a {
+    color: #3c97bf;
+    text-decoration: none;
+  margin-right:5px;
+}
+
+
+/*--------------------------------------------------------------------------------*/
+
+.marge
+{
+   
+   border: 1px solid black;
+   text-align: justify;
+   padding: 8px;
+   margin: 10px; /* Marge extérieure de 50px */
+ border: 2px dotted green;
+
+
+}
+T1
+{
+color:blue;
+font-family: cursive;
+ font-size: 1.4em;
+ font-weight:bold;
+}
+
+p1{
+ font-family: cursive; 
+  font-size: 1.4em;  
+}
+
+T2
+{
+   text-align: center;
+   font-family: "Monotype Corsiva", Arial, Verdana, serif; /* On essaie d'avoir Arial Black en priorité */
+}
+p2
+{
+   /* La police Comic Sans MS est agréable à lire pour les paragraphes je trouve */
+   font-family: "Comic Sans MS", "Trebuchet MS", Georgia, serif;
+}
+.clignote
+{
+  text-decoration: blink;
+   font-size: 40px;
+   color: rgb(243,65,243);
+}
+
+p:first-letter /* Je veux que la première lettre de mes paragraphes... */
+{
+   float: left; /* Flotte à gauche */
+   font-size: 3em; /* Fasse une hauteur de 3 lignes */
+   font-family: Arial, Georgia, "Times New Roman", Times, serif; /* Soit mise en Arial si possible*/
+   font-weight: bold; /* Soit écrite en gras (c'est plus voyant) */
+   margin-right: 5px; /* Qu'il y ait une marge de 5px à droite pour que ça colle pas trop au reste du texte */
+}
+
+img{
+  width: 95%;
+  height: 35%;
+}
+.mot2{
+ color: red;
+}
