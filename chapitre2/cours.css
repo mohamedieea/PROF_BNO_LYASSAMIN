@@ -1,0 +1,453 @@
+
+*{
+    margin: 0;
+    padding: 0;
+       font-family: verdana, sans-serif;     
+    list-style: none;
+    text-decoration: none;
+    text-align: justify;
+}
+body{
+    background-color: #A9EAFE;
+}
+
+
+/*--------------------------------------------------------------------------------*/
+
+nav{
+    width: auto;
+    margin: 0 auto;
+    background-color: white;
+    position: sticky;
+    top: 0px;
+    background: #ff6f61
+}
+
+nav ul{
+    list-style-type: none;
+}
+
+nav ul li{
+    float: left;
+    width: auto;
+    text-align: center;
+    position: relative;
+
+}
+
+nav ul::after{
+    content: "";
+    display: table;
+    clear: both;
+
+}
+
+nav a{
+    display: block;
+    text-decoration: none;
+    color: black;
+    border-bottom: 2px solid transparent;
+    padding: 10px 0px;
+}
+
+nav a:hover{
+    color: orange;
+    border-bottom: 2px solid gold;
+}
+
+.sous{
+    display: none;
+    box-shadow: 0px 1px 2px #CCC;
+    background-color: white;
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    background: #019ffF;
+}
+nav > ul li:hover .sous{
+    display: block;
+}
+.sous li{
+    float: none;
+    width: 100%;
+    text-align: left;
+
+}
+.sous a{
+    padding: 10px;
+    border-bottom: none;
+}
+.sous a:hover{
+    border-bottom: none;
+    background-color: RGBa(200,200,200,0.1);
+}
+.deroulant > a::after{
+    content:"▼";
+    font-size: 14px;
+
+}
+
+.conteneur{
+  margin: 50px 20px;
+  height: 1500px;
+}
+
+.element{
+background-color:  #F8C471;
+
+border-bottom: 2px dotted green;
+border-top: 2px dotted green;
+}
+
+/*--------------------------------------------------------------------------------*/
+
+footer {
+    background-color: #222;
+    color: #fff;
+    font-size: 14px;
+    bottom: 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 999;
+}
+
+footer p {
+    margin: 10px 0;
+    font-family: 'verdana','Lucida Sans', 'Lucida Sans Regular', 'Lucida  Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   
+     }
+      
+footer .fa-heart{
+    color: red;
+}
+footer .fa-dev{
+    color: #fff;
+}
+footer .fa-twitter-square{
+  color:#1da0f1;
+}
+footer .fa-instagram{
+  color: #f0007c;
+}
+fotter .fa-linkedin{
+  color:#0073b1;
+}
+footer .fa-codepen{
+  color:#fff
+}
+footer a {
+    color: #3c97bf;
+    text-decoration: none;
+  margin-right:5px;
+}
+
+
+/*--------------------------------------------------------------------------------*/
+
+.marge
+{
+   
+   border: 1px solid black;
+   text-align: justify;
+   padding: 8px;
+   margin: 10px; /* Marge extérieure de 50px */
+ border: 2px dotted green;
+}
+
+.marge2
+{
+   
+   
+   text-align: justify;
+   
+   margin-left: 20px; /* Marge extérieure de 50px */
+ margin-right: 20px;
+}
+
+.marge3
+{
+   background:#fff0ae;
+   border: 1px solid black;
+   text-align: justify;
+   padding: 4px;
+   margin: 4%; /* Marge extérieure de 50px */
+ border: 2px dotted green;
+ font-family: verdana; 
+  font-size: 1.2em;
+}
+
+T1
+{
+color:blue;
+font-family: verdana;
+ font-size: 1.2em;
+ font-weight:bold;
+}
+
+p1{
+ font-family: verdana; 
+  font-size: 1.2em;
+  margin-left: 8px;
+margin-right: 8px;
+margin-top: 8px;
+margin-bottom: 8px;
+line-height: 1.6em;
+text-align: justify;
+
+}
+p5{
+ font-family: verdana; 
+  font-size: 1.2em;
+  
+margin-right: 8px;
+margin-top: 8px;
+margin-bottom: 8px;
+line-height: 1.4em;
+text-align: justify;
+
+
+
+}
+T2
+{
+  
+   font-family: "Monotype Corsiva", Arial, Verdana, serif; /* On essaie d'avoir Arial Black en priorité */
+   color:blue;
+ font-weight:bold;
+ text-decoration: underline;
+ margin-left: 30px;
+ font-size: 1.4em;
+ line-height: 1.6em;
+}
+T20
+{
+  
+   font-family: "Monotype Corsiva", Arial, Verdana, serif; /* On essaie d'avoir Arial Black en priorité */
+   color:blue;
+ font-weight:bold;
+ text-decoration: underline;
+ text-align: center;
+ font-size: 1.4em;
+ line-height: 1.6em;
+ justify-content: center;
+}
+T3
+{
+ line-height: 1.6em; 
+font-family: verdana;
+color:red;
+ text-decoration: : underline;
+ margin-left: 60px;
+ font-size: 1.2em;
+
+
+}
+T33
+{
+ line-height: 1.6em; 
+font-family: verdana;
+color:red;
+ text-decoration : underline;
+ margin-left: 20px;
+ font-size: 1.2em;
+ text-decoration-style: dashed;
+
+
+}
+T34
+{
+  
+font-family: verdana;
+
+ text-decoration : underline;
+ margin-left: 60px;
+ font-size: 1.2em;
+ font-weight:bold;
+
+
+}
+T4
+{
+ 
+font-family: verdana;
+color:red;
+ text-decoration: : underline;
+ margin-left: 60px;
+ font-size: 1.2em;
+
+
+}
+.mot{
+ font-weight:bold;
+ text-decoration: underline;
+ color: red;
+}
+p2
+{
+   /* La police Comic Sans MS est agréable à lire pour les paragraphes je trouve */
+   font-family: "Comic Sans MS", "Trebuchet MS", Georgia, serif;
+   text-align: justify;
+}
+.clignote
+{
+  text-decoration: blink;
+  
+   color: rgb(243,65,243);
+}
+
+
+
+
+
+
+.retrait{
+margin-left: 8px;
+margin-right: 8px;
+margin-top: 5px;
+margin-bottom: 5px;
+font-family: verdana;
+text-indent: 30px;
+text-align: justify;
+font-size: 1.2em;
+font-weight: bold;
+}
+.mot2{
+ color: red;
+}
+.mot3{
+text-align: center;
+}
+
+.mot4{
+ font-weight:bold;
+ 
+ color: blue;
+ margin-left: 30px;
+}
+.mot44{
+ font-weight:bold;
+ 
+ color: blue;
+ 
+}
+.titre{
+ font-weight:bold;
+ margin-left: 30px;
+ text-decoration: underline;
+}
+
+.mot5{
+ font-weight:bold;
+ text-decoration: underline;
+ color: #000080;
+ margin-left: 5px;
+   
+
+  
+}
+
+
+.mgs{
+ font-weight:bold;
+ text-decoration: underline;
+}
+
+ol li {
+margin-left: 6rem;
+
+}
+
+table {
+ border-collapse:collapse;
+ 
+ }
+th {
+font-family: monospace;
+border: thin solid #6495ed;
+
+padding: 5px;
+background-color: #D0E3FA;
+
+}
+td {
+font-family: sans-serif;
+border: thin solid #6495ed;
+
+padding: 5px;
+
+background-color: #ffffff;
+}
+caption {
+font-family: sans-serif;
+}
+
+.col{background-color: #40E0D0;}
+
+
+conteneur {
+  display: flex;
+  justify-content: center;
+}
+
+
+
+
+
+img {
+  align-items: center;
+  justify-content: center;
+
+}
+
+
+
+
+
+.ret{
+margin-left: auto;
+margin-right: auto;
+
+}
+.retrait2{
+margin-left: 8px;
+margin-right: 8px;
+margin-top:8px;
+margin-bottom: 8px;
+font-family: verdana;
+text-indent: 30px;
+text-align: justify;
+font-size: 1.2em;
+
+}
+.retrait3{
+margin-left: 18px;
+margin-right: 18px;
+margin-top: 8px;
+margin-bottom: 8px;
+font-family: verdana;
+text-indent: 30px;
+text-align: justify;
+font-size: 1.2em;
+
+}
+.retrait4{
+margin-left: 30px;
+margin-right: 30px;
+margin-top: 8px;
+margin-bottom: 8px;
+font-family: verdana;
+text-indent: 30px;
+text-align: justify;
+font-size: 1.2em;
+
+}
+h3{
+margin-left: 10px;
+
+
+}
+
+margin-top: 8px; margin-bottom: 8px;
+

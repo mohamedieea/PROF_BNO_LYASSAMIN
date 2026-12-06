@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/ide.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:32 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄<a href="instructionscontrole.html">Précèdent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li ><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li class="element"><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="evaluations.html">Suivant </a>►</td>
+  </tr>
+</table></div>
+
+
+
+
+
+
+
+
+
+
+<br>
+</center>
+
+
+
+<conteneur> <a href="ch2cours/motcles.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+
+
+<hr><br>
+
+
+<BR>
+<p style="text-align: center; font-size:1.2em ;background: #FFFFFF; border-bottom: thick double #BF360C;"><strong><span style="color:#000080;" ><span style="text-align:center;">Les mots clés réservés du langage Python</span></span></strong></p>
+
+<p class="retrait2", style="text-align:justify;">Pour obtenir la liste des mots clés réservés du langage, vous pouvez taper la ligne de code <span style="color:#ff0000;">help("keywords") </span>dans l'interpréteur interactif.<br></p>
+
+</blockquote>
+
+
+<table border="0" bgcolor="#EFFDED" align="center" class="ret" width="65%">
+
+ <tr >
+    
+    <td style ="text-align:left ;width: 20%;" >and</td>
+    <td style ="text-align:left ; width: 20%;;">as</td>
+    <td style ="text-align:left ;width: 20%;">assert  </td>
+    <td style ="text-align:left ;width: 20%;">async </td>
+      <td style ="text-align:left ;width: 20%;">await</td>
+   
+
+</tr>
+ <tr >
+    
+    <td style ="text-align:left ;width: 20%;" >break</td>
+    <td style ="text-align:left ; width: 20%;;">class </td>
+    <td style ="text-align:left ;width: 20%;">continue </td>
+    <td style ="text-align:left ;width: 20%;">def </td>
+      <td style ="text-align:left ;width: 20%;">del </td>
+   
+
+</tr>
+ <tr >
+    
+    <td style ="text-align:left ;width: 20%;" >elif</td>
+    <td style ="text-align:left ; width: 20%;;">else </td>
+    <td style ="text-align:left ;width: 20%;">except </td>
+    <td style ="text-align:left ;width: 20%;">False </td>
+      <td style ="text-align:left ;width: 20%;">finally </td>
+   
+
+</tr>
+ <tr >
+    
+    <td style ="text-align:left ;width: 20%;" >for</td>
+    <td style ="text-align:left ; width: 20%;;">from </td>
+    <td style ="text-align:left ;width: 20%;">global </td>
+    <td style ="text-align:left ;width: 20%;">if </td>
+      <td style ="text-align:left ;width: 20%;">import </td>
+   
+
+</tr>
+ <tr>
+   
+    <td style ="text-align:left ;">in</td>
+    <td style ="text-align:left ;">is </td>
+    <td style ="text-align:left ;">lambda </td>
+    <td style ="text-align:left ;">None </td>
+      <td style ="text-align:left ;">nonlocal </td>
+</tr>
+ <tr>
+    <td style ="text-align:left ;">not</td>
+    <td style ="text-align:left ;">or </td>
+    <td style ="text-align:left ;">pass </td>
+    <td style ="text-align:left ;">raise </td>
+      <td style ="text-align:left ;">return </td>
+
+</tr>
+  <tr>
+    <td style ="text-align:left ;">true</td>
+    <td style ="text-align:left ;">try </td>
+    <td style ="text-align:left ;">while </td>
+    <td style ="text-align:left ;">with </td>
+      <td style ="text-align:left ;">yield </td>
+
+</tr>
+
+</table>
+
+<p  ><p1><span style="font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #DFFF15;">‼ <span style="color:#ff0000;">Attention</span> : Un mot-clé est un nom ayant une signification spéciale, et qui ne peut pas être utilisé comme identificateur de variable.</span></p1></p><br>
+
+<p style="text-align: center; font-size:1.2em ;background: #FFFFFF; border-bottom: thick double #BF360C;"><strong><span style="color:#000080;" ><span style="text-align:center;">Environnement de Développement pour Python (IDE)</span></span></strong></p>
+
+<br>
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Thonny</span></span></strong></h3>
+
+
+
+
+
+<div style="margin:2%;text-align:justify; font-style: italic;">
+<strong>Thony</strong> est un IDE python minimaliste, développé par l'Université de Tartu en Estonie, est un logiciel libre et gratuit permettant l'écriture et l'exécution de programmes écrits en Python.</div>
+
+
+
+
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;background: #F4D03F;padding: 10px; border: 2px;" ><span style="text-align:center;"><a href="https://thonny.org/" target="_blank">Télécharger pour Windows</a></span></span></strong></p>
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Python</span></span></strong></h3>
+<div style="margin:2%;text-align:justify; font-style: italic;">
+Peut être utilisé en tant que langage de script ou pour le prototypage, <strong>Python</strong> s'avère pratique pour automatiser des tâches. Il contient tous les outils pour bien débuter en programmation.</div>
+
+
+
+
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;background: #F4D03F;padding: 10px; border: 2px;" ><span style="text-align:center;"><a href="https://www.python.org/downloads/" target="_blank">Télécharger pour Windows</a></span></span></strong></p>
+
+<br><br>
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;background: #F4D03F;padding: 10px; border: 2px;" ><span style="text-align:center;"><a href="https://play.google.com/store/apps/details?id=ru.iiec.pydroid3" target="_blank">Télécharger pour Android</a></span></span></strong></p>
+
+
+<br><br>
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;background: #F4D03F;padding: 10px; border: 2px;" ><span style="text-align:center;"><a href="https://apps.apple.com/us/app/python-programming-interpreter/id1335895307" target="_blank">Télécharger pour iPhone</a></span></span></strong></p>
+
+<br><br>
+
+<p style="text-align: center; font-size:1.2em ;background: #FFFFFF; border-bottom: thick double #BF360C;"><strong><span style="color:#000080;" ><span style="text-align:center;">Compilateur Python en Ligne</span></span></strong></p>
+
+
+
+
+
+<br><br>
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;background: #F4D03F;padding: 10px; border: 2px;" ><span style="text-align:center;"><a href="https://trinket.io/python" target="_blank">Trinket</a></span></span></strong></p>
+
+<BR><br><br>
+
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#ff0000;background:powderblue;">  <a href="instructionscontrole.html">Précèdent</a></span> <span style="color:#ff0000;"><strong>///</strong></span> <a href="evaluations.html"> <span style="color:#ff0000;background:powderblue;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      mohamedelyaagoubi2013@gmail.com<br>
+      Mohamed elyaagoubi <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/ide.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:49 GMT -->
+</html>

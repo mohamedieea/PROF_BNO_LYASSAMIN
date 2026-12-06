@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/instructionsdebase.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:21 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄<a href="structure.html">Précèdent</a></a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li class="element"><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li ><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li ><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="instructionscontrole.html">Suivant </a>►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<conteneur> <a href="ch2cours/instructionsdebase.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+
+<div style="background:silver;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" >Les instructions de base</strong>
+<ul>
+  <li > <strong class="mot44">► L’affectation</strong></li>
+  <li > <strong class="mot44">► La lecture</strong></li>
+   <li > <strong class="mot44">► L'écriture</strong></li>
+  <li > <strong class="mot44">► Expressions et opérateurs </strong></li>
+
+
+
+</ul>
+</li>
+</ul>
+</div>
+<hr><br>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">IV) Les instructions de base</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. L'affectation</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<p class="retrait2", style="text-align:justify;">■  L’affectation est une opération qui consiste à attribuer une valeur à une variable. Elle est représentée par</p>
+  <p class="retrait2", style="text-align:justify;">une flèche orientée à gauche <span class="mot2" style="font-weight: bold;">←</span> </p>
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<table border="2" bgcolor="olive" align="center" class="ret" width="95%">
+<tbody>
+
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+
+
+<tr>
+<td style ="padding: 6px; "><strong>variable <span class="mot2" style="font-weight: bold;">←</span> valeur ou expression<br>
+
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+<strong>a <span class="mot2" style="font-weight: bold;">←</span> 20 <br>
+  b <span class="mot2" style="font-weight: bold;">←</span> a+10 <br>
+prix <span class="mot2" style="font-weight: bold;">←</span> 12.75
+
+
+
+
+</td>
+<td style ="padding: 6px; "><strong>variable <span class="mot2" style="font-weight: bold;">=</span> valeur ou expression <br>
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+<strong>a <span class="mot2" style="font-weight: bold;">=</span> 20 <br>
+  b <span class="mot2" style="font-weight: bold;">=</span> a+10 <br>
+prix <span class="mot2" style="font-weight: bold;">=</span> 12.75
+
+
+
+</td>
+
+</tr>
+
+
+</tbody>
+</table><BR>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+
+<p class="retrait2", style="text-align:justify; font-weight: bold";>On dira : « a prend la valeur 20 », et « b prend la valeur de a plus 10 » et « prix prend la valeur 12.75 »</p>
+
+<p1><span style="font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #DFFF15;">‼Attention, le symbole = n’a pas le même sens ici que dans une égalité mathématique</span></p1>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. La lecture</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<p class="retrait2", style="text-align:justify;">■ La lecture est une instruction qui permet de lire des données tapées au clavier.</p>
+
+
+<table border="2" bgcolor="olive" align="center" class="ret">
+<tbody>
+
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+
+
+<tr>
+<td style ="padding: 6px; "><strong>lire (variable) <br>
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+lire (note1) 
+
+</td>
+<td style ="padding: 6px; "><strong>variable = input()  <br>
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+note1 = input() 
+</td>
+
+</tr>
+
+
+</tbody>
+</table>
+<p class="marge3"><span style="color: red; text-decoration : underline;">Remarque:</span>
+  <br>
+<span style="color: red;">‼</span> En python : La fonction input() permet de récupérer et d'affecter au variable la valeur tapée au clavier, elle renvoie toujours une chaîne de caractères.  <br>
+
+
+<span style="color: red;">‼</span> Si on souhaite obtenir un nombre (et non pas une chaîne de caractères), il faudra convertir cette donnée en nombre entier (int) ou réel (float).
+
+</p>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">3. L'écriture</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<p class="retrait2", style="text-align:justify;">■ L’écriture est une instruction qui permet d'afficher le contenu d’une variables ou un message sur l'écran.</p>
+
+
+<table border="2" bgcolor="olive" align="center" class="ret" width="95%">
+<tbody>
+
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+
+
+<tr>
+<td style ="padding: 6px; "><strong>écrire (variable) <br>écrire ("message") <br>
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+écrire (m) <br>écrire ("la moyenne est", m)
+
+</td>
+<td style ="padding: 6px; "><strong>print (variable) <br>print ("message") <br>
+<span style="text-decoration:underline;color:#0000ff; font-weight: bold;">exemple:</span><br>
+print (m) <br>print ("la moyenne est", m) 
+</td>
+
+</tr>
+
+
+</tbody>
+</table><BR>
+
+
+
+
+
+
+
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">4. Expressions et opérateurs</span></span></strong></h3>
+
+
+
+<p1>
+<table border="2" bgcolor="#EFFDED" align="center" class="ret" width="95%">
+  <tr>
+   <td colspan="7" style ="text-align:center ;"><span style="color:red;">Opérateurs arithmétiques</span></td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6">
+    <td rowspan="2" style ="text-align:center ;">Description </td>
+  <td colspan="2" style ="text-align:center ;">En algorithme</td>
+  <td colspan="2" style ="text-align:center ;">En python</td>
+  <td rowspan="2" style ="text-align:center ;">Résultat </td>
+
+ </tr>
+ <tr bgcolor="#B0F2B6">
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+</tr>
+ <tr>
+    <td >Addition </td>
+    <td style =text-align:center ;">+ </td>
+    <td style =text-align:center ;">9+2 </td>
+    <td style =text-align:center ;">+ </td>
+    <td style =text-align:center ;">9+2 </td>
+    <td style =text-align:center ;">11 </td>
+
+</tr>
+ <tr>
+    <td >Soustraction </td>
+    <td style ="text-align:center ;">- </td>
+    <td style ="text-align:center ;">9-2 </td>
+    <td style ="text-align:center ;">- </td>
+    <td style ="text-align:center ;">9-2 </td>
+    <td style ="text-align:center ;">7 </td>
+
+</tr>
+ <tr>
+    <td >Multiplication </td>
+    <td style ="text-align:center ;">* </td>
+    <td style ="text-align:center ;">9*2 </td>
+    <td style ="text-align:center ;">* </td>
+    <td style ="text-align:center ;">9*2 </td>
+    <td style ="text-align:center ;">18 </td>
+
+</tr>
+ <tr>
+    <td >Division </td>
+    <td style ="text-align:center ;">/ </td>
+    <td style ="text-align:center ;">9/2 </td>
+    <td style ="text-align:center ;">/ </td>
+    <td style ="text-align:center ;">9/2 </td>
+    <td style ="text-align:center ;">4.5 </td>
+
+</tr>
+ <tr>
+    <td >Division entière </td>
+    <td style ="text-align:center ;">div </td>
+    <td style ="text-align:center ;">9 div 2 </td>
+    <td style ="text-align:center ;">// </td>
+    <td style ="text-align:center ;">9 // 2 </td>
+    <td style ="text-align:center ;">4 </td>
+
+</tr>
+ <tr>
+    <td >Modulo </td>
+    <td style ="text-align:center ;">mod </td>
+    <td style ="text-align:center ;">9 mod 2 </td>
+    <td style ="text-align:center ;">% </td>
+    <td style ="text-align:center ;">9 % 2 </td>
+    <td style ="text-align:center ;">1 </td>
+
+</tr>
+ <tr>
+    <td >Puissance </td>
+    <td style ="text-align:center ;">^ </td>
+    <td style ="text-align:center ;">9^2 </td>
+    <td style ="text-align:center ;">** </td>
+    <td style ="text-align:center ;">9**2 </td>
+    <td style ="text-align:center ;">81 </td>
+
+</tr>
+ <tr>
+    <td >Racine carrée </td>
+    <td style ="text-align:center ;">racine() </td>
+    <td style ="text-align:center ;">racine(9) </td>
+    <td style ="text-align:center ;">sqrt() </td>
+    <td style ="text-align:center ;">sqrt(9) </td>
+    <td style ="text-align:center ;">3 </td>
+
+</tr>
+ <tr>
+    <td >Valeur absolue </td>
+    <td style ="text-align:center ;">abs() </td>
+    <td style ="text-align:center ;">abs(-9) </td>
+    <td style ="text-align:center ;">abs() </td>
+    <td style ="text-align:center ;">abs(-9) </td>
+    <td style ="text-align:center ;">9 </td>
+
+</tr>
+
+</table>
+
+</p1>
+
+<p1 style="text-align: center; font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #DFFF15;">‼  la fonction sqrt : nécessite la librairie math (from math import *).</p1><br>
+
+<p1>
+<table border="2" bgcolor="#EFFDED" align="center" class="ret" width="95%">
+  <tr>
+   <td colspan="7" style ="text-align:center ;"><span style="color:red;">Opérateurs de comparaison</span></td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6">
+    <td rowspan="2" style ="text-align:center ;">Description </td>
+  <td colspan="2" style ="text-align:center ;">En algorithme</td>
+  <td colspan="2" style ="text-align:center ;">En python</td>
+  <td rowspan="2" style ="text-align:center ;">Résultat </td>
+
+ </tr>
+ <tr bgcolor="#B0F2B6">
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+</tr>
+ <tr>
+    <td >Égal </td>
+    <td style ="text-align:center ;">=</td>
+    <td style ="text-align:center ;">9=2 </td>
+    <td style ="text-align:center ;">== </td>
+    <td style ="text-align:center ;">9==2 </td>
+    <td >Faux(False) </td>
+
+</tr>
+ <tr>
+    <td >Diffèrent </td>
+    <td style ="text-align:center ;">≠ </td>
+    <td style ="text-align:center ;">9≠2 </td>
+    <td style ="text-align:center ;">!= </td>
+    <td style ="text-align:center ;">9!=2 </td>
+    <td >Vrai(true) </td>
+
+</tr>
+ <tr>
+    <td >Inférieur </td>
+    <td style ="text-align:center ;">< </td>
+    <td style ="text-align:center ;"> 9 <2 </td>
+    <td style ="text-align:center ;">< </td>
+    <td style ="text-align:center ;">9 < 2 </td>
+    <td style ="text-align:center ;">Faux(False) </td>
+
+</tr>
+ <tr>
+    <td >Inférieur ou égal </td>
+    <td style ="text-align:center ;">≤ </td>
+    <td style ="text-align:center ;">9≤2 </td>
+    <td style ="text-align:center ;"><=</td>
+    <td style ="text-align:center ;">9<=2 </td>
+    <td>Faux(False) </td>
+
+</tr>
+ <tr>
+    <td >Supérieur </td>
+    <td style ="text-align:center ;">> </td>
+    <td style ="text-align:center ;">9 > 2 </td>
+    <td style ="text-align:center ;">> </td>
+    <td style ="text-align:center ;">9 > 2 </td>
+    <td >Vrai(true) </td>
+
+</tr>
+ <tr>
+    <td >Supérieur ou égal </td>
+    <td style ="text-align:center ;">≥ </td>
+    <td style ="text-align:center ;">9 ≥ 2 </td>
+    <td style ="text-align:center ;">>= </td>
+    <td style ="text-align:center ;">9 >= 2 </td>
+    <td >Vrai(true) </td>
+
+</tr>
+ 
+
+</table>
+
+</p1>
+
+<p1>
+<table border="2" bgcolor="#EFFDED" align="center" class="ret" width="95%">
+  <tr>
+   <td colspan="7" style ="text-align:center ;"><span style="color:red;">Opérateurs logiques</span></td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6">
+    <td rowspan="2" style ="text-align:center ;">Description </td>
+  <td colspan="2" style ="text-align:center ;">En algorithme</td>
+  <td colspan="2" style ="text-align:center ;">En python</td>
+  <td rowspan="2" style ="text-align:center ;">Résultat </td>
+
+ </tr>
+ <tr bgcolor="#B0F2B6">
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+    <td style ="text-align:center ;">Symbole  </td>
+    <td style ="text-align:center ;">Exemple </td>
+</tr>
+ <tr>
+    <td >NON logique </td>
+    <td style ="text-align:center ;">non</td>
+    <td style ="text-align:center ;">non(a) </td>
+    <td style ="text-align:center ;">not </td>
+    <td style ="text-align:center ;">not(a) </td>
+    <td >True si a est false </td>
+
+</tr>
+ <tr>
+    <td >ET logique </td>
+    <td style ="text-align:center ;">et </td>
+    <td style ="text-align:center ;">a et b </td>
+    <td style ="text-align:center ;">and </td>
+    <td style ="text-align:center ;">a and b </td>
+    <td >True si a et b sont trues </td>
+
+</tr>
+ <tr>
+    <td >OU logique </td>
+    <td style ="text-align:center ;">ou </td>
+    <td style ="text-align:center ;">a ou b </td>
+    <td style ="text-align:center ;">or </td>
+    <td style ="text-align:center ;">a or b </td>
+    <td >True si a ou b est true</td>
+
+</tr>
+ 
+
+</table>
+
+</p1>
+<BR>
+
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#ff0000;background:powderblue;">  <a href="structure.html">Précèdent</a></span> <span style="color:#ff0000;"><strong>///</strong></span> <a href="instructionscontrole.html"> <span style="color:#ff0000;background:powderblue;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      mohamedelyaagoubi2013@gmail.com<br>
+      Mohamed elyaagoubi <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/instructionsdebase.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:25 GMT -->
+</html>

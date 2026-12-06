@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/correction3.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:22:42 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄<a href="evaluations.html">Evaluations</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li ><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li ><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"> ►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<div class="mot3"> 
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;"><span style="text-align:center;">Série3- </span></span></strong><strong class="mot2">Correction</strong> </p>
+[<a href="ch2cours/correction3.pdf">Cliquer ici pour télécharger le fichier en format PDF</a>]
+</div>
+
+
+<hr><br>
+
+</table>
+</p1>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+
+
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex1">exercice N°1</div></span> Ecrire un algorithme (programme python) qui permet de calculer la moyenne de deux notes d’un élève et d’afficher son résultat et son appréciation :<br>
+<span style="margin-left: 20px;">– Réussir : si la moyenne est supérieure ou égal 10</span><br>
+<span style="margin-left: 20px;">– Rattrapage : si la moyenne est comprise entre 8 et10</span><br>
+<span style="margin-left: 20px;">– Echoué : si la moyenne est inférieure à 10</span>
+</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">moyenne</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">x ,y</span>: réel<br>
+<span style="color:purple; font-weight:bold;">m</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la première note: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">x</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la deuxième note: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">y</span>)<br>
+m←(x+y)/2<br>
+écrire (<span style="color:purple; font-weight:bold;">"la moyenne est :"</span>, m)<br>
+si m≥10 alors<br>
+     <span style="margin-left: 20px;">écrire (<span style="color:purple; font-weight:bold;">"réussir"</span>)</span><br>
+sinon<br>
+    <span style="margin-left: 20px;">si m≥8 et m<10 alors</span><br>
+          <span style="margin-left: 40px;">écrire (<span style="color:purple; font-weight:bold;">"rattrapage "</span>)</span><br>
+    <span style="margin-left: 20px;">sinon</span><br>
+          <span style="margin-left: 40px;">écrire(<span style="color:purple; font-weight:bold;">"échoué "</span>)</span><br>
+    <span style="margin-left: 20px;">finsi</span><br>
+finsi<br>
+Fin.
+</td>
+<td >x=float(input(<span style="color:purple; font-weight:bold;">"taper la première note: "</span>))<br>
+y=float(input(<span style="color:purple; font-weight:bold;">"taper la deuxième note: "</span>))<br>
+m=(x+y)/2<br>
+print(<span style="color:purple; font-weight:bold;">"la moyenne est"</span>, m)<br>
+if m>=10:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Réussir "</span>)</span><br>
+elif m>=8 and m<10:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"rattrapage "</span>)</span><br>
+else:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"échoué "</span>)</span><br>
+</td>
+ 
+</table>
+
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex2">exercice N°2</div></span> Ecrire un algorithme (programme python) et programme Python qui donne l’état de l’eau selon sa température :<br>
+<span style="margin-left: 20px;">- Si T < 0 : état solide.</span><br>
+<span style="margin-left: 20px;">- Si 0 < T < 100 : état liquide.</span><br>
+<span style="margin-left: 20px;">- Si T > 100 : état gazeux.</span>
+</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">temperature</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">T</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la valeur de la température: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">T</span>)<br>
+si T<0 alors<br>
+    <span style="margin-left: 20px;">écrire (<span style="color:purple; font-weight:bold;">"état solide "</span>)</span> <br>
+sinon<br>
+   <span style="margin-left: 20px;">si T≥ 0 et T≤100 alors</span><br>
+          <span style="margin-left: 40px;">écrire (<span style="color:purple; font-weight:bold;">"état liquide "</span>)</span><br>
+   <span style="margin-left: 20px;">sinon</span><br>
+          <span style="margin-left: 40px;">écrire(<span style="color:purple; font-weight:bold;">"état gazeux "</span>)</span><br>
+   <span style="margin-left: 20px;">finsi</span><br>
+finsi<br>
+Fin.<br>
+
+</td>
+<td >T=float(input(<span style="color:purple; font-weight:bold;">"taper la valeur de la température: "</span>))<br>
+if T<0:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"état solide "</span>)</span><br>
+elif T>=0 and T<=100:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"état liquide "</span>)</span><br>
+else:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"état gazeux "</span>)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex3">exercice N°3</div></span> Ecrire un algorithme (programme python) qui permet d’afficher le maximum de trois nombres réels</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">maximum</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">x ,y,z</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">x</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre2: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">y</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre3: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">z</span>)<br>
+si x>=y et x>=z alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,x)</span><br>
+finsi<br>
+si y>=x et y>=z alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,y)</span><br>
+finsi<br>
+si z>=x et z>=y alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,z)</span><br>
+finsi<br>
+Fin.
+
+</td>
+<td >x=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre1 : "</span>))<br>
+y=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre2 : "</span>))<br>
+z=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre3 : "</span>))<br>
+if x>=y and x>=z:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,x)</span><br>
+if y>=x and y>=z:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,y)</span><br>
+if z>=x and z>=y:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le maximum est: "</span>,z)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex4">exercice N°4</div></span> Ecrire un algorithme (programme python) qui permet d’afficher le minimum de trois nombres réels</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">minimum</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">x ,y,z</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">x</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre2: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">y</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre3: "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">z</span>)<br>
+si x≤y et x≤z alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,x)</span><br>
+finsi<br>
+si y≤x et y≤z alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,y)</span><br>
+finsi<br>
+si z≤x et z≤y alors<br>
+        <span style="margin-left: 20px;">écrire(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,z)</span><br>
+finsi<br>
+Fin.
+
+</td>
+<td >x=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre1 : "</span>))<br>
+y=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre2 : "</span>))<br>
+z=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre3 : "</span>))<br>
+if x<=y and x<=z:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,x)</span><br>
+if y<=x and y<=z:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,y)</span><br>
+if z<=x and z<=y:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le minimum est: "</span>,z)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex5">exercice N°5</div></span> Ecrire un algorithme (programme python) qui permet de tester si la somme de deux nombres est positive, négative, ou nulle</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">tester_somme</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">x,y,s</span>: réels<br>
+<span style="color:purple; font-weight:bold;">s</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" tapez le nombre1: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">x</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" tapez le nombre2: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">y</span>)<br>
+s ← x+y<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" la somme est " </span>,s )<br>
+Si s < 0 alors<br>
+        <span style="margin-left: 20px;">Ecrire(<span style="color:purple; font-weight:bold;">" la somme est négative "</span> )</span><br>
+Sinon<br>
+        <span style="margin-left: 20px;">si s > 0 alors</span><br>
+              <span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" la somme est positive "</span> )</span><br>
+        <span style="margin-left: 20px;">Sinon</span><br>
+              <span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" la somme est nulle "</span> )</span><br>
+        <span style="margin-left: 20px;">Finsi</span><br>
+Finsi<br>
+Fin.
+
+</td>
+<td >a=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre1 : "</span>))<br>
+b=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre2 : "</span>))<br>
+s=a+b<br>
+print(<span style="color:purple; font-weight:bold;">"la somme est: "</span>, s)<br>
+if s>0:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"la somme est positive"</span>)</span><br>
+elif s<0:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"la somme est négative"</span>)</span><br>
+else:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"la somme est nulle"</span>)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex6">exercice N°6</div></span> Exercice :6
+Ecrire un algorithme (programme python) qui permet de résoudre l’équation 1ère degré (ax+ b= 0)
+</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">equation</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">a, b</span>: réels<br>
+<span style="color:purple; font-weight:bold;">x</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" donner le nombre a: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" donner le nombre b: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+si a = 0 alors<br>
+       <span style="margin-left: 20px;">si b = 0 alors</span><br>
+            <span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" toutes les solutions sont possibles " </span>)</span><br>
+       <span style="margin-left: 20px;">sinon</span><br>
+<span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" pas de solution "</span> )</span><br>
+      <span style="margin-left: 20px;">Finsi</span><br>
+sinon<br>
+      <span style="margin-left: 20px;">X ← – b/a</span><br>
+      <span style="margin-left: 20px;">Ecrire(<span style="color:purple; font-weight:bold;">" la solution est " </span>, x)</span><br>
+Finsi<br>
+Fin.
+
+</td>
+<td >a=float(input(<span style="color:purple; font-weight:bold;">" donner le nombre a: "</span> ))<br>
+b=float(input(<span style="color:purple; font-weight:bold;">" donner le nombre b: "</span> ))<br>
+if a==0:<br>
+    if b==0:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">" toutes les solutions sont possibles "</span> )</span><br>
+    else:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">" pas de solution "</span> )</span><br>
+else:<br>
+    <span style="margin-left: 20px;">x=-b/a</span><br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">" la solution est "</span> , x)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex7">exercice N°7</div></span> Ecrire un algorithme (programme python) qui permet de résoudre l’équation de second degré (ax<sup>2</sup> + bx + c = 0)</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">equation</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">a, b, c,x,x1,x2, delta</span>: réels<br>
+<span style="color:purple; font-weight:bold;">x,x1,x2, delta</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre a: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre b: " </span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre c: "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">c</span>)<br>
+delta ← b*b- 4*a*c<br>
+si delta > 0 alors<br>
+       <span style="margin-left: 20px;">x1 ← (- b-racine(delta))/(2*a)</span><br>
+      <span style="margin-left: 20px;"> x2 ← (- b+racine(delta))/(2*a)</span><br>
+       <span style="margin-left: 20px;">Ecrire(<span style="color:purple; font-weight:bold;">"deux solutions :"</span> ,x1,<span style="color:purple; font-weight:bold;">" et "</span> ,x2)</span><br>
+Sinon<br>
+       <span style="margin-left: 20px;">si delta = 0 alors</span><br>
+               <span style="margin-left: 40px;">x ← – b/(2*a)</span><br>
+               <span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" une seule solution :"</span> ,x)</span><br>
+       <span style="margin-left: 20px;">Sinon</span><br>
+               <span style="margin-left: 40px;">Ecrire(<span style="color:purple; font-weight:bold;">" pas de solution dans R "</span> )</span><br>
+      <span style="margin-left: 20px;">Finsi</span><br>
+Finsi<br>
+Fin.
+
+</td>
+<td ><span style="color:purple; font-weight:bold;">from math import *</span><br>
+a=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre a: "</span>))<br>
+b=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre b: "</span>))<br>
+c=float(input(<span style="color:purple; font-weight:bold;">"taper le nombre c: "</span>))<br>
+delta = b*b- 4*a*c<br>
+if delta > 0:<br>
+    <span style="margin-left: 20px;">x1 = (- b-sqrt(delta))/(2*a)</span><br>
+    <span style="margin-left: 20px;">x2 = (- b+sqrt(delta))/(2*a)</span><br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"deux solutions :"</span> ,x1,<span style="color:purple; font-weight:bold;">" et " </span>,x2)</span><br>
+elif delta == 0:<br>
+    <span style="margin-left: 20px;">x = -b/(2*a)</span><br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"une seule solution :"</span> ,x)</span><br>
+else:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">" pas de solution dans R " </span>)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex8">exercice N°8</div></span> On veut calculer le montant des impôts d’un salarie. La grille à utiliser est la suivante :
+<conteneur> <img src="img/ex8.png" ></conteneur>
+Ecrire un algorithme (programme python) qui lit le salaire brut et affiche le montant des impôts et le salaire net</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">salaire_brut</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">sb</span>:réel<br>
+<span style="color:purple; font-weight:bold;">m,sn </span>:réels<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" donner le salaire brut "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">sb</span>)<br>
+Si(sb<1000) alors <br>
+        <span style="margin-left: 20px;"> m ← (sb*5)/100 </span><br>
+Sinon <br>
+         <span style="margin-left: 20px;">Si (sb≥1000) et (sb≤2000) alors</span><br>
+                <span style="margin-left: 40px;">m ←(sb*10)/100</span><br>
+         <span style="margin-left: 20px;">Sinon</span><br>
+                <span style="margin-left: 40px;">m ← (sb*20)/100</span><br>
+        <span style="margin-left: 20px;">Finsi</span><br>
+Finsi<br>
+sn ← sb-m<br>
+Écrire(<span style="color:purple; font-weight:bold;">" le montant des impôts est "</span> ,m)<br>
+Écrire(<span style="color:purple; font-weight:bold;">" le salaire net est "</span> ,sn)<br>
+Fin.
+
+</td>
+<td >sb=float(input(<span style="color:purple; font-weight:bold;">"donner le salaire brut : "</span>))<br>
+if (sb<1000):<br>
+     <span style="margin-left: 20px;">m = (sb*5)/100</span><br>
+elif (sb>=1000) and (sb<=2000):<br>
+     <span style="margin-left: 20px;">m =(sb*10)/100</span><br>
+else:<br>
+     <span style="margin-left: 20px;">m =(sb*20)/100</span><br>
+    sn = sb-m<br>
+print(<span style="color:purple; font-weight:bold;">"le montant des impôts est: "</span> ,m)<br>
+print(<span style="color:purple; font-weight:bold;">"le salair net est "</span> ,sn)
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex9">exercice N°9</div></span> Ecrire un algorithme (programme python) qui permet classer 3 nombres d’une manière croissante</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">croissante</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">x,y,z,m </span>:réels<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1 : " </span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1 : "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1 : "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">c</span>)<br>
+Si (a>b) alors<br>
+<span style="margin-left: 20px;">b←a</span><br>
+<span style="margin-left: 20px;">a←m</span><br>
+<span style="margin-left: 20px;">Finsi</span><br>
+Si (b>c) alors<br>
+<span style="margin-left: 20px;">m←c</span><br>
+<span style="margin-left: 20px;">c←b</span><br>
+<span style="margin-left: 20px;">b←m</span><br>
+Finsi<br>
+Si (a>b) alors<br>
+<span style="margin-left: 20px;">m←b</span><br>
+<span style="margin-left: 20px;">b←a</span><br>
+<span style="margin-left: 20px;">a←m</span><br>
+Finsi<br>
+Écrire (a,  <span style="color:purple; font-weight:bold;">"<"</span> , b , <span style="color:purple; font-weight:bold;">"<"</span>, c)<br>
+Fin.
+
+</td>
+<td >a=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre1 : "</span>))<br>
+b=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre2 : "</span>))<br>
+c=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre3 : "</span>))<br>
+if a>b:<br>
+    <span style="margin-left: 20px;">m=b</span><br>
+    <span style="margin-left: 20px;">b=a</span><br>
+    <span style="margin-left: 20px;">a=m</span><br>
+if b>c:<br>
+    <span style="margin-left: 20px;">m=c</span><br>
+    <span style="margin-left: 20px;">c=b</span><br>
+    <span style="margin-left: 20px;">b=m</span><br>
+if a>b:<br>
+    <span style="margin-left: 20px;">m=b</span><br>
+    <span style="margin-left: 20px;">b=a</span><br>
+    <span style="margin-left: 20px;">a=m </span><br>  
+print(a,  <span style="color:purple; font-weight:bold;">"<"</span> , b , <span style="color:purple; font-weight:bold;">"<"</span> ,c)
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex10">exercice N°10</div></span> Ecrire un algorithme (programme python) qui permet d’afficher le signe du produit de deux entiers sans faire la multiplication</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">tester_produit</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">a,b </span>:entier<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre1 "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" le nombre2 "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+Si(a>0) et (b > 0) alors<br>
+        <span style="margin-left: 20px;">Écrire(<span style="color:purple; font-weight:bold;">" le produit est positif "</span> )</span><br>
+Sinon<br>
+        <span style="margin-left: 20px;">Si(a<0) et (b <0) alors</span><br>
+                <span style="margin-left: 40px;">Écrire(<span style="color:purple; font-weight:bold;">"le produit est positif "</span>)</span><br>
+        <span style="margin-left: 20px;">Sinon</span><br>
+                 <span style="margin-left: 60px;">Si(a=0) ou (b =0) alors</span><br>
+                         <span style="margin-left: 80px;">Écrire(<span style="color:purple; font-weight:bold;">" le produit est nul "</span> )</span><br>
+                  <span style="margin-left: 60px;">sinon</span><br>
+                         <span style="margin-left: 80px;">Écrire(<span style="color:purple; font-weight:bold;">" le produit est négatif "</span> )</span><br>
+                 <span style="margin-left: 60px;">Finsi</span><br>
+         <span style="margin-left: 20px;">Finsi</span><br>
+Finsi<br>
+Fin.
+
+
+</td>
+<td >a=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre1 : "</span>))<br>
+b=int(input(<span style="color:purple; font-weight:bold;">"taper le nombre2 : "</span>))<br>
+if a>0 and b>0:<br>
+       <span style="margin-left: 20px;"> print(<span style="color:purple; font-weight:bold;">"le produit est positif"</span>)</span><br>
+elif a<0 and b<0:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le produit est positif"</span>)</span><br>
+elif a==0 or b==0:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le produit est nul"</span>)</span><br>
+else:<br>
+        <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"le produit est négatif"</span>)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:red;text-decoration: green wavy underline;"><div id="ex11">exercice N°11</div></span>  Ecrire un algorithme (programme Python) qui donne la mention selon la moyenne générale obtenue par un élève :<br>
+<span style="margin-left: 20px;">- Si 0 ≤ moyenne < 4    : très faible</span><br>
+<span style="margin-left: 20px;">- Si 4 ≤ moyenne < 8    : faible</span><br>
+<span style="margin-left: 20px;">- Si 8 ≤ moyenne < 10    : insuffisant</span><br>
+<span style="margin-left: 20px;">- Si 10 ≤ moyenne < 12    : Passable</span><br>
+<span style="margin-left: 20px;">- Si 12  ≤  moyenne < 14    : Assez bien</span><br>
+<span style="margin-left: 20px;">- Si 14  ≤  moyenne < 16    : Bien</span><br>
+<span style="margin-left: 20px;">- Si 16  ≤  moyenne < 18    : Très bien</span><br>
+<span style="margin-left: 20px;">- Si 18  ≤  moyenne < 20    : Excellent</span><br>
+<span style="margin-left: 20px;">- dans les autres cas : moyenne non valide</span>
+
+</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution algorithme </span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:red;text-decoration: green wavy underline;background: #F4D03F">Solution python </span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">moyenne</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">a,b </span>:réels<br>
+<span style="color:purple; font-weight:bold;">m</span> :réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la première note: "</span>))<br>
+Lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la première note: "</span>))<br>
+Lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+m←a+b<br>
+écrire(<span style="color:purple; font-weight:bold;">"votre moyenne est"</span>, m)<br>
+si m>0 et m<4 alors<br>
+    <span style="margin-left: 20px;"> écrire(<span style="color:purple; font-weight:bold;">" très faible "</span>)</span><br>
+sinon<br>
+    <span style="margin-left: 20px;"> si m>=4 et m<8 alors</span><br>
+          <span style="margin-left: 40px;"> écrire (<span style="color:purple; font-weight:bold;">"faible "</span>)</span><br>
+    <span style="margin-left: 20px;"> sinon</span><br>
+           <span style="margin-left: 40px;"> si m>=8 et m<10 alors</span><br>
+                    <span style="margin-left: 60px;"> écrire (<span style="color:purple; font-weight:bold;">"insuffisant "</span>)</span><br>
+           <span style="margin-left: 40px;"> sinon</span><br>
+                    <span style="margin-left: 60px;"> si m>=10 et m<12 alors</span><br>
+                             <span style="margin-left: 80px;"> écrire (<span style="color:purple; font-weight:bold;">"Passable "</span>)</span><br>
+                    <span style="margin-left: 60px;"> sinon</span><br>
+                             <span style="margin-left: 80px;"> si m>=12 et m<14 alors</span><br>
+                                      <span style="margin-left: 100px;"> écrire (<span style="color:purple; font-weight:bold;">"Assez bien "</span>)</span><br>
+                             <span style="margin-left: 80px;"> sinon</span><br>
+                                       <span style="margin-left: 100px;"> si m>=14 et m<16 alors</span><br>
+                                                 <span style="margin-left: 120px;">print(<span style="color:purple; font-weight:bold;">"Bien "</span>)</span><br>
+                                       <span style="margin-left: 100px;"> sinon</span><br>
+                                                 <span style="margin-left: 120px;"> si m>=16 et m<18 alors</span><br>
+                                                        <span style="margin-left: 140px;"> écrire (<span style="color:purple; font-weight:bold;">"Très bien "</span>)</span><br>
+                                                  <span style="margin-left: 120px;"> sinon</span><br>
+                                                        <span style="margin-left: 140px;"> si m>=18 et m<=20 alors</span><br>
+                                                                 <span style="margin-left: 160px;"> écrire (<span style="color:purple; font-weight:bold;">"Excellent "</span>)</span><br>
+                                                        <span style="margin-left: 140px;"> sinon</span><br>
+                                                          <span style="margin-left: 160px;"> écrire (<span style="color:purple; font-weight:bold;">"non valide "</span>)</span><br>
+                                                        <span style="margin-left: 140px;"> Finsi</span><br>
+                                                 <span style="margin-left: 120px;"> Finsi</span><br>
+                                      <span style="margin-left: 100px;"> Finsi</span><br>
+                            <span style="margin-left: 80px;"> Finsi</span><br>
+                    <span style="margin-left: 60px;"> Finsi</span><br>
+          <span style="margin-left: 40px;"> Finsi</span><br>
+    <span style="margin-left: 20px;"> Finsi</span><br>
+Finsi<br>
+Fin.
+
+</td>
+<td >x=float(input(<span style="color:purple; font-weight:bold;">"taper la première note: "</span>))<br>
+y=float(input(<span style="color:purple; font-weight:bold;">"taper la deuxième note: "</span>))<br>
+m=(x+y)/2<br>
+print(<span style="color:purple; font-weight:bold;">"votre moyenne est"</span>, m)<br>
+if m>=0 and m<4:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"très faible "</span>)</span><br>
+elif m>=4 and m<8:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"faible "</span>)</span><br>
+elif  m>=8 and m<10:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"insuffisant "</span>)</span><br>
+elif m>=10 and m<12:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Passable "</span>)</span><br>
+elif m>=12 and m<14:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Assez bien "</span>)</span><br>
+elif m>=14 and m<16:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Bien "</span>)</span><br>
+elif m>=16 and m<18:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Très bien "</span>)</span><br>
+elif m>=18 and m<=20:<br>
+    <span style="margin-left: 20px;">print(<span style="color:purple; font-weight:bold;">"Excellent "</span>)</span><br>
+else:<br>
+   <span style="margin-left: 20px;"> print(<span style="color:purple; font-weight:bold;">"non valide "</span></span>)</span>
+
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+
+
+
+<BR>
+
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#ff0000;background:powderblue;">  <a href="evaluations.html">Evaluations</a></span> <span style="color:#ff0000;"><strong>///</strong></span>  <span style="color:#ff0000;background:powderblue;"> </span>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+   <footer>
+      mohamedelyaagoubi2013@gmail.com<br>
+      Mohamed elyaagoubi <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/correction3.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:23:31 GMT -->
+</html>
