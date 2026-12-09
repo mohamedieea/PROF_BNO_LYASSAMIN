@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/correction1.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:21:38 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄ <a href="evaluations.html">Evaluations</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li ><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li ><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="serie2.html">Série N°2 </a>►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<div class="mot3"> 
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="color:#000080;"><span style="text-align:center;">Série1- </span></span></strong><strong class="mot2">Correction</strong> </p>
+[<a href="ch2cours/correction1.pdf">Cliquer ici pour télécharger le fichier en format PDF</a>]
+</div>
+
+
+<hr><br>
+
+</table>
+</p1>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+
+
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex1">exercice N°1</div></span> Quelles seront les valeurs des variables A, B,C et D après exécution des instructions suivantes ?
+
+<conteneur> <img src="img/ex1.png" ></conteneur></td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >A←5, B←11, C← 19, D← 28</td>
+<td >A=-2, B=2, C=-1, D=2</td>
+ 
+</table>
+
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff"><div id="ex2">exercice N°2</div></span> Ecrire un programme (programme python) qui demande à l'utilisateur de saisir son nom et de lui afficher son nom avec un message de bienvenue !</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">Bienvenue</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">nom</span>: chaine<br>
+début<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez votre nom : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">nom</span>)<br>
+écrire(<span style="color:purple; font-weight:bold;">"bienvenue "</span>, nom)<br>
+fin.
+</td>
+<td >nom = input(<span style="color:purple; font-weight:bold;">"Tapez votre nom : "</span>)<br>
+print(<span style="color:purple; font-weight:bold;">"Bienvnue  : "</span> , nom)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex3">exercice N°3</div></span> Écrire un algorithme (programme python) permettant de saisir le nom et l'âge de l'utilisateur et afficher "Bonjour ..., tu as ... ans." en remplaçant les ... par respectivement le nom et l'âge</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">Bonjour</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">nom</span>: chaine<br>
+<span style="color:purple; font-weight:bold;">age</span> : entier<br>
+début<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez votre nom : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">nom</span>)<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez votre âge : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">age</span>)<br>
+écrire(<span style="color:purple; font-weight:bold;">"bonjour "</span>, nom,<span style="color:purple; font-weight:bold;">": tu as "</span>,age ,<span style="color:purple; font-weight:bold;">" ans"</span> )<br>
+fin.
+</td>
+<td >nom = input(<span style="color:purple; font-weight:bold;">"Tapez votre nom : "</span>)<br>
+age = input(<span style="color:purple; font-weight:bold;">"Tapez votre age : "</span>)<br>
+print(<span style="color:purple; font-weight:bold;">"bonjour "</span>, nom,<span style="color:purple; font-weight:bold;">": tu as "</span>,age ,<span style="color:purple; font-weight:bold;">" ans"</span> )
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex4">exercice N°4</div></span> Ecrire un algorithme (programme python) qui calcule et affiche la somme et le produit de deux nombres réels</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">calcule</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">a,b</span>: réel<br>
+<span style="color:purple; font-weight:bold;">s,p</span>: réel<br>
+début<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez le nombre a : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">a</span>)<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez le nombre b : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">b</span>)<br>
+s←a+b<br>
+p←a*b<br>
+écrire(<span style="color:purple; font-weight:bold;">"la somme de a et b est "</span>, s)<br>
+écrire("<span style="color:purple; font-weight:bold;">le produit de a et b est "</span>, p)<br>
+fin.
+</td>
+<td >a = float(input(<span style="color:purple; font-weight:bold;">"Tapez la valeur du nombre a : "</span>))<br>
+b = float(input(<span style="color:purple; font-weight:bold;">"Tapez la valeur du nombre b : "</span>))<br>
+s = a+b<br>
+p = a*b<br>
+print(<span style="color:purple; font-weight:bold;">"La somme de a et de b est "</span> , s)<br>
+print(<span style="color:purple; font-weight:bold;">"Le produit de a et de b est " </span>, p)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex5">exercice N°5</div></span> Ecrire un algorithme (programme python) qui calcule et affiche le périmètre d’un cercle (p=2*Pi*R)</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">perimetre</span><br>
+Constante<br>
+<span style="color:purple; font-weight:bold;">pi=3.14</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">r</span>: réel<br>
+début<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez le rayon du cercle : "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">r</span>)<br>
+p←2*pi*r<br>
+écrire(<span style="color:purple; font-weight:bold;">"Le périmètre est " </span>, p)<br>
+fin.
+</td>
+<td ># Importer le nombre pi qui se trouve sur la bibliothèque math<br>
+<span style="color:purple; font-weight:bold;">from math import pi </span><br>
+r = float(input(<span style="color:purple; font-weight:bold;">"Tapez le rayon du cercle : "</span>))<br>
+p = 2*pi*r<br>
+print(<span style="color:purple; font-weight:bold;">"Le périmètre est " </span>, p)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex6">exercice N°6</div></span> Ecrire un algorithme (programme python) qui calcule et affiche la moyenne de 3 notes sachant que les coefficients de ces 3 notes sont respectivement 3 , 2 et 5</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">moyenne</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">a,b,c</span>: réel<br>
+<span style="color:purple; font-weight:bold;">m</span> :réel<br>
+début<br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez la note1: "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">a</span>) <br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez la note2: "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">b</span>) <br>
+écrire(<span style="color:purple; font-weight:bold;">"Tapez la note3: "</span>)<br>
+lire(<span style="color:purple; font-weight:bold;">c</span>) <br>
+m←(a*3+b*2+c*5)/10<br>
+écrire(<span style="color:purple; font-weight:bold;">"la moyenne est "</span>, m) <br>
+fin.
+</td>
+<td >a = float(input(<span style="color:purple; font-weight:bold;">"taper la note1 "</span>))<br>
+b = float(input(<span style="color:purple; font-weight:bold;">"taper la note2 "</span>))<br>
+c = float(input(<span style="color:purple; font-weight:bold;">"taper la note3 "</span>))<br>
+m=(a*3+b*2+c*5)/10<br>
+print(<span style="color:purple; font-weight:bold;">"la moyenne est "</span>, m)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex7">exercice N°7</div></span> Ecrire un algorithme (programme python) qui lit le prix HT d’un article, le nombre d’articles et le taux de TVA, et qui fournit le prix total TTC correspondant. Faire en sorte que des libellés apparaissent clairement.</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">prixtotal</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">HT,TVA,TTC</span>: réel<br>
+<span style="color:purple; font-weight:bold;">N</span>: entier<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le prix hors taxes "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">HT</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre d’articles "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">N</span>)<br>
+Ecrire("taper le taux de tva ")<br>
+Lire(<span style="color:purple; font-weight:bold;">TVA</span>)<br>
+
+TTC← HT * N + HT*N*TVA<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" Le prix total TTC est "</span> , TTC)<br>
+Fin.
+</td>
+<td >HT=float(input(<span style="color:purple; font-weight:bold;">"taper le prix hors taxes "</span>))<br>
+N=int(input(<span style="color:purple; font-weight:bold;">"taper le nombres d'articles "</span>))<br>
+TVA=float(input(<span style="color:purple; font-weight:bold;">"taper le taux de TVA "</span>))<br>
+TTC = HT*N + HT*N*TVA<br>
+print(<span style="color:purple; font-weight:bold;">"Le prix total TTC est "</span>, TTC)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex8">exercice N°8</div></span> Etant données quatre nombres A, B, C et D représentant 4 chiffres entre 0 et 9. Ecrire un algorithme (programme python) qui retourne le nombre N = ABCD (exemple A=5, B=8, C=2 et D=3, N= 5823).</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">nombre</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">A,B,C,D</span>: entier<br>
+<span style="color:purple; font-weight:bold;">N</span>: entier<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre A "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">A</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le nombre B " </span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">B</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"taper le nombre C "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">C</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"taper le nombre D "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">D</span>)<br>
+
+N← A*1000+B*100+C*10+D<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" le nombre est: "</span> , N)<br>
+Fin.
+</td>
+<td >A=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre A "</span>))<br>
+B=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre B "</span>))<br>
+C=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre C "</span>))<br>
+D=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre D "</span>))<br>
+N= A*1000+B*100+C*10+D <br>
+print(<span style="color:purple; font-weight:bold;">"Le nombre est "</span>, N)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex9">exercice N°9</div></span> Connaissant le prix d’achat d’un produit, le frais de transport et son prix de vente. Ecrire un algorithme (programme python) qui affiche le bénéfice réalisé</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">benifice</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">A, T, V</span>: réel<br>
+<span style="color:purple; font-weight:bold;">B</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le prix d’achat "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">A</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper le frais de transport "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">T</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"taper le prix de vente "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">V</span>)<br>
+B← V – (A+T)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" le bénifice est " </span>, B)<br>
+Fin.
+</td>
+<td >A=float(input(<span style="color:purple; font-weight:bold;">"taper le prix d’achat "</span>))<br>
+T=float(input(<span style="color:purple; font-weight:bold;">"taper le frais de transport "</span>))<br>
+V=float(input(<span style="color:purple; font-weight:bold;">"taper le prix de vente"</span>))<br>
+B = V – (A+T)<br>
+print(<span style="color:purple; font-weight:bold;">"Le bénifice est"</span>, B)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex10">exercice N°10</div></span> Écrire un algorithme (programme python) qui demander à l'utilisateur de saisir les longueurs et largeurs d'un rectangle, afficher sa surface.</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">SURFACE</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">L,F</span>: réel<br>
+<span style="color:purple; font-weight:bold;">S</span>: réel<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la valeur de la longueur "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">l</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" taper la valeur de la largeur  "</span> )<br>
+Lire(<span style="color:purple; font-weight:bold;">g</span>)<br>
+s← l * g<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" la surface est "</span>, s, <span style="color:purple; font-weight:bold;">" Mètre carré"</span>)<br>
+Fin.
+</td>
+<td >l=int(input(<span style="color:purple; font-weight:bold;">"taper la valeur de la longueur "</span>))<br>
+g=int(input(<span style="color:purple; font-weight:bold;">"taper la valeur de la largeur  "</span>))<br>
+s = l*g<br>
+print(<span style="color:purple; font-weight:bold;">"la surface est "</span>, s, <span style="color:purple; font-weight:bold;">" Mètre carré"</span>)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex11">exercice N°11</div></span> Écrire un algorithme (programme python) qui permet d’effectuer une permutation circulaire des valeurs de trois Variables x, y, z (la valeur de y dans x, la valeur de z dans y et la valeur de x dans z).<br>
+N B: L’affichage se fait après l’échange (Permutation)
+</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">permutation</span><br>
+Variables<br>
+<span style="color:purple; font-weight:bold;">A,B,C , Z</span>: entier<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" Taper le nombre A "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">A</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" Taper le nombre B " </span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">B</span>)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"Taper le nombre C"</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">C</span>)<br>
+Z←A<br>
+A←B<br>
+B←C<br>
+C←Z<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"A= "</span>, A)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"B= "</span>, B)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"C= "</span>, C)<br>
+Fin.
+</td>
+<td >A=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre A "</span>))<br>
+B=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre B "</span>))<br>
+C=int(input(<span style="color:purple; font-weight:bold;">"Taper le nombre C "</span>))<br>
+Z=A<br>
+A=B<br>
+B=C<br>
+C=Z<br>
+print(<span style="color:purple; font-weight:bold;">"A= "</span>, A)<br>
+print(<span style="color:purple; font-weight:bold;">"B= "</span>, B)<br>
+print(<span style="color:purple; font-weight:bold;">"C= "</span>, C)
+</td>
+ 
+</table>
+<!--------------------------------------------------------------------------------------------------------------------->
+</table>
+
+<table width="96%" border="2" bgcolor="#EFFDED" align="center" class="ret" >
+<tr >
+   <td colspan="2"  ><span style="color:#1e293b;text-decoration: green wavy underline;"><div id="ex12">exercice N°12</div></span> Ecrire un algorithme (programme python) qui demande un nombre entier à l’utilisateur, puis affiche la valeur absolue de ce nombre</td>
+ </tr>
+
+ <tr bgcolor="#B0F2B6" >
+    <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution algorithme</span> </td>
+  <td style ="text-align:center ;" width="50%" ><span style="color:#1e293b;text-decoration: green wavy underline;background: #e0ecff">Solution python</span></td>
+ </tr>
+
+<tr>
+   <td >Algorithme <span style="color:purple; font-weight:bold;">valeur_absolue</span><br>
+Variable<br>
+<span style="color:purple; font-weight:bold;">x,y</span>: entier<br>
+Début<br>
+Ecrire(<span style="color:purple; font-weight:bold;">" Taper un nombre  "</span>)<br>
+Lire(<span style="color:purple; font-weight:bold;">x</span>)<br>
+y←abs(x)<br>
+Ecrire(<span style="color:purple; font-weight:bold;">"la valeur absolue de  "</span>, x, <span style="color:purple; font-weight:bold;">"est"</span> , y)<br>
+Fin.
+</td>
+<td >x=int(input(<span style="color:purple; font-weight:bold;">"Taper un nombre "</span>))<br>
+y=abs(x)<br>
+print(<span style="color:purple; font-weight:bold;">"la valeur absolue de  "</span>, x, <span style="color:purple; font-weight:bold;">"est"</span> , y)<br>
+</td>
+ 
+</table>
+
+
+
+<BR>
+
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;">  <a href="evaluations.html">Evaluations</a></span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="serie2.html"> <span style="color:#1e293b000;background:#e0ecff;">Série d'exercices N°2 </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/correction1.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:22:11 GMT -->
+</html>

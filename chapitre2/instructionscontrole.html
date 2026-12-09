@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/instructionscontrole.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:25 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄<a href="instructionsdebase.html">Précèdent</a></a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li class="element"><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li ><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="ide.html">Suivant </a>►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<conteneur> <a href="ch2cours/instructionscontrole.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+
+<div style="background:#e0ecff;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" >Structures de contrôle de base</strong>
+<ul>
+  <li > <strong class="mot44">► Structure sélective</strong></li>
+  <li > <strong class="mot44">► Structure alternative</strong></li>
+   <li > <strong class="mot44">► Structure alternative imbriquée</strong></li>
+  
+
+
+
+
+
+
+</ul>
+</li>
+</ul>
+</div>
+<hr><br>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">V) Structures de contrôle de base</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. Structure sélective</span></span></strong></h3>
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<table border="2" bgcolor="olive" align="center" class="ret">
+<tbody>
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+<tr>
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">si</span> condition <span class="mot2" style="font-weight: bold;">alors</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions </strong><br>
+<strong> <span class="mot2" style="font-weight: bold;">finsi</span> </strong></td>
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">if</span> condition <span class="mot2" style="font-weight: bold;">:</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions </strong><br>
+</tr>
+</tbody>
+</table><BR>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+
+<p class="retrait2", style="text-align:justify; font-weight: bold";> Si la condition est vérifiée alors le bloc d'instructions sera exécuté, si non il sera ignoré</p>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. Structure alternative</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<table border="2" bgcolor="olive" align="center" class="ret">
+<tbody>
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+<tr>
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">si</span> condition <span class="mot2" style="font-weight: bold;">alors</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions1 </strong><br>
+<span class="mot2" style="font-weight: bold;">sinon</span><br>
+<strong style="margin-left: 45px;">bloc d'instructions2 </strong><br>
+<strong> <span class="mot2" style="font-weight: bold;">finsi</span> </strong></td>
+
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">if</span> condition <span class="mot2" style="font-weight: bold;">:</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions1 </strong><br>
+<span class="mot2" style="font-weight: bold;">else:</span><br>
+<strong style="margin-left: 45px;">bloc d'instructions2 </strong><br>
+</td>
+</tr>
+</tbody>
+</table><BR>
+
+<p class="retrait2", style="text-align:justify; font-weight: bold";> Si la condition est vérifiée alors le bloc d’instructions1 sera exécuté, et le bloc d’instructions2 sera ignoré, sinon le bloc d’instructions2 sera exécuté et le bloc d’instructions1 sera ignoré</p>
+
+
+
+<BR>
+
+
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">3. Structure alternative imbriquée</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<table border="2" bgcolor="olive" align="center" class="ret">
+<tbody>
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Algorithmique</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Syntaxe Python</span></strong></td>
+<tr>
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">si</span> condition1 <span class="mot2" style="font-weight: bold;">alors</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions1 </strong><br>
+<span class="mot2" style="font-weight: bold;">sinon</span><br>
+
+<strong> <span class="mot2" style="font-weight: bold;">si</span> condition2 <span class="mot2" style="font-weight: bold;">alors</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions2 </strong><br>
+<span class="mot2" style="font-weight: bold;">sinon</span><br>
+<strong style="margin-left: 45px;">bloc d'instructions3 </strong><br>
+<strong> <span class="mot2" style="font-weight: bold;">finsi</span> </strong></td>
+
+<td style ="padding: 6px; "><strong> <span class="mot2" style="font-weight: bold;">if</span> condition1 <span class="mot2" style="font-weight: bold;">:</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions1 </strong><br>
+<strong> <span class="mot2" style="font-weight: bold;">elif</span> condition2 <span class="mot2" style="font-weight: bold;">:</span></strong><br>
+<strong style="margin-left: 45px;">bloc d'instructions2 </strong><br>
+<span class="mot2" style="font-weight: bold;">else:</span><br>
+<strong style="margin-left: 45px;">bloc d'instructions3 </strong><br>
+</td>
+</tr>
+</tbody>
+</table><BR>
+
+
+
+<p1><span style="font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #e0ecff;">‼ Dans une structure alternative, un bloc d’instruction peut être, à son tour, une structure sélective ou une structure alternative </span></p1>
+
+<BR>
+<BR>
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;">  <a href="instructionsdebase.html">Précèdent</a></span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="ide.html"> <span style="color:#1e293b000;background:#e0ecff;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/instructionscontrole.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:32 GMT -->
+</html>

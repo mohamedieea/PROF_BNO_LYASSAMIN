@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/donnees.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:01 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄<a href="algorithme.html">Précèdent</a></a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Algorithmique et programmation Paython &ensp;</a>
+      <ul class="sous">
+        <li ><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li class="element"><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li ><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li ><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li ><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="structure.html">Suivant </a>►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<conteneur> <a href="ch2cours/donnees.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+
+<div style="background:#e0ecff;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" >Notions de données</strong>
+<ul>
+  <li > <strong class="mot4">► Les constantes et les variables</strong></li>
+  <li > <strong class="mot4">► Types de données</strong></li>
+  <li > <strong class="mot4">► La conversion de type </strong></li>
+
+</ul>
+</li>
+</ul>
+</div>
+<hr><br>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">II) Notions de données</span></span></strong></h3>
+
+<p class="retrait2", style="text-align:justify;">Les données sont des informations nécessaires au déroulement d’un algorithme. 
+
+On distingue deux catégories :  les constantes et les variables.</p>
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. Les variables</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<p class="retrait2", style="text-align:justify;">■  Une variable est un objet dont le contenu peut être modifié par une action durant l’exécution d’un algorithme.</p>
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+
+<p class="retrait2", style="text-align:justify;">■ Une variable est caractérisée par son nom (identificateur), sa valeur (contenu) et son type.</p>
+
+
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. Les constantes</span></span></strong></h3>
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+<p class="retrait2", style="text-align:justify;">■ Une constante est une donnée fixe qui ne varie pas durant l’exécution d’un algorithme.</p>
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+
+
+<p class="retrait2", style="text-align:justify;">■ Une constante est caractérisée par son nom et sa valeur (fixe).  
+</p>
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">3. Les types de données</span></span></strong></h3>
+
+
+
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">Entier</SPAN>: Ce type contient des nombres positifs ou négatifs (sans fraction ni décimale)</p>
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">Réel</SPAN>: Ce type contient des nombres à virgule flottante. Il est spécifié par un point décimal</p>
+
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">Caractère</SPAN>: Ce type ne peut contenir qu'un seul et unique caractère.</p>
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">Chaine de caractères</SPAN>: Ce type représente une suite de caractères délimitée soit par</p>
+<p class="retrait3", style="text-align:justify;">des apostrophes ('...'), soit par des guillemets ("...").  </p>
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">booléen </SPAN>: Les variables de type booléen ne prennent que deux valeurs : vrai (True) ou faux (False).</p>
+
+
+
+
+<!--
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-->
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="text-decoration:underline;"><span style="color:#000080;"><span style="text-align:center;">En résumé</span></span></span></strong></p><br>
+
+<table border="2" bgcolor="olive" align="center" class="ret" width="95%" >
+<tbody>
+
+<tr>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Types de données</span></strong></td>
+<td style ="padding: 6px; text-align:center ;"><strong><span style="color:#0000ff;">Type associé en python</span></strong></td>
+<td style ="padding: 6px; text-align:center ;" ><strong><span style="color:#0000ff;">Exemples</span></strong></td>
+</tr>
+
+<tr>
+<td><strong>entier</strong></td>
+<td><strong>int</strong></td>
+<td><strong>12, -2, 275</strong></td>
+</tr>
+
+<tr>
+<td><strong>réel</strong></td>
+<td><strong>float</strong></td>
+<td><strong>0.225 , -12.45</strong></td>
+</tr>
+
+<tr>
+<td><strong>Chaine de<br> caractères</strong></td>
+<td><strong>str</strong></td>
+<td><strong><span class="mot2">"</span> Bonjour<span class="mot2">"</span>, <span class="mot2">'</span>kamal',<br> <span class="mot2">"</span> lundi2022<span class="mot2">"</span>, <span class="mot2">"</span> 5421<span class="mot2">"</span></strong></td>
+</tr>
+<tr>
+<td><strong>booléen</strong></td>
+<td><strong>bool</strong></td>
+<td><strong>vrai (True) ou faux (False).</strong></td>
+</tr>
+
+
+
+
+
+</tbody>
+</table><BR>
+<p  ><p1><span style="font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #e0ecff;">‼ En python, il n’y a pas de type de données caractère, un caractère est une chaine (str) de longueur un (1).</span></p1></p><br>
+
+<BR>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">4. La conversion de type </span></span></strong></h3>
+
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">int()</SPAN>: renvoie un nombre entier à partir d'un réel ou d’une chaîne (à condition que la chaîne représente un nombre entier)</p>
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">float()</SPAN>: renvoie un nombre réel à partir d’un entier, ou d’une chaîne (à condition que la chaîne </p>
+<p class="retrait4", style="text-align:justify;">représente un réel ou un entier)</p>
+
+<p class="retrait2", style="text-align:justify;">■ <SPAN class="mot">str()</SPAN>: renvoie une chaîne à partir d’un entier, ou d’un réel</p>
+<br><hr>
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;">  <a href="algorithme.html">Précèdent</a></span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="structure.html"> <span style="color:#1e293b000;background:#e0ecff;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/donnees.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:18 GMT -->
+</html>
