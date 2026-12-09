@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/logiciels.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:40 GMT -->
+<head>
+  <title>Système Informatique</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%"><a href="carte_mere.html">Précèdent</a></a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
+      <ul class="sous">
+        <li ><a href="definitions.html">I- Notions et définitions</a></li>
+        <li ><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+        <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+        <li><a href="carte_mere.html">IV- La carte mère</a></li>
+        <li class="element"><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+        <li><a href="eval_syst.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="eval_syst.html">Evaluation</a></td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<conteneur> <a href="../ch1cours/logiciels.pdf"><img src="../telecharger.png" ></a></conteneur><br>
+
+<T2>V- Type des logiciels</T2>
+<T4>
+  <ol >
+  <li >1- Logiciels de base</li> 
+  <li >2- Logiciels dapplications</li>
+</ol>
+</T4>
+
+
+
+
+
+<p1><T2>1- Les logiciels de base : </T2></p1><br>
+<p1>Comportent des programmes nécessaires au bon fonctionnement et l'exploitation de l'ordinateur. Le logiciel de base le plus important est le système d’exploitation. </p1><br>
+<T34><u>Exemples:</u> </T34><br>
+
+<p class = "marge2"><p5>
+<T33>•Windows </T33>( XP, Vista, 7, 8,10,11)<br>
+<T33>• Unix</T33> (Debian, Gentoo ; Ubuntu, Linux Mint, Kali Linux ….)<br>
+<T33>• MAC OS</T33> (Mac OS X Tiger, Mac OS X Panther, Mac OS X Leopard, macOS Mojave …..)<br>
+<T33>• Android et IOS</T33> pour les téléphones mobiles<br>
+
+</p5></p>
+
+
+<p1><T2>2- Les logiciels d'applications :</T2></p1><br>
+<p1>Ils permettent l’utilisateur de répondre à ses propres besoins ou faire des traitements particuliers. </p1><br>
+<T34><u>Exemples:</u> </T34><br>
+
+
+<p class = "marge2"><p5>
+<T33>•Les Texteurs : </T33>sont des logiciels de traitement de texte (Exemples : Word, open office org, …).<br>
+<T33>• Les Tableurs :</T33> sont des logiciels de gestion des tableaux (Exemples : Excel, Loutis, …)<br>
+<T33>• Les navigateurs :</T33> sont des logiciels conçus pour consulter le World Wide Web (Exemples : Mozilla Firefox, Google chrome, Opera…).<br>
+<T33>• Les antivirus :</T33> sont des logiciels qui permettent de détecter et supprimer les mauvais programmes. ( Exemples : Avaste, AVG, Panda, … . )<br>
+
+
+<T33>• Les logiciels de traitement de vidéo :</T33> (Exemples: Windows Movie Maker, Camtazia, PoweDVDCréator, ….).<br>
+<T33>• Logiciels de traitements d’image :</T33> sont des logiciels permettant de modifier des images et de créer des dessins. (Exemples : Paint, PhotoFilter, PhotoShop)<br>
+</p5></p>
+
+<br>
+<br>
+<br>
+<br>
+
+
+
+
+<p>-</p>
+<p>-</p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/logiciels.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:52 GMT -->
+</html>

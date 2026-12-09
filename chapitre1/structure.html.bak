@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/structure.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:11 GMT -->
+<head>
+  <title>Système Informatique</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%"><a href="representation.html">Précèdent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
+      <ul class="sous">
+        <li><a href="definitions.html">I- Notions et définitions</a></li>
+        <li ><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+        <li class="element"><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+        <li><a href="carte_mere.html">IV- La carte mère</a></li>
+        <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+        <li><a href="eval_syst.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="carte_mere.html">suivant</a></td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<conteneur> <a href="../ch1cours/structure.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+<T2>III- Structure de base d'un système informatique </T2>
+
+<T4>
+  <ol >
+  <li ><a href="#cshf" class = "mgs">1- Schéma fonctionnel d’un système informatique</a></li>
+  <li ><a href="#uct" class = "mgs">2- L’unité centrale de traitement (l’UCT)</a></li>
+  <li ><a href="#mc" class = "mgs">3- La mémoire centrale</a></li>
+  <li ><a href="#op" class = "mgs">4- Les organes périphériques</a></li>
+</ol>
+</T4>
+<p></p>
+
+
+
+<div id="cshf"><T2>1- Schéma fonctionnel d’un système informatique</T2></div><br>
+<conteneur> <img src="img/schema1.png" ></conteneur>
+<br>
+<conteneur> <img src="img/schema2.png" ></conteneur>
+<div id="uct"><T2>2- L’unité centrale de traitement (l’UCT)</T2></div><br>
+
+<p1>L’UCT encore dénommé Processeur ou Microprocesseur est l’élément de l’ordinateur qui interprète et exécute les instructions des programmes situées en mémoire centrale</p1>
+<p class="retrait">L’UCT est constituée d’une série de composants :</p>
+
+
+
+<p1>
+<T33>a) Unité arithmétique et logique </T33>: effectue les opérations arithmétiques <strong class = "mot2">(+, - , X , ÷ )</strong> et <strong class = "mot2">logiques ( ≠, = , < , ≤ , > , ≥ )</strong>.<br>
+<T33>b) Unité de commande </T33>: dirige le fonctionnement de l’ordinateur, ainsi que l'échange de données et d'instructions avec la mémoire.<br>
+<T33>c) Registres </T33>: Sont des mémoires intégrées au processeur, permettent de conserver des données pendant un moment en vue de leur utilisation
+.<br>
+<T33>d) Bus entrant et sortant </T33>: Sont des dispositifs de transmission de données
+<br>
+
+</p1>
+<T34>Caractéristiques:</T34><br>
+<p5>          • La marque.</p5><br>
+<p5>          • La fréquence en <strong class = "mot2">GHz</strong></p5><br>
+<p5>          • la taille des données qu’il est capable de traiter en <strong class = "mot2">bits</strong></p5><br>
+<p5>          • La taille de la mémoire cache en <strong class = "mot2">Mo</strong></p5><br>
+<p5>          • Le nombre de cœurs (<strong class = "mot2">core 2 duo, core i5, core i7 ...</strong>)</p5><br>
+
+ 
+
+<div id="mc"><T2>3- La mémoire centrale</T2></div><br>
+
+<p1><T33>a)  La mémoire vive</T33> (RAM = Random Access Memory)</p1><br>
+
+<conteneur> <img src="img/ram.png" ></conteneur>
+<p1>C’est la mémoire principale d’un ordinateur, elle est accessible en lecture et écriture, dans cette mémoire sont chargés et exécutés tous les programmes.</p1><br>
+<p1>Cette mémoire est dite volatile c’est-à-dire son contenu peut être modifié et s’efface quand la machine n’est plus sous tension.</p1><br>
+
+<p1><T33>b)  Mémoire morte </T33>(ROM = Read Only Memory )</p1><br>
+<conteneur> <img src="img/rom.png" ></conteneur>
+<p1>Ou mémoire à lecture seule, elle contient des programmes nécessaires au démarrage de l'ordinateur</p1><br>
+<p1>Cette mémoire est dite non volatile, car elle ne s'efface pas lors de la mise hors tension du système.</p1><br>
+
+<div id="op"><T2>4- Les organes périphériques</T2></div><br>
+
+<p1><T33>a) Les périphériques d'entrée : </T33></p1>
+<p1>Permettent d’envoyer les informations à l’unité centrale.</p1><br>
+<T34><u>Exemples:</u> </T34><br>
+<p5>• Clavier</p5><br>
+<p5>• Souris</p5><br>
+<p5>• Scanner</p5><br>
+<p5>• Microphone</p5><br>
+<p5>• Lecteur de cd-rom, Lecteur de dvd-rom</p5><br>
+<p5>• Caméra web</p5><br>
+<p1><T33>b) Les périphériques de sortie :</T33></p1>
+<p1>Permettent de recevoir ou d’afficher les informations sortant de l’unité centrale.</p1><br>
+<T34><u>Exemples:</u> </T34><br>
+<p5>• Imprimante</p5><br>
+<p5>• Haut-parleurs</p5><br>
+<p5>• Écran</p5><br>
+<p5>• Vidéo projecteur</p5><br>
+<p1><T33>c) Les supports de stockage : </T33></p1>
+<p1>Permettent de conserver les données traitées.</p1><br>
+<T34><u>Exemples:</u> </T34><br>
+<p5>• Clé USB</p5><br>
+<p5>• Disque dur</p5><br>
+<p5>• Carte mémoire</p5><br>
+<p5>• Cd-rom et dvd-rom</p5><br>
+<T34><u>Remarque:</u> </T34><br>
+<p1>IL y a aussi des périphériques d’entrée/sortie comme :</p1><br>
+<p5>• Le modem</p5><br>
+<p5>• Le graveur de cd-rom</p5><br>
+<p5>• Lecteur de carte mémoire</p5><br><br><br><br>
+
+
+
+
+
+
+<p>-</p>
+<p>-</p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/structure.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:29 GMT -->
+</html>

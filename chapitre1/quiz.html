@@ -48,6 +48,83 @@
 		@keyframes preloader_spin { 0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);} }
 		@-webkit-keyframes preloader_spin { 0% {-webkit-transform: rotate(0deg);} 100% {-webkit-transform: rotate(360deg);}}
     </style>
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
 </head>
 <body>
 	<div id="preloader"></div>
@@ -77,7 +154,6 @@
 		})();
     </script>
 
-<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
 </body>
 
 <!-- Mirrored from infotc.6te.net/chapitre1/quiz.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:21:37 GMT -->
