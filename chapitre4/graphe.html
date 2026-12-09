@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre4/graphe.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:15:48 GMT -->
+<head>
+  <title>Tableur</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+</head> 
+  
+<body>
+
+
+
+
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄ <a href="fonction.html">Précèdent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Tableur (Microsoft Excel 2016) &ensp;</a>
+      <ul class="sous">
+<li><a href="definitions.html">Définitions</a></li>
+<li><a href="gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
+<li><a href="gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
+<li><a href="format_cellule.html">Mise en forme des cellules</a></li>
+<li><a href="formules.html">Les formules et les références</a></li>
+<li><a href="fonction.html">Les fontions</a></li>
+<li class="element"><a href="graphe.html">Représentations graphiques</a></li>
+<li><a href="evaluations.html">Évaluations</a></li>
+
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="evaluations.html">suivant</a> ►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<BR>
+
+<conteneur> &#128229;[<a href="chapitre/graphe.pdf">télécharger le cours pdf</a>] </conteneur> 
+<conteneur>&#128290;[ <a href="qcm/5/qcm5.html" target="_blank">Testez vos connaissances</a> ] </conteneur>
+<br>
+<hr>
+
+
+<div style="background:#e0ecff;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" > Représentations graphiques des données</strong>
+<ul>
+  <li > <strong class="mot44">► Insertion de graphiques</strong></li>
+  <li > <strong class="mot44">► Modifier le type de graphique</strong></li>
+  <li > <strong class="mot44">► Ajouter des données à un graphique existant</strong></li>
+  <li > <strong class="mot44">► Supprimer des données d’un graphique</strong></li>
+  <li > <strong class="mot44">► Basculer entre les lignes et les colonnes </strong></li>
+  <li > <strong class="mot44">► Déplacer le graphique sur une autre feuille de classeur </strong></li>
+
+</ul>
+</li>
+</ul>
+</div>
+
+<hr>
+
+<br>
+<conteneur>
+    <video width="400" height="350" controls>
+      <source src="video/video6.mp4" > 
+  
+    </video>
+    </conteneur>
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">VII) Représentations graphiques des données Excel</span></span></strong></h3>
+
+<p class="retrait4", style="text-align:justify;">
+ Les graphiques illustrent de façon claire les données chiffrées d’un tableau.
+Excel vous fournit une liste importante de divers graphiques qui sont classés en catégories et à partir de laquelle vous pouvez choisir celui qui vous intéressera
+ 
+</p>
+</BR>
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. Insertion de graphiques</span></span></strong></h3>
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">Méthode 1 : Utiliser les graphiques recommandés</p><br>
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez les données à insérer dans le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Insérer»</span> cliquez sur le bouton <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Graphiques recommandés»</span><br>
+<conteneur> <img src="img/graphe1.png" ></conteneur>
+<span style="color: #1e293b;">■</span> Excel vous propose les graphiques adaptés à vos données<br>
+<span style="color: #1e293b;">■</span> Choisissez le graphique qui vous intéresse et cliquer sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span> <br>
+</p>
+
+<conteneur> <img src="img/inserer.png" ></conteneur>
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">Méthode 2 : Choisissez le type de graphique souhaité</p><br>
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez les données à insérer dans le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Insérer»</span>, dans le groupe <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Graphiques»</span>sélectionnez le type de graphique à insérer<br>
+
+</p>
+
+<p class="retrait4", style="text-align:justify; font-weight: bold; ">à droite de votre graphique, vous pouvez cliquer sur l’icône:</p>
+<p class="marge4" style="font-style: italic;">
+    <img src="img/plus1.png" > pour choisir les éléments que vous souhaitez afficher : titre du graphique, étiquettes de données (vos chiffres), légende, etc.</p>
+    <p class="marge4" style="font-style: italic;">
+<img src="img/pinceau.png" > pour modifier la couleur et le style de graphique.</p>
+<p class="marge4" style="font-style: italic;">
+<img src="img/ent.png" > pour afficher seulement certaines données sur votre graphique</p>
+
+
+</p>
+
+<!-------------------------------------------------------------------------------------------->
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. Modifier le type de graphique </span></span></strong></h3>
+
+<p class="retrait4" style="color:mediumvioletred; " > Lorsque vous sélectionnez le graphique deux onglets supplémentaires <span style="text-decoration:underline; font-weight: bold;" >création</span> et <span style="text-decoration:underline; font-weight: bold;" >Format</span> sont affichés </p>
+
+ <conteneur> <img src="img/creation.png" ></conteneur>
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Création»</span>, Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Modifier le type de graphique»</span><br>
+
+<span style="color: #1e293b;">■</span>choisissez un nouveau type et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+
+</p>
+
+<conteneur> <img src="img/type.png" ></conteneur>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">3. Ajouter des données à un graphique existant  </span></span></strong></h3>
+
+
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Création»</span>, Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Sélectionner des données»</span><br>
+<conteneur> <img src="img/ajouter2.png" ></conteneur>
+<span style="color: #1e293b;">■</span>Cliquez sur le bouton <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Ajouter»</span>, La fenêtre suivante s’ouvrira:
+
+<conteneur> <img src="img/fenetre2.png" ></conteneur>
+<span style="color: #1e293b;">-</span> <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Nom de série»</span>: tapez le nom de la série de données<br>
+<span style="color: #1e293b;">-</span> <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Valeurs de la série»</span>: Sélectionnez les valeurs de la série de données à ajouter
+
+</p>
+<conteneur> <img src="img/ajouter.png" ></conteneur>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">4. Supprimer des données d’un graphique</span></span></strong></h3>
+
+
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Création»</span>, Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Sélectionner des données»</span><br>
+
+<span style="color: #1e293b;">■</span>Sélectionnez la série de données à supprimer puis cliquez sur  <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Supprimer»</span><BR>
+<span style="color: #1e293b;">■</span>Cliquez ensuite sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK» pour mettre à jour le graphique.</span>
+
+</p>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">5. Basculer entre les lignes et les colonnes</span></span></strong></h3>
+
+
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Création»</span>, Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Intervertir de ligne/colonne»</span><br>
+
+<span style="color: #1e293b;">■</span>Les lignes passent en colonnes
+
+</p>
+<conteneur> <img src="img/lignecolonne.png" ></conteneur>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">6. Déplacer le graphique sur une autre feuille de classeur </span></span></strong></h3>
+
+
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Sélectionnez le graphique<br>
+<span style="color: #1e293b;">■</span> sous l’onglet <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Création»</span>, Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Déplacer le graphique»</span><br>
+
+<span style="color: #1e293b;">■</span>Choisissez la feuille sur laquelle vous souhaitez le déplacer et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+
+
+<hr>
+
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;">  <a href="fonction.html">Précèdent</a></span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="evaluations.html"> <span style="color:#1e293b000;background:#e0ecff;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+
+
+
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre4/graphe.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:17:54 GMT -->
+</html>

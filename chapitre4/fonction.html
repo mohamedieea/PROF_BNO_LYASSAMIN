@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre4/fonction.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:09:20 GMT -->
+<head>
+  <title>Tableur</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+</head> 
+  
+<body>
+
+
+
+
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">◄ <a href="formules.html">Précèdent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Tableur (Microsoft Excel 2016) &ensp;</a>
+      <ul class="sous">
+<li><a href="definitions.html">Définitions</a></li>
+<li><a href="gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
+<li><a href="gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
+<li><a href="format_cellule.html">Mise en forme des cellules</a></li>
+<li><a href="formules.html">Les formules et les références</a></li>
+<li class="element"><a href="fonction.html">Les fontions</a></li>
+<li><a href="graphe.html">Représentations graphiques</a></li>
+<li><a href="evaluations.html">Évaluations</a></li>
+
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="graphe.html">suivant</a> ►</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<BR>
+
+<conteneur> &#128229;[<a href="chapitre/fonction.pdf">télécharger le cours pdf</a>] </conteneur> 
+<conteneur>&#128290;[ <a href="qcm/4/qcm4.html" target="_blank">Testez vos connaissances</a> ] </conteneur>
+<br>
+<hr>
+
+
+<div style="background:#e0ecff;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" >Les fonctions</strong>
+<ul>
+  <li > <strong class="mot44">► Créer une fonction</strong></li>
+  <li > <strong class="mot44">► Catégories des fonctions</strong></li>
+
+
+</ul>
+</li>
+</ul>
+</div>
+
+<hr>
+
+<br>
+<conteneur>
+    <video width="400" height="350" controls>
+      <source src="video/video5.mp4" > 
+  
+    </video>
+    </conteneur>
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">VI) Les fonctions</span></span></strong></h3>
+
+
+</BR></p1>
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. L'assistant fonction</span></span></strong></h3>
+
+
+
+
+
+<p class="marge3">
+<span style="color: #1e293b;">■</span> Cliquez sur la cellule dans laquelle vous voulez entrer la fonction.<br>
+<span style="color: #1e293b;">■</span> Cliquer sur: <img src="img/fonction.png" ><br>
+<span style="color: #1e293b;">■</span> Entrez les arguments nécessaires puis appuyez sur Entrée.<br>
+</p>
+
+
+<!-------------------------------------------------------------------------------------------->
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. Catégories des fonctions</span></span></strong></h3>
+
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">fonctions Math et trigo</p><br>
+<!-------------------------------------------------------------------------------------------->
+<table border="0"  class="ret" width="80%">
+
+ <tr>
+    <td width="10%" > <p class="mot" style="text-align:CENTER;">Fonction</p></td>
+    <td ><p class="mot" style="text-align:CENTER;">Définition</p></td>
+    <td width="30%"><p class="mot" style="text-align:CENTER;">Exemple</p></td>
+ </tr>
+ 
+  <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">SOMME</p>  </td>
+ <td ><p style="font-family: verdana; font-size: 1.2em;">Calcule la somme d'une série de valeurs.</p></td>
+  <td ><p style="font-family: verdana; font-size: 1.2em;">=SOMME(A1:A5)</p>  </td>
+   
+
+ </tr>
+
+
+  <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">PRODUIT</p> </td>
+    <td ><center><p style="font-family: verdana; font-size: 1.2em;">Calcule le produit d'une série de valeurs.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=PRODUIT(A1:A5)</p> </td>
+ </tr>
+   <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">SOMME.SI</p> </td>
+    <td ><center><p style="font-family: verdana; font-size: 1.2em;">Calcule la somme des valeurs d’une plage qui répond au critère spécifié</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=SOMME.SI(A1:A5;"<10")</p> </td>
+ </tr>
+
+</table>
+
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">fonctions statistiques</p><br>
+<!-------------------------------------------------------------------------------------------->
+<table border="0"  class="ret" width="80%">
+
+ <tr>
+    <td width="10%" > <p class="mot" style="text-align:CENTER;">Fonction</p></td>
+    <td ><p class="mot" style="text-align:CENTER;">Définition</p></td>
+    <td width="30%"><p class="mot" style="text-align:CENTER;">Exemple</p></td>
+ </tr>
+ 
+  <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">MAX</p>  </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Renvoie la plus grande valeur.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=MAX(A1:A5)</p>  </td>
+ </tr>
+
+
+  <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">MIN</p> </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Renvoie la plus petite valeur.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=MIN(A1:A5)</p> </td>
+ </tr>
+   <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">MOYENNE</p> </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Effectue la moyenne d'une série de valeurs.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=MOYENNE(A1:A5)</p> </td>
+ </tr>
+
+   <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">NB</p> </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Calcule le nombre de cellules contenant des nombres.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=NB(A1:A5)</p> </td>
+ </tr>
+
+    <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">NB.SI</p> </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Calcule le nombre de cellules contenant une valeur déterminée.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=NB.SI(A1:A5;"<10")</p> </td>
+ </tr>
+
+     <tr>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">RANG</p> </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Attribue un classement à une valeur en fonction d'une série de valeurs.</p> </center></td>
+    <td ><p style="font-family: verdana; font-size: 1.2em;">=RANG(A1;A1:A5;0)</p> </td>
+ </tr>
+</table>
+
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">fonctions Logique</p><br>
+<!-------------------------------------------------------------------------------------------->
+
+<!-------------------------------------------------------------------------------------------->
+<table border="0"  class="ret" width="80%">
+
+ <tr>
+    <td width="10%" > <p class="mot" style="text-align:CENTER;">Fonction</p></td>
+    <td ><p class="mot" style="text-align:CENTER;">Définition</p></td>
+    <td width="30%"><p class="mot" style="text-align:CENTER;">Exemple</p></td>
+ </tr>
+ 
+  <tr>
+    <td ><p class="retrait400", style="text-align:justify;">SI</p>  </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Effectue des actions en fonction d'une condition.</p> </center></td>
+    <td ><p class="retrait400", style="text-align:justify;">=SI(A1>=10;"Réussi";"échoué")</p>  </td>
+ </tr>
+
+
+  
+</table>
+
+
+
+
+
+<!-------------------------------------------------------------------------------------------->
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">Fonctions de recherche & référence</p><br>
+<!-------------------------------------------------------------------------------------------->
+
+<!-------------------------------------------------------------------------------------------->
+<table border="0"  class="ret" width="80%">
+
+ <tr>
+    <td width="10%" > <p class="mot" style="text-align:CENTER;">Fonction</p></td>
+    <td ><p class="mot" style="text-align:CENTER;">Définition</p></td>
+    <td width="30%"><p class="mot" style="text-align:CENTER;">Exemple</p></td>
+ </tr>
+ 
+  <tr>
+    <td ><p class="retrait400", style="text-align:justify;">Index</p>  </td>
+    <td ><center><p class="retrait400", style="text-align:justify;">Permet la recherche de valeur dans un tableau.</p> </center></td>
+    <td ><p class="retrait400", style="text-align:justify;">=INDEX(A2:E5;A10;5)</p>  </td>
+ </tr>
+
+
+  
+</table>
+
+
+
+
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Exemple1: somme de données numériques
+ </span></span></strong></h3>
+
+
+<p class="marge3">
+   <conteneur> <img src="img/tableau.png" ></conteneur>
+  <span style="color: #1e293b;">■</span> Cliquez sur la cellule dans laquelle vous souhaitez voir apparaître le résultat  et Cliquer sur f<sub>x</sub>: <img src="img/fonction.png" ><br>
+ 
+
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«SOMME»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/choisir.png" ></conteneur>
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez la plage <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«B2:F2»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+
+<conteneur> <img src="img/resultat.png" ></conteneur>
+
+</p>
+
+
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">Remarque:</p>
+<!-------------------------------------------------------------------------------------------->
+<p class="retrait400", style="text-align:justify;">
+  
+Même étapes pour les fonctions : produit, max, min, moyenne et Nb</p>
+
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Exemple2: la somme des cellules qui contiennent des valeurs inferieurs à 10
+ </span></span></strong></h3>
+
+
+<p class="marge3">
+   <span style="color: #1e293b;">■</span> sélectionnez la cellule dans laquelle vous souhaitez voir apparaître le résultat et Cliquer sur f<sub>x</sub>: <img src="img/fonction.png" ><br>
+  
+
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«SOMME.SI»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/sommesi.png" ></conteneur>
+
+
+
+<span style="color: #1e293b;">■</span> dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«plage»</span> sélectionnez la plage <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«B2:F2»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Critère»</span> tapez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«<10» </span>
+
+<conteneur> <img src="img/resultatsommesi.png" ></conteneur>
+<span style="color: #1e293b;">■</span>Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+</p>
+<p class="retrait400", style="text-align:justify; font-weight: bold; color:#1e293b;text-decoration: green wavy underline;">Remarque:</p>
+<!-------------------------------------------------------------------------------------------->
+<p class="retrait400", style="text-align:justify;">
+  
+Même étapes pour lA fonction NB.SI</p>
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Exemple3: Le Rang
+ </span></span></strong></h3>
+
+
+<p class="marge3">
+   <span style="color: #1e293b;">■</span> sélectionnez la cellule dans laquelle vous souhaitez voir apparaître le Rang et Cliquer sur f<sub>x</sub>: <img src="img/fonction.png" ><br>
+  
+
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«RANG»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/rang.png" ></conteneur>
+
+
+
+<span style="color: #1e293b;">■</span> dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Nombre»</span> Sélectionnez le nombre dont vous voulez connaitre le rang, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Référence»</span> Sélectionnez la plage <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«B2:F2»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Ordre»</span> tapez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«0» </span> pour afficher le rang dans la liste triée par ordre décroissant 
+
+<conteneur> <img src="img/resultatrang.png" ></conteneur>
+<span style="color: #1e293b;">■</span>Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+</p>
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Exemple4: La fonction SI
+ </span></span></strong></h3>
+
+
+<p class="marge3">
+   <span style="color: #1e293b;">■</span> sélectionnez la cellule dans laquelle vous souhaitez voir apparaître le résultat et Cliquer sur f<sub>x</sub>: <img src="img/fonction.png" ><br>
+  
+
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«SI»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/si.png" ></conteneur>
+
+
+
+<span style="color: #1e293b;">■</span> dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Test_logique»</span> Taper (par exemple) <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«B2>=10»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">Valeur_si_vrai</span> tapez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Réussi»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«Valeur_si_faux»</span> tapez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«échoué» </span> 
+
+<conteneur> <img src="img/resultatsi.png" ></conteneur>
+<span style="color: #1e293b;">■</span>Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+</p>
+
+
+
+
+
+
+
+
+
+
+<br>
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">Exemple5: La fonction INDEX
+ </span></span></strong></h3>
+
+
+<p class="marge3">
+   <span style="color: #1e293b;">■</span> sélectionnez la cellule dans laquelle vous souhaitez voir apparaître le résultat (la cellule <span style="color: #1e293b;">B8</span>) et Cliquer sur f<sub>x</sub>: <img src="img/fonction.png" ><br>
+  
+
+
+
+
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«INDEX»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/INDEX2.png" ></conteneur>
+<span style="color: #1e293b;">■</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«matrice;no_lig;no_col»</span> et cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span><br>
+<conteneur> <img src="img/INDEX3.png" ></conteneur>
+
+
+
+
+<span style="color: #1e293b;">■</span> dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«matrice»</span> Sélectionnez la plage<span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«A2:D5»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«No_lig»</span> Sélectionnez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«A8»</span>, dans la zone <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«No_col»</span> tapez <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«4» </span> 
+
+<conteneur> <img src="img/resultatindex.png" ></conteneur>
+<span style="color: #1e293b;">■</span>Cliquez sur <span style="font-weight: bold;text-decoration: underline; color: mediumvioletred;">«OK»</span>
+</p>
+
+
+
+
+
+
+
+
+
+
+<br>
+
+<hr>
+
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;">  <a href="formules.html">Précèdent</a></span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="graphe.html"> <span style="color:#1e293b000;background:#e0ecff;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+
+
+
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre4/fonction.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 19:15:48 GMT -->
+</html>
