@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/carte_mere.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:29 GMT -->
+<head>
+  <title>Système Informatique</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+</head> 
+  
+<body>
+
+
+
+<center>
+
+<div class="marge"> 
+<conteneur><a href="../Index-2.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%"><a href="structure.html">Précèdent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
+      <ul class="sous">
+        <li ><a href="definitions.html">I- Notions et définitions</a></li>
+        <li ><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+        <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+        <li class="element"><a href="carte_mere.html">IV- La carte mère</a></li>
+        <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+        <li><a href="eval_syst.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="logiciels.html">suivant</a></td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<conteneur> <a href="../ch1cours/cartemere.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+<T2>IV- La carte mère</T2>
+<conteneur> <img src="img/cartemere.png" ></conteneur>
+<br>
+
+<p1>La carte mère est considérée comme la pièce principale d’un PC. Elle permet de connecter d’autres composants pour assurer le bon fonctionnement d’un ordinateur.</p1><br>
+<T34>Quels sont les connecteurs de la carte mère ?</T34><br>
+
+<p1>la carte mère possède plusieurs connecteurs:</p1><br>
+<p class = "marge2"><p5>
+
+<T33>a) Connecteur électrique:</T33> pour assurer l’alimentation ;<br>
+<T33>b) Le support de processeur:</T33> également appelé « socket », Il établit le contact entre la carte mère et le micoprocesseur.
+<br>
+<T33> c) Les connecteurs de la mémoire:</T33> également appelé connecteur (SDRAM, DDRAM) pour connecter des barrettes mémoires;<br>
+<T33>d) Les connecteurs des cartes d’extension:</T33> également appelé slots ( AGP, ISA, PCI), pour connecter la carte son, la carte graphique, la carte réseau, ……;<br>
+<T33>e) Les connecteurs des disques:</T33> également appelé connecteur (IDE, SATA, SSD…) pour connecter le disque dur, le lecteur de cd-rom et le lecteur de dvd-rom<br>
+<T33>f) Les connecteur externes:</T33> également appelé «ports» (PS2,Série, Parallèle, VGA, USB,RJ45, HDMI et prises audio) <br> pour connecter les composants externes comme : <br>
+<T34>• PS2:</T34> pour connecter le clavier et la souris <br>
+<T34>• Port série:</T34> permet de connecter de vieux périphériques (modem et la souris)<br>
+<T34>• port parallèle:</T34> permet de connecter de vieilles imprimantes<br>
+<T34>• Port VGA:</T34> permet de connecter un écran<br>
+<T34>• Port USB:</T34> permet de connecter des périphériques plus récents (souris, le clavier, le modem …)<br>
+<T34>• port RJ45:</T34> Permet de connecter l'ordinateur à un réseau<br>
+<T34>• Prises audios:</T34> permettent de connecter des haut-parleurs , microphone et des appareils audio externes<br>
+<T34>• Port HDMI:</T34> permet de connecter un écran de TV ou un vidéoprojecteur …<br>
+
+</p5></p>
+
+<br><br><br><br>
+
+
+
+
+
+
+
+<p>-</p>
+<p>-</p>
+
+
+    <footer>
+      nfissi2@gmail.com<br>
+      Abdesslam NFISSI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"><a target="_blank" href="https://www.freewebhostingarea.com/" title="Free Web Hosting with PHP5 or PHP7"><img alt="Free Web Hosting" src="../../www.freewebhostingarea.com/images/poweredby.png" style="border-width: 0px;width: 180px; height: 45px; float: right;"></a></div>
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre1/carte_mere.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:40 GMT -->
+</html>
