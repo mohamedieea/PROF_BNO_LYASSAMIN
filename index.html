@@ -1,88 +1,110 @@
-<html>
-
-<!-- Mirrored from infotc.6te.net/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:16:45 GMT -->
+<!DOCTYPE html>
+<html lang="fr">
 <head>
- <title>Cours INFO</title>
-        <!-- Des choses -->
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <meta charset='utf-8'>
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <link rel="stylesheet" media="screen" type="text/css" title="css" href="index.css" />
-        <!--Encore des choses -->
-   </head>
-	
-	<body>
-<!-- <span class="clignote"> le css</span></center> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cours INFO — Tronc Commun | Lycée Ibn Al-Yassamine</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">Tronc Commun Lettres &amp; Sciences</span>
+      <h1>Portail des cours d'Informatique</h1>
+      <p>Cours, exercices, évaluations et travaux pratiques (TP) organisés par module.</p>
+    </div>
+    <figure class="hero-media">
+      <img src="lycee.jpg" alt="Lycée Ibn Al-Yassamine à Taza" />
+      <figcaption>Lycée Ibn Al-Yassamine — Taza</figcaption>
+    </figure>
+  </header>
 
- <p class="marge"> <T1>Bienvenue sur notre site web</T1><BR>
-<p1>Vous trouverez ici  des cours, des exercices et des travaux pratiques relatifs au programme de tronc communs lettre et science</p1></p>
-  <ul id="menu-accordeon">
-   <li><a href="#">Généralités sur les systèmes informatiques</a>
-      <ul>
-         <li><a href="chapitre1/definitions.html"> Notions et définitions </a></li>
-         <li><a href="chapitre1/representation.html">Représentation de l’information dans un système informatique</a></li>
-         <li><a href="chapitre1/structure.html">structure de base d'un système informatique</a></li>
-         <li><a href="chapitre1/carte_mere.html">La carte mère</a></li>
-        <li><a href="chapitre1/logiciels.html">Les types des logiciels</a></li>
-        <li><a href="chapitre1/eval_syst.html">évaluations</a></li>
-         </ul>
-   </li>
-    <li><a href="#">Algorithmique et programmation</a>
-      <ul>
-         <li><a href="chapitre2/algorithme.html">Qu’est-ce qu’un algorithme ?</a></li>
-         <li><a href="chapitre2/donnees.html">Notions de données</a></li>
-         <li><a href="chapitre2/structure.html">Structure d’un algorithme</a></li>
-         <li><a href="chapitre2/instructionsdebase.html">Les instructions de base</a></li>
-         <li><a href="chapitre2/instructionscontrole.html">Structure de contrôle de base</a></li>
-         <li><a href="chapitre2/ide.html">Les mots clés + Compilateurs Python </a></li>
-         <li><a href="chapitre2/evaluations.html">évaluations</a></li>
-      </ul>
-   </li>
-   <li><a href="#">Traitement des textes (Ms Word 2016)</a>
-      <ul>
-<li><a href="chapitre3/fenetre.html">La fenêtre de l’application</a></li>
-<li><a href="chapitre3/mise_en_forme.html">La mise en forme des textes et des paragraphes</a></li>
-<li><a href="chapitre3/tableau.html">Insertion des tableaux</a></li>
-<li><a href="chapitre3/les%20formes.html">Insérer une forme, une image, un objet WordArt et un objet SmartArt </a></li>
-<li><a href="chapitre3/mise_en_page.html">Insérer une lettrine, des puces et numéros, Symbole et équation</a></li>
-<li><a href="chapitre3/mise_en_page2.html">Mise en page, Arrière-plan de la page, Entête et pied de page </a></li>
-<li><a href="chapitre3/table%20des%20matieres.html">Insérer une table des matières</a></li>
-<li><a href="chapitre3/evaluation.html">Évaluations</a></li>
+  <main class="dashboard" id="menu-accordeon">
+    <!-- Colonne gauche : Module 1 et Module 2 -->
+    <div class="column left-column">
+      <section class="module-card">
+        <button class="module-header" type="button" aria-expanded="false">
+          <span>Module 1 : Systèmes Informatiques</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <ul class="subMenu">
+          <li><a href="chapitre1/definitions.html">Notions et définitions</a></li>
+          <li><a href="chapitre1/representation.html">Représentation de l’information dans un système informatique</a></li>
+          <li><a href="chapitre1/structure.html">Structure de base d'un système informatique</a></li>
+          <li><a href="chapitre1/carte_mere.html">La carte mère</a></li>
+          <li><a href="chapitre1/logiciels.html">Les types de logiciels</a></li>
+          <li><a href="chapitre1/eval_syst.html">Évaluations</a></li>
+        </ul>
+      </section>
 
+      <section class="module-card">
+        <button class="module-header" type="button" aria-expanded="false">
+          <span>Module 2 : Algorithmique et Programmation</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <ul class="subMenu">
+          <li><a href="chapitre2/algorithme.html">Qu’est-ce qu’un algorithme ?</a></li>
+          <li><a href="chapitre2/donnees.html">Notions de données</a></li>
+          <li><a href="chapitre2/structure.html">Structure d’un algorithme</a></li>
+          <li><a href="chapitre2/instructionsdebase.html">Les instructions de base</a></li>
+          <li><a href="chapitre2/instructionscontrole.html">Structures de contrôle de base</a></li>
+          <li><a href="chapitre2/ide.html">Mots clés et compilateurs Python</a></li>
+          <li><a href="chapitre2/evaluations.html">Évaluations</a></li>
+        </ul>
+      </section>
+    </div>
 
-      </ul>
-   </li>
-   <li><a href="#">Tableurs (Ms Excel 2016)</a>
-      <ul>
-         <li><a href="chapitre4/definitions.html">Définitions</a></li>
-         <li><a href="chapitre4/gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
-         <li><a href="chapitre4/gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
-         <li><a href="chapitre4/format_cellule.html">Mise en forme des cellules</a></li>
-          <li><a href="chapitre4/formules.html">Les formules et les références</a></li>
-                 <li><a href="chapitre4/fonction.html">Les fonctions</a></li>
-         <li><a href="chapitre4/graphe.html">Représentations graphiques des données</a></li>
-         <li><a href="chapitre4/evaluations.html">évaluations</a></li>
-      </ul>
-   </li>
-</ul>
+    <!-- Colonne droite : Module 3 et Module 4 -->
+    <div class="column right-column">
+      <section class="module-card">
+        <button class="module-header" type="button" aria-expanded="false">
+          <span>Module 3 : Traitement des textes (MS Word 2016)</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <ul class="subMenu">
+          <li><a href="chapitre3/fenetre.html">La fenêtre de l’application</a></li>
+          <li><a href="chapitre3/mise_en_forme.html">Mise en forme des textes et des paragraphes</a></li>
+          <li><a href="chapitre3/tableau.html">Insertion des tableaux</a></li>
+          <li><a href="chapitre3/les_formes.html">Formes, images, WordArt et SmartArt</a></li>
+          <li><a href="chapitre3/mise_en_page.html">Lettrine, puces, numéros, symboles et équations</a></li>
+          <li><a href="chapitre3/mise_en_page2.html">Mise en page, arrière-plan, en-tête et pied de page</a></li>
+          <li><a href="chapitre3/table_des_matieres.html">Table des matières</a></li>
+          <li><a href="chapitre3/evaluation.html">Évaluations</a></li>
+        </ul>
+      </section>
 
-<center> <img src="lycee.jpg" title="Lycée Bnou Alyassamine" /></center>
+      <section class="module-card">
+        <button class="module-header" type="button" aria-expanded="false">
+          <span>Module 4 : Tableurs (MS Excel 2016)</span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <ul class="subMenu">
+          <li><a href="chapitre4/definitions.html">Définitions</a></li>
+          <li><a href="chapitre4/gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
+          <li><a href="chapitre4/gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
+          <li><a href="chapitre4/format_cellule.html">Mise en forme des cellules</a></li>
+          <li><a href="chapitre4/formules.html">Formules et références</a></li>
+          <li><a href="chapitre4/fonction.html">Les fonctions</a></li>
+          <li><a href="chapitre4/graphe.html">Représentations graphiques des données</a></li>
+          <li><a href="chapitre4/evaluations.html">Évaluations</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
 
-<BR>
+  <footer class="site-footer">
+    <p><strong>ELYAAGOUBI</strong> • Lycée Ibn Al-Yassamine • Taza</p>
+    <p>Contact : <a href="mailto:mohamedelyaagoubi2013@gmail.com">mohamedelyaagoubi2013@gmail.com</a></p>
+  </footer>
 
-
-<!-- <footer><center> <img src="images/hawai.jpg" alt="Photo de Hawaii"title="texte qui s'affiche lorsqu'on clique sue l'image" /></center>
-
-</FOOTER> -->
-
-    mohamedelyaagoubi2013<footer>@gmail.com<br>
-      ELYAAGOUBI&nbsp; <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
-    </footer>
-       
-	
-<div style="text-align:right;position:fixed;bottom:3px;right:3px;width:100%;z-index:999999;cursor:pointer;line-height:0;display:block;"></div>
+  <script>
+    document.querySelectorAll(".module-header").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".module-card");
+        const isOpen = card.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+  </script>
 </body>
-	
-
-<!-- Mirrored from infotc.6te.net/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:00 GMT -->
 </html>

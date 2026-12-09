@@ -1,187 +1,197 @@
-
-*{
-    margin: 0;
-    padding: 0;
-    font-family: 'lato';
-    list-style: none;
-    text-decoration: none;
+:root {
+  --bg-pastel: #f4f7fb;
+  --card-pastel: #ffffff;
+  --accent-blue: #93c5fd;
+  --accent-blue-dark: #1e40af;
+  --accent-mint: #a7f3d0;
+  --accent-peach: #fed7aa;
+  --accent-lavender: #ddd6fe;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border-soft: #e2e8f0;
+  --radius: 14px;
 }
-body{
-    background-color: #A9EAFE;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/*--------------------------------------------------------------------------------*/
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-pastel);
+  color: var(--text-main);
+  line-height: 1.55;
+}
 
-#menu-accordeon {
-  padding:0;
-  margin:10px;
-  list-style:none;
+.hero {
+  max-width: 1140px;
+  margin: 20px auto;
+  padding: 20px 24px;
+  background: var(--card-pastel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: var(--accent-blue-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 1.7rem;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--text-muted);
+}
+
+.hero-media img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.hero-media figcaption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
   text-align: center;
-  width: auto;
+  margin-top: 6px;
+}
 
+.dashboard {
+  max-width: 1140px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
 }
-#menu-accordeon ul {
-  padding:0;
-  margin:0;
-  list-style:none;
-  text-align: center;
-  text-decoration: underline;
-}
-#menu-accordeon li {
-   background-color:#ff6f61; 
-   overflow: hidden;
-   border-radius:1px ;
-   border-top: 1px solid #ef584a;
-   border-color: #ef584a
-   margin-bottom:0px;
 
-  
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-#menu-accordeon li li {
-   max-height:0;
-   overflow: hidden;
-   transition: all .5s;
-   border-radius:0;
-   background: #019ffF;
-   box-shadow: none;
-   border:none;
-   border-color: #ef584a
-   margin:0
 
+.module-card {
+  background: var(--card-pastel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
 }
-#menu-accordeon a {
-  display:block;
+
+.left-column .module-card:nth-child(1) .module-header {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.left-column .module-card:nth-child(2) .module-header {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.right-column .module-card:nth-child(1) .module-header {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+.right-column .module-card:nth-child(2) .module-header {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.module-header {
+  width: 100%;
+  border: none;
+  padding: 15px 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+}
+
+.toggle-icon {
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.module-card.open .toggle-icon {
+  transform: rotate(45deg);
+}
+
+.subMenu {
+  list-style: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  background: #fafcff;
+}
+
+.module-card.open .subMenu {
+  max-height: 700px;
+}
+
+.subMenu li {
+  border-top: 1px solid #eef2f6;
+}
+
+.subMenu a {
+  display: block;
+  padding: 10px 18px;
+  color: var(--text-main);
   text-decoration: none;
-  color: #fff;
-  padding: 8px 0;
-  font-family: verdana;
-  font-size:1.4em
-
-}
-#menu-accordeon ul li a, #menu-accordeon li:hover li a {
-  font-size:1.2em
-}
-#menu-accordeon li:hover {
-   background: #ff6f61
-}
-#menu-accordeon li li:hover {
-   background: #999;
-
-}
-#menu-accordeon ul li:last-child {
-   border-radius: 0 0 6px 6px;
-   border:none;
-}
-#menu-accordeon li:hover li {
-  max-height: 15em;
+  font-size: 0.96rem;
 }
 
-
-.item:target .subMenu{
-    max-height: 10em;
+.subMenu a:hover {
+  background-color: #f1f5f9;
+  padding-left: 22px;
 }
 
-/*--------------------------------------------------------------------------------*/
-
-footer {
-    background-color: #222;
-    color: #fff;
-    font-size: 1em;
-    bottom: 0;
-    position: fixed;
-    left: 0;
-    right: 0;
-    text-align: center;
-    z-index: 999;
+.site-footer {
+  background: #e2e8f0;
+  color: #1e293b;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.92rem;
 }
 
-footer p {
-    margin: 10px 0;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida  Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-   
-     }
-      
-footer .fa-heart{
-    color: red;
-}
-footer .fa-dev{
-    color: #fff;
-}
-footer .fa-twitter-square{
-  color:#1da0f1;
-}
-footer .fa-instagram{
-  color: #f0007c;
-}
-fotter .fa-linkedin{
-  color:#0073b1;
-}
-footer .fa-codepen{
-  color:#fff
-}
-footer a {
-    color: #3c97bf;
-    text-decoration: none;
-  margin-right:5px;
+.site-footer a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
 }
 
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
 
-/*--------------------------------------------------------------------------------*/
-
-.marge
-{
-   
-   border: 1px solid black;
-   text-align: justify;
-   padding: 8px;
-   margin: 10px; /* Marge extérieure de 50px */
- border: 2px dotted green;
-
-
-}
-T1
-{
-color:blue;
-font-family: cursive;
- font-size: 1.4em;
- font-weight:bold;
-}
-
-p1{
- font-family: cursive; 
-  font-size: 1.4em;  
-}
-
-T2
-{
-   text-align: center;
-   font-family: "Monotype Corsiva", Arial, Verdana, serif; /* On essaie d'avoir Arial Black en priorité */
-}
-p2
-{
-   /* La police Comic Sans MS est agréable à lire pour les paragraphes je trouve */
-   font-family: "Comic Sans MS", "Trebuchet MS", Georgia, serif;
-}
-.clignote
-{
-  text-decoration: blink;
-   font-size: 40px;
-   color: rgb(243,65,243);
-}
-
-p:first-letter /* Je veux que la première lettre de mes paragraphes... */
-{
-   float: left; /* Flotte à gauche */
-   font-size: 3em; /* Fasse une hauteur de 3 lignes */
-   font-family: Arial, Georgia, "Times New Roman", Times, serif; /* Soit mise en Arial si possible*/
-   font-weight: bold; /* Soit écrite en gras (c'est plus voyant) */
-   margin-right: 5px; /* Qu'il y ait une marge de 5px à droite pour que ça colle pas trop au reste du texte */
-}
-
-img{
-  width: 95%;
-  height: 35%;
-}
-.mot2{
- color: red;
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
 }
