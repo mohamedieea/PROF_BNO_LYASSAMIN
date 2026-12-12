@@ -24,9 +24,11 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies and sync
-        run: |
+        run: 
           npm install
+          npx cap add android
           npx cap sync android
+          
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
