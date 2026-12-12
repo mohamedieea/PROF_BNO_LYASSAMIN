@@ -8,32 +8,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
+   steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
 
       - name: Setup Java JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libpcap-dev build-essential python3
-          sudo ln -sf $(which node) /usr/bin/nodejs
-     
+
       - name: Install dependencies and sync
-        run: 
-          npm install --unsafe-perm
-          npx cap add android
+        run: |
+          npm install --ignore-scripts
+          npx cap add android || true
           npx cap sync android
-          
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
