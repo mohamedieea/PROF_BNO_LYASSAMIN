@@ -24,6 +24,7 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies and sync
+        name: Install build tools
         run: 
           npm install --unsafe-perm
           npx cap add android
