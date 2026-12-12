@@ -25,7 +25,7 @@ jobs:
 
       - name: Install dependencies and sync
         run: 
-          nnpm install --unsafe-perm
+          npm install --unsafe-perm
           npx cap add android
           npx cap sync android
           
