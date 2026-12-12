@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ProfBnoLyassamin</string>
+    <string name="title_activity_main">ProfBnoLyassamin</string>
+    <string name="package_name">com.bnolyassamin.edu</string>
+    <string name="custom_url_scheme">com.bnolyassamin.edu</string>
+</resources>
