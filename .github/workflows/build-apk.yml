@@ -25,10 +25,9 @@ jobs:
 
       - name: Install dependencies and sync
         run: |
-          npm install --ignore-scripts
-          npx cap add android || true
-          npx cap sync android
-
+            npm install
+            cp index.html index.css www/
+            npx cap sync android
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
