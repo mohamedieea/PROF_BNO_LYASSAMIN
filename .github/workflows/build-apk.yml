@@ -23,8 +23,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpcap-dev
       - name: Install dependencies and sync
-        
         run: 
           npm install --unsafe-perm
           npx cap add android
