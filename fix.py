@@ -1,96 +1,34 @@
 import os
-import shutil
-import json
+import re
 
-def switch_prof_bno_to_online():
-    print("--- Passage de PROF_BNO_LYASSAMIN en mode en ligne (GitHub Pages) ---")
+def clean_www_in_html():
+    print("--- Recherche et correction des liens contenant 'www/' ---")
+    modified_files = 0
+    total_replacements = 0
 
-    # 1. Nettoyer et recréer un dossier www minimal (évite les 90+ Mo dans l'APK)
-    if os.path.exists("www"):
-        shutil.rmtree("www")
-    os.makedirs("www", exist_ok=True)
-    
-    with open(os.path.join("www", "index.html"), "w", encoding="utf-8") as f:
-        f.write("<!DOCTYPE html><html><body>Chargement de Prof Bno Lyassamin...</body></html>")
-    print("Dossier www/ allégé créé.")
+    for root, dirs, files in os.walk("."):
+        # Ignorer les dossiers techniques
+        dirs[:] = [d for d in dirs if d not in {".git", ".github", "node_modules", "android", "www"}]
 
-    # 2. Mettre à jour capacitor.config.json avec le lien GitHub Pages
-    config = {
-        "appId": "com.prof.bnolyassamin",
-        "appName": "Prof Bno Lyassamin",
-        "webDir": "www",
-        "bundledWebRuntime": False,
-        "server": {
-            "url": "https://mohamedieea.github.io/PROF_BNO_LYASSAMIN/",
-            "cleartext": True
-        }
-    }
-    with open("capacitor.config.json", "w", encoding="utf-8") as f:
-        json.dump(config, f, indent=2)
-    print("Fichier capacitor.config.json mis à jour avec l'URL GitHub Pages.")
+        for file in files:
+            if file.lower().endswith((".html", ".htm")):
+                filepath = os.path.join(root, file)
+                with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read()
 
-    # 3. Mettre à jour le workflow GitHub Actions (.github/workflows/build-apk.yml)
-    os.makedirs(os.path.join(".github", "workflows"), exist_ok=True)
-    workflow_yml = """name: Build Android APK
+                # Remplacer www/ dans les attributs href et src (ex: href="www/...", href="../www/...", href="/PROF_BNO_LYASSAMIN/www/...")
+                new_content, count = re.subn(r'((?:href|src)\s*=\s*["\'][^"\']*?)www/', r'\1', content, flags=re.IGNORECASE)
 
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+                if count > 0:
+                    with open(filepath, "w", encoding="utf-8") as f:
+                        f.write(new_content)
+                    print(f"Corrigé ({count} lien(s)) : {filepath}")
+                    modified_files += 1
+                    total_replacements += count
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-
-      - name: Prepare minimal www
-        run: |
-          rm -rf www
-          mkdir -p www
-          echo "<!DOCTYPE html><html><body>Chargement...</body></html>" > www/index.html
-
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
-
-      - name: Sync Capacitor
-        run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
-          npx cap sync android
-
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-"""
-    workflow_path = os.path.join(".github", "workflows", "build-apk.yml")
-    with open(workflow_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(workflow_yml)
-    print(f"Workflow GitHub Actions mis à jour : {workflow_path}")
-
-    print("\n--- Terminé avec succès ! ---")
-    print("Ouvrez GitHub Desktop, faites 'Commit to main' puis 'Push origin'.")
+    print(f"\n--- Terminé : {total_replacements} lien(s) corrigé(s) dans {modified_files} fichier(s) ---")
+    if modified_files > 0:
+        print("Ouvrez GitHub Desktop, faites 'Commit to main' puis 'Push origin'.")
 
 if __name__ == "__main__":
-    switch_prof_bno_to_online()
+    clean_www_in_html()
