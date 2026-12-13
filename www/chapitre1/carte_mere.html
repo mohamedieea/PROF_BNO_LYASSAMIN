@@ -92,6 +92,34 @@
     margin: 10px auto;
     border-radius: 4px;
   }
+
+  /* Style pour les boutons interactifs de solution */
+  details.solution-box {
+    background-color: #f8fafc;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 15px 0;
+  }
+
+  details.solution-box summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #1d4ed8;
+    font-size: 1.05em;
+    user-select: none;
+  }
+
+  details.solution-box summary:hover {
+    color: #1e3a8a;
+  }
+
+  details.solution-box ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    line-height: 1.7;
+    list-style-type: none;
+  }
 </style>
 </head> 
   
@@ -143,6 +171,22 @@
   <T33>1. Les connecteurs externes (Les ports)</T33>
   <p1>Ce sont les interfaces permettant de brancher les périphériques externes. Ils sont situés à l’arrière de l’unité centrale.</p1>
   <img src="img/connecteur2.png" alt="Connecteurs externes">
+
+  <details class="solution-box">
+    <summary>👁️ Voir la solution de l'exercice 1 (Ports externes)</summary>
+    <ul>
+      <li><strong>1 :</strong> Port PS/2 (Souris)</li>
+      <li><strong>2 :</strong> Port PS/2 (Clavier)</li>
+      <li><strong>3 :</strong> Port USB</li>
+      <li><strong>4 :</strong> Port Série</li>
+      <li><strong>5 :</strong> Port VGA</li>
+      <li><strong>6 :</strong> Port Parallèle</li>
+      <li><strong>7 :</strong> Port RJ45 (Réseau)</li>
+      <li><strong>8 :</strong> Prise Audio (Sortie haut-parleurs)</li>
+      <li><strong>9 :</strong> Prise Audio (Entrée ligne)</li>
+      <li><strong>10 :</strong> Prise Audio (Microphone)</li>
+    </ul>
+  </details>
   
   <ul style="line-height: 1.8;">
     <li><strong>Port PS/2 :</strong> Pour le clavier et la souris.</li>
@@ -160,6 +204,24 @@
   <T33>2. Les connecteurs internes</T33>
   <p1>Situés directement sur la carte mère, ils permettent de brancher les composants internes essentiels.</p1>
   <img src="img/carte2.png" alt="Connecteurs internes">
+
+  <details class="solution-box">
+    <summary>👁️ Voir la solution de l'exercice 2 (Composants internes)</summary>
+    <ul>
+      <li><strong>1 :</strong> Socket processeur</li>
+      <li><strong>2 :</strong> Contrôleur Nord (Northbridge)</li>
+      <li><strong>3 :</strong> Slot DDR RAM</li>
+      <li><strong>4 :</strong> Connecteur d'alimentation</li>
+      <li><strong>5 :</strong> Connecteurs IDE</li>
+      <li><strong>6 :</strong> Connecteurs SATA</li>
+      <li><strong>7 :</strong> Slot AGP</li>
+      <li><strong>8 :</strong> BIOS</li>
+      <li><strong>9 :</strong> Contrôleur Sud (Southbridge)</li>
+      <li><strong>10 :</strong> Slots PCI</li>
+      <li><strong>11 :</strong> Slots CNR</li>
+      <li><strong>12 :</strong> Connecteurs externes</li>
+    </ul>
+  </details>
   
   <ul style="line-height: 1.8;">
     <li><strong>Support de processeur (Socket) :</strong> Reçoit le microprocesseur.</li>
