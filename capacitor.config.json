@@ -2,8 +2,9 @@
   "appId": "com.prof.bnolyassamin",
   "appName": "Prof Bno Lyassamin",
   "webDir": "www",
+  "bundledWebRuntime": false,
   "server": {
-    "url": "https://mohamedewa.github.io/PROF_BNO_LYASSAMIN/",
+    "url": "https://mohamedieea.github.io/PROF_BNO_LYASSAMIN/",
     "cleartext": true
   }
 }

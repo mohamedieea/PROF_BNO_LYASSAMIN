@@ -1,110 +1,96 @@
 import os
-import re
-from urllib.parse import urlsplit, urlunsplit, unquote
+import shutil
+import json
 
-WWW_DIR = "www"
-INDEX_FILE = "index.html"
+def switch_prof_bno_to_online():
+    print("--- Passage de PROF_BNO_LYASSAMIN en mode en ligne (GitHub Pages) ---")
 
-# كيقلب على سميات الروابط فـ href و src
-ATTR_PATTERN = re.compile(r'((?:href|src)\s*=\s*["\'])([^"\']+)(["\'])', re.IGNORECASE)
+    # 1. Nettoyer et recréer un dossier www minimal (évite les 90+ Mo dans l'APK)
+    if os.path.exists("www"):
+        shutil.rmtree("www")
+    os.makedirs("www", exist_ok=True)
+    
+    with open(os.path.join("www", "index.html"), "w", encoding="utf-8") as f:
+        f.write("<!DOCTYPE html><html><body>Chargement de Prof Bno Lyassamin...</body></html>")
+    print("Dossier www/ allégé créé.")
 
-def is_external_or_anchor(url: str) -> bool:
-    url_lower = url.strip().lower()
-    return (
-        not url_lower
-        or url_lower.startswith("#")
-        or url_lower.startswith("//")
-        or bool(urlsplit(url).scheme)  # http, https, mailto, tel, javascript, data...
-    )
+    # 2. Mettre à jour capacitor.config.json avec le lien GitHub Pages
+    config = {
+        "appId": "com.prof.bnolyassamin",
+        "appName": "Prof Bno Lyassamin",
+        "webDir": "www",
+        "bundledWebRuntime": False,
+        "server": {
+            "url": "https://mohamedieea.github.io/PROF_BNO_LYASSAMIN/",
+            "cleartext": True
+        }
+    }
+    with open("capacitor.config.json", "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=2)
+    print("Fichier capacitor.config.json mis à jour avec l'URL GitHub Pages.")
 
-def rebuild_url(parsed, new_path: str) -> str:
-    return urlunsplit(("", "", new_path, parsed.query, parsed.fragment))
+    # 3. Mettre à jour le workflow GitHub Actions (.github/workflows/build-apk.yml)
+    os.makedirs(os.path.join(".github", "workflows"), exist_ok=True)
+    workflow_yml = """name: Build Android APK
 
-def fix_root_index():
-    if not os.path.isfile(INDEX_FILE):
-        print(f"⚠️ ما لقيتش الملف: {INDEX_FILE}")
-        return
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
-    with open(INDEX_FILE, "r", encoding="utf-8") as f:
-        content = f.read()
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    changes = 0
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
 
-    def replacer(match):
-        nonlocal changes
-        prefix, url, suffix = match.groups()
-        if is_external_or_anchor(url):
-            return match.group(0)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
 
-        parsed = urlsplit(url)
-        clean_path = parsed.path.lstrip("./")
+      - name: Prepare minimal www
+        run: |
+          rm -rf www
+          mkdir -p www
+          echo "<!DOCTYPE html><html><body>Chargement...</body></html>" > www/index.html
 
-        # تجاهل إذا كان ديجا كيبدا بـ www/ أو كيشير لـ index.html نفسه
-        if (
-            not clean_path
-            or clean_path == INDEX_FILE
-            or clean_path.startswith(f"{WWW_DIR}/")
-        ):
-            return match.group(0)
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
 
-        # تأكد واش الملف موجود داخل www قبل التعديل
-        target_in_www = os.path.join(WWW_DIR, unquote(clean_path))
-        if os.path.exists(target_in_www):
-            new_url = rebuild_url(parsed, f"{WWW_DIR}/{clean_path}")
-            changes += 1
-            return f"{prefix}{new_url}{suffix}"
+      - name: Sync Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
-        return match.group(0)
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-    new_content = ATTR_PATTERN.sub(replacer, content)
-    if changes > 0:
-        with open(INDEX_FILE, "w", encoding="utf-8") as f:
-            f.write(new_content)
-        print(f"✅ {INDEX_FILE}: تّصلحو {changes} رابط.")
-    else:
-        print(f"ℹ️ {INDEX_FILE}: ما كاين حتى رابط محتاج تعديل.")
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+"""
+    workflow_path = os.path.join(".github", "workflows", "build-apk.yml")
+    with open(workflow_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(workflow_yml)
+    print(f"Workflow GitHub Actions mis à jour : {workflow_path}")
 
-def fix_www_html_files():
-    if not os.path.isdir(WWW_DIR):
-        print(f"⚠️ ما لقيتش المجلد: {WWW_DIR}")
-        return
-
-    for root, _, files in os.walk(WWW_DIR):
-        for filename in files:
-            if not filename.lower().endswith((".html", ".htm")):
-                continue
-
-            file_path = os.path.join(root, filename)
-            with open(file_path, "r", encoding="utf-8") as f:
-                content = f.read()
-
-            changes = 0
-            rel_to_index = os.path.relpath(INDEX_FILE, start=root).replace(os.sep, "/")
-
-            def replacer(match):
-                nonlocal changes
-                prefix, url, suffix = match.groups()
-                if is_external_or_anchor(url):
-                    return match.group(0)
-
-                parsed = urlsplit(url)
-                clean_path = parsed.path.lstrip("./")
-
-                # إذا كان الرابط باقي كيشير لـ index.html بلا ../
-                if clean_path == INDEX_FILE:
-                    new_url = rebuild_url(parsed, rel_to_index)
-                    changes += 1
-                    return f"{prefix}{new_url}{suffix}"
-
-                return match.group(0)
-
-            new_content = ATTR_PATTERN.sub(replacer, content)
-            if changes > 0:
-                with open(file_path, "w", encoding="utf-8") as f:
-                    f.write(new_content)
-                print(f"✅ {file_path}: تّصلح {changes} رابط كيرجع لـ {INDEX_FILE}.")
+    print("\n--- Terminé avec succès ! ---")
+    print("Ouvrez GitHub Desktop, faites 'Commit to main' puis 'Push origin'.")
 
 if __name__ == "__main__":
-    fix_root_index()
-    fix_www_html_files()
-    print("🎉 سالينا! الروابط تّحدثو.")
+    switch_prof_bno_to_online()
