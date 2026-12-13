@@ -1,17 +1,13 @@
 <!DOCTYPE html>
-<HTML>
+<html lang="fr">
 
-<!-- Mirrored from infotc.6te.net/chapitre1/carte_mere.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:29 GMT -->
 <head>
-  <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
-  <title>Système Informatique</title>
-        <!-- Des choses -->
    <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <meta charset='utf-8'>
+   <meta charset="utf-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
-        <!--Encore des choses -->
-
+   <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
+   <title>IV- La carte mère — Système Informatique</title>
 
 <style id="theme-pastel-complet">
   :root {
@@ -37,7 +33,6 @@
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
   }
 
-  /* Bandeaux, barres de navigation et menus déroulants */
   header,
   nav,
   .header,
@@ -47,19 +42,13 @@
   .dropdown,
   .dropdown-menu,
   .dropdown-content,
-  ul ul,
-  [class*="menu"],
-  [class*="nav"],
-  [class*="header"],
-  [class*="banner"],
-  [class*="dropdown"] {
+  ul ul {
     background-color: var(--pastel-menu-bg) !important;
     background-image: none !important;
     color: var(--pastel-text) !important;
     border-color: var(--pastel-border) !important;
   }
 
-  /* Liens et éléments actifs dans les menus */
   a,
   nav a,
   .menu a,
@@ -80,7 +69,6 @@
     color: #0f172a !important;
   }
 
-  /* Titres et tableaux */
   h1, h2, h3, h4, th {
     color: #1e3a8a !important;
   }
@@ -88,91 +76,117 @@
   table, tr, td, th, .box, .cadre, .encadre {
     border-color: var(--pastel-border) !important;
   }
+
+  .content-section {
+    background-color: var(--pastel-surface);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid var(--pastel-border);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 4px;
+  }
 </style>
 </head> 
   
 <body>
 
-
-
 <center>
-
-<div class="marge"> 
-<conteneur><a href="../../index.html"> Accueil </a></conteneur>
-<table width="100%">
-  <tr>
-    <td width="10%"><a href="structure.html">Précèdent</a></td>
-   <td bgcolor="#ff6f61" align="center" width="80%">
-  <nav>
-  <ul>
-    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
-      <ul class="sous">
-        <li ><a href="definitions.html">I- Notions et définitions</a></li>
-        <li ><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
-        <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
-        <li class="element"><a href="carte_mere.html">IV- La carte mère</a></li>
-        <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
-        <li><a href="eval_syst.html">évaluations</a></li>
-      </ul>
-    </li>
-   
-  </ul>
-  </td>
-    <td width="10%"><a href="logiciels.html">suivant</a></td>
-  </tr>
-</table></div>
-<br>
+  <div class="marge"> 
+    <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+    <table width="100%">
+      <tr>
+        <td width="10%"><a href="structure.html">Précédent</a></td>
+        <td bgcolor="#ff6f61" align="center" width="80%">
+          <nav>
+            <ul>
+              <li class="deroulant"><a> IV- La carte mère &ensp;</a>
+                <ul class="sous">
+                  <li><a href="definitions.html">I- Notions et définitions</a></li>
+                  <li><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                  <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                  <li class="element"><a href="carte_mere.html">IV- La carte mère</a></li>
+                  <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                  <li><a href="eval_syst.html">Évaluations</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </td>
+        <td width="10%"><a href="logiciels.html">Suivant</a></td>
+      </tr>
+    </table>
+  </div>
+  <br>
 </center>
 
-<conteneur> <a href="img/cartemere.png"><img src="img/telecharger.png" ></a></conteneur>
+<conteneur><a href="img/carte3.png"><img src="../telecharger.png" alt="Télécharger le cours"></a></conteneur>
 
 <T2>IV- La carte mère</T2>
-<conteneur> <img src="img/cartemere.png" ></conteneur>
-<br>
+<p1>La carte mère est considérée comme la pièce principale d’un PC. Elle permet de connecter d’autres composants pour assurer le bon fonctionnement d’un ordinateur.</p1>
 
-<p1>La carte mère est considérée comme la pièce principale d’un PC. Elle permet de connecter d’autres composants pour assurer le bon fonctionnement d’un ordinateur.</p1><br>
-<T34>Quels sont les connecteurs de la carte mère ?</T34><br>
+<div class="content-section">
+  <T34>Aperçu général de la carte mère</T34>
+  <img src="img/carte3.png" alt="Schéma général de la carte mère">
+</div>
 
-<p1>la carte mère possède plusieurs connecteurs:</p1><br>
-<p class = "marge2"><p5>
+<T34>Quels sont les connecteurs de la carte mère ?</T34>
+<p1>La carte mère possède trois catégories principales de connecteurs :</p1>
 
-<T33>a) Connecteur électrique:</T33> pour assurer l’alimentation ;<br>
-<T33>b) Le support de processeur:</T33> également appelé « socket », Il établit le contact entre la carte mère et le micoprocesseur.
-<br>
-<T33> c) Les connecteurs de la mémoire:</T33> également appelé connecteur (SDRAM, DDRAM) pour connecter des barrettes mémoires;<br>
-<T33>d) Les connecteurs des cartes d’extension:</T33> également appelé slots ( AGP, ISA, PCI), pour connecter la carte son, la carte graphique, la carte réseau, ……;<br>
-<T33>e) Les connecteurs des disques:</T33> également appelé connecteur (IDE, SATA, SSD…) pour connecter le disque dur, le lecteur de cd-rom et le lecteur de dvd-rom<br>
-<T33>f) Les connecteur externes:</T33> également appelé «ports» (PS2,Série, Parallèle, VGA, USB,RJ45, HDMI et prises audio) <br> pour connecter les composants externes comme : <br>
-<T34>• PS2:</T34> pour connecter le clavier et la souris <br>
-<T34>• Port série:</T34> permet de connecter de vieux périphériques (modem et la souris)<br>
-<T34>• port parallèle:</T34> permet de connecter de vieilles imprimantes<br>
-<T34>• Port VGA:</T34> permet de connecter un écran<br>
-<T34>• Port USB:</T34> permet de connecter des périphériques plus récents (souris, le clavier, le modem …)<br>
-<T34>• port RJ45:</T34> Permet de connecter l'ordinateur à un réseau<br>
-<T34>• Prises audios:</T34> permettent de connecter des haut-parleurs , microphone et des appareils audio externes<br>
-<T34>• Port HDMI:</T34> permet de connecter un écran de TV ou un vidéoprojecteur …<br>
+<div class="content-section">
+  <T33>1. Les connecteurs externes (Les ports)</T33>
+  <p1>Ce sont les interfaces permettant de brancher les périphériques externes. Ils sont situés à l’arrière de l’unité centrale.</p1>
+  <img src="img/connecteur2.png" alt="Connecteurs externes">
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Port PS/2 :</strong> Pour le clavier et la souris.</li>
+    <li><strong>Port Série :</strong> Pour les anciens périphériques (modem, souris...).</li>
+    <li><strong>Port Parallèle :</strong> Principalement pour les anciennes imprimantes.</li>
+    <li><strong>Port VGA :</strong> Pour connecter un écran analogique.</li>
+    <li><strong>Port USB :</strong> Pour connecter des périphériques variés (souris, clavier, disques externes...).</li>
+    <li><strong>Port RJ45 :</strong> Pour la connexion au réseau local ou Internet.</li>
+    <li><strong>Prises audio :</strong> Pour haut-parleurs, microphone et appareils audio externes.</li>
+    <li><strong>Port HDMI :</strong> Pour la vidéo et l'audio numériques haute définition.</li>
+  </ul>
+</div>
 
-</p5></p>
+<div class="content-section">
+  <T33>2. Les connecteurs internes</T33>
+  <p1>Situés directement sur la carte mère, ils permettent de brancher les composants internes essentiels.</p1>
+  <img src="img/carte2.png" alt="Connecteurs internes">
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Support de processeur (Socket) :</strong> Reçoit le microprocesseur.</li>
+    <li><strong>Ports de RAM :</strong> Pour les barrettes de mémoire vive (SDRAM, DDR...).</li>
+    <li><strong>Port d'alimentation :</strong> Reçoit les câbles du bloc d'alimentation.</li>
+    <li><strong>Ports IDE / SATA :</strong> Pour connecter les disques durs, SSD et lecteurs optiques.</li>
+    <li><strong>Le BIOS :</strong> Puce contenant les instructions de démarrage de l'ordinateur.</li>
+    <li><strong>Chipsets :</strong> Puces (Pont Nord / Pont Sud) gérant les échanges de données.</li>
+  </ul>
+</div>
 
-<br><br><br><br>
+<div class="content-section">
+  <T33>3. Les connecteurs des cartes d'extension (Slots)</T33>
+  <p1>Ils permettent d'ajouter de nouvelles fonctionnalités ou d'améliorer les performances de l'ordinateur grâce à des cartes spécifiques.</p1>
+  <img src="img/carteex.png" alt="Cartes d'extension">
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Ports PCI / PCI-Express / AGP :</strong> Pour ajouter une carte graphique, carte son, carte réseau, carte TV...</li>
+  </ul>
+</div>
 
+<br><br>
 
-
-
-
-
-
-<p>-</p>
-<p>-</p>
-
-
-    <footer>
-      Mohamedelyaagoubi2013@gmail.com<br>
-      MOHAMED ELYAGAGOUBI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
-    </footer>
-
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
 
 </body>
-
-<!-- Mirrored from infotc.6te.net/chapitre1/carte_mere.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:40 GMT -->
 </html>
