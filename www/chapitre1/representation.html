@@ -1,266 +1,461 @@
 <!DOCTYPE html>
 <HTML>
 
-<!-- Mirrored from infotc.6te.net/chapitre1/representation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:01 GMT -->
 <head>
-  <title>Système Informatique</title>
-        <!-- Des choses -->
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <meta charset='utf-8'>
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
-        <!--Encore des choses -->
+  <title>II- Représentation de l'information - Système Informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset='utf-8'>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
 
+  <style id="theme-pastel-complet">
+    :root {
+      --pastel-bg: #f4f7fb;
+      --pastel-surface: #ffffff;
+      --pastel-header: #dbeafe;
+      --pastel-menu-bg: #eef2ff;
+      --pastel-menu-hover: #dbeafe;
+      --pastel-border: #cbd5e1;
+      --pastel-text: #1e293b;
+      --pastel-link: #1d4ed8;
+    }
 
-<style id="theme-pastel-complet">
-  :root {
-    --pastel-bg: #f4f7fb;
-    --pastel-surface: #ffffff;
-    --pastel-header: #dbeafe;
-    --pastel-menu-bg: #eef2ff;
-    --pastel-menu-hover: #dbeafe;
-    --pastel-border: #cbd5e1;
-    --pastel-text: #1e293b;
-    --pastel-link: #1d4ed8;
-  }
+    body,
+    .container,
+    .content,
+    .main,
+    main,
+    section,
+    article {
+      background-color: var(--pastel-bg) !important;
+      color: var(--pastel-text) !important;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    }
 
-  body,
-  .container,
-  .content,
-  .main,
-  main,
-  section,
-  article {
-    background-color: var(--pastel-bg) !important;
-    color: var(--pastel-text) !important;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
-  }
+    /* Bandeaux, barres de navigation et menus déroulants */
+    header,
+    nav,
+    .header,
+    .banner,
+    .navbar,
+    .menu,
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    ul ul,
+    [class*="menu"],
+    [class*="nav"],
+    [class*="header"],
+    [class*="banner"],
+    [class*="dropdown"] {
+      background-color: var(--pastel-menu-bg) !important;
+      background-image: none !important;
+      color: var(--pastel-text) !important;
+      border-color: var(--pastel-border) !important;
+    }
 
-  /* Bandeaux, barres de navigation et menus déroulants */
-  header,
-  nav,
-  .header,
-  .banner,
-  .navbar,
-  .menu,
-  .dropdown,
-  .dropdown-menu,
-  .dropdown-content,
-  ul ul,
-  [class*="menu"],
-  [class*="nav"],
-  [class*="header"],
-  [class*="banner"],
-  [class*="dropdown"] {
-    background-color: var(--pastel-menu-bg) !important;
-    background-image: none !important;
-    color: var(--pastel-text) !important;
-    border-color: var(--pastel-border) !important;
-  }
+    /* Liens et éléments actifs dans les menus */
+    a,
+    nav a,
+    .menu a,
+    .dropdown a,
+    .dropdown-content a,
+    li a {
+      color: var(--pastel-text) !important;
+      background-color: transparent !important;
+    }
 
-  /* Liens et éléments actifs dans les menus */
-  a,
-  nav a,
-  .menu a,
-  .dropdown a,
-  .dropdown-content a,
-  li a {
-    color: var(--pastel-text) !important;
-    background-color: transparent !important;
-  }
+    a:hover,
+    nav a:hover,
+    .menu a:hover,
+    .dropdown a:hover,
+    .dropdown-content a:hover,
+    li a:hover {
+      background-color: var(--pastel-menu-hover) !important;
+      color: #0f172a !important;
+    }
 
-  a:hover,
-  nav a:hover,
-  .menu a:hover,
-  .dropdown a:hover,
-  .dropdown-content a:hover,
-  li a:hover {
-    background-color: var(--pastel-menu-hover) !important;
-    color: #0f172a !important;
-  }
+    /* Grands titres bien visibles en gras */
+    .titre-section {
+      display: block;
+      font-size: 1.35em;
+      font-weight: 800 !important;
+      color: #1e3a8a !important;
+      background-color: #dbeafe;
+      border-left: 6px solid #1d4ed8;
+      padding: 8px 14px;
+      margin: 26px 0 14px 0;
+      border-radius: 4px;
+    }
 
-  /* Titres et tableaux */
-  h1, h2, h3, h4, th {
-    color: #1e3a8a !important;
-  }
+    .sous-titre-bloc {
+      display: inline-block;
+      font-size: 1.12em;
+      font-weight: 700 !important;
+      color: #1e3a8a !important;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
 
-  table, tr, td, th, .box, .cadre, .encadre {
-    border-color: var(--pastel-border) !important;
-  }
-</style>
-</head>	
-	
+    table, tr, td, th, .box, .cadre, .encadre {
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Sommaire en 2 colonnes sur toute la largeur */
+    .sommaire-tableau {
+      width: 100%;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 5px solid #1d4ed8;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .sommaire-tableau td {
+      width: 50%;
+      vertical-align: top;
+      padding: 12px 20px;
+      border: none !important;
+    }
+
+    .sommaire-tableau td:first-child {
+      border-right: 1px dashed var(--pastel-border) !important;
+    }
+
+    .sommaire-tableau ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sommaire-tableau li {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.02em;
+    }
+
+    .sommaire-tableau a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .sommaire-tableau a:hover {
+      text-decoration: underline;
+    }
+
+    /* Encadrés pédagogiques adaptés au thème pastel */
+    .fiche-box {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    /* Bloc mis en valeur et coloré */
+    .bloc-accent {
+      background-color: #eef6ff !important;
+      border: 1.5px solid #93c5fd !important;
+      border-left: 6px solid #2563eb !important;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 22px 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    /* Cartes de distinction */
+    .carte-bloc {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #3b82f6;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .liste-cours {
+      margin: 8px 0 14px 25px;
+      line-height: 1.75;
+    }
+
+    /* Gestion uniforme des images */
+    .illustration-bloc {
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .illustration-bloc img {
+      max-width: 460px !important;
+      width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+      border: 1px solid var(--pastel-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: inline-block;
+    }
+
+    /* Image large uniquement pour la table ASCII afin qu'elle reste lisible */
+    .illustration-bloc img.img-large {
+      max-width: 680px !important;
+    }
+
+    .legende {
+      font-size: 0.9em;
+      color: #475569;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Grille pour les 3 couches RVB + Résultat */
+    .rvb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 14px;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-radius: 8px;
+    }
+
+    .rvb-item {
+      text-align: center;
+      max-width: 130px;
+    }
+
+    .rvb-item img {
+      max-width: 120px !important;
+      width: 100%;
+      height: auto !important;
+      border: 1px solid var(--pastel-border);
+      border-radius: 4px;
+    }
+
+    .symbole-rvb {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+
 <body>
 
-
-
-<center>
-
+<!-- Barre de navigation harmonisée -->
 <div class="marge"> 
-<conteneur><a href="../../index.html"> Accueil </a></conteneur>
-<table width="100%">
+  <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+  <table width="100%">
+    <tr>
+      <td width="10%"><a href="definitions.html">Précédent</a></td>
+      <td bgcolor="#ff6f61" align="center" width="80%">
+        <nav>
+          <ul>
+            <li class="deroulant"><a> II- Représentation de l'information dans un système informatique &ensp;</a>
+              <ul class="sous">
+                <li><a href="definitions.html">I- Notions et définitions</a></li>
+                <li class="element"><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                <li><a href="carte_mere.html">IV- La carte mère</a></li>
+                <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                <li><a href="eval_syst.html">Évaluations</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </td>
+      <td width="10%"><a href="structure.html">Suivant</a></td>
+    </tr>
+  </table>
+</div>
+<br>
+
+<T2><strong>II- Représentation de l'information dans un système informatique</strong></T2><br>
+
+<div class="fiche-box">
+  • Une même information peut avoir plusieurs représentations très distinctes : le nombre <strong>quatre</strong>, <strong>4</strong> ou <strong>IV</strong>.<br>
+  • La représentation de l'information dans le monde réel est <strong class="mot">analogique</strong>, tandis que la représentation de l'information dans un système informatique est <strong class="mot">numérique</strong>.
+</div>
+
+<!-- Sommaire étendu sur 2 colonnes (1 et 2 à gauche ; 3, 4 et 5 à droite) -->
+<table class="sommaire-tableau">
   <tr>
-    <td width="10%"><a href="definitions.html">Précèdent</a></td>
-   <td bgcolor="#ff6f61" align="center" width="80%">
-  <nav>
-  <ul>
-    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
-      <ul class="sous">
-        <li><a href="definitions.html">I- Notions et définitions</a></li>
-        <li class="element"><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
-        <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
-        <li><a href="carte_mere.html">IV- La carte mère</a></li>
-        <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
-        <li><a href="eval_syst.html">évaluations</a></li>
+    <td>
+      <ul>
+        <li><a href="#unites">1- Les unités de mesures</a></li>
+        <li><a href="#numeration">2- Les systèmes de numération</a></li>
       </ul>
-    </li>
-   
-  </ul>
-  </td>
-    <td width="10%"><a href="structure.html">suivant</a></td>
+    </td>
+    <td>
+      <ul>
+        <li><a href="#conv-bin">3- Conversion en binaire</a></li>
+        <li><a href="#conv-dec">4- Conversion en décimal</a></li>
+        <li><a href="#codage">5- Le codage de l'information</a></li>
+      </ul>
+    </td>
   </tr>
-</table></div>
-<br>
-</center>
-
-<conteneur> <a href="../ch1cours/representation.pdf"><img src="../telecharger.png" ></a></conteneur>
-
-<T2>II- Représentation de l'information dans un système informatique </T2>
-
-<T4>
-  <ol >
-  <li ><a href="#um" class = "mgs">1 -Les unités de mesures</a></li>
-  <li ><a href="#sn" class = "mgs">2- les systèmes de numération</a></li>
-  <li ><a href="#cb" class = "mgs">3- Conversion en binaire</a></li>
-  <li ><a href="#cd" class = "mgs">4- Conversion en décimal</a></li>
-</ol>
-</T4>
-<p class="marge"> 
-<p1>
- -  Une même information peut avoir plusieurs représentations très distinctes : le nombres quatre, 4 ou IV <br>
-- La représentation de l’information dans le monde réel est <strong class="mot">analogique</strong>, la représentation de l’information dans un système informatique est <strong class="mot">numérique</strong>
- </p1></p>
-
-<p class="retrait">L’activité ci-dessous montre la relation entre ces deux représentations</p>
-
-<p1> On dispose d’un interrupteur pour allumer ou éteindre une lampe, Il y a deux états possibles</p1>
-<conteneur> <img src="img/lampe.png" ></conteneur>
-
-
-
-<p1> Par convention, on désignera l’état de la lampe éteinte par <strong class="mot2">0 </strong>et l’état de la lampe allumée par<strong class="mot2"> 1 </strong></p1>
-<p class="retrait">Ainsi vous pouvez vérifier aisément qu’avec :</p>
-<p1> - <strong class="mot2"> 2 </strong> interrupteurs commandants <strong class="mot2"> 2 </strong> lampes, il y <strong class="mot2"> 4 </strong> états possibles <strong class="mot2"> (00, 01, 10, 11) </strong> </p1><br>
-<p1>- <strong class="mot2"> 3 </strong> interrupteurs commandants <strong class="mot2"> 3 </strong> lampes, il y <strong class="mot2"> 8 </strong> états possibles <strong class="mot2"> (000, 001, 010, 011, 100, 101, 110, 111) </strong> </p1>
-<p class="retrait">On remarque qu’en ajoutant à chaque fois une lampe on multiplie par <strong class="mot2"> 2 </strong> le nombre d’états possibles et on déduit qu’avec <strong class="mot2"> X </strong> interrupteurs commandants <strong class="mot2"> X </strong> lampes on peut représenter <strong class="mot2">2<sup>X</sup> </strong> états possibles </p> 
-<T2> Conclusion : </T2>
-<p class="marge">
-<p1>- L’information traitée par un système informatique ne peut donc être qu’une suite de <strong class="mot2">‘0’ </strong> et de <strong class="mot2"> ‘1’ </strong>, dite <strong class="mot2">information binaire </strong>.</p1><br>
-<p1>- Les positions <strong class="mot2">‘0’ </strong> et <strong class="mot2">‘1’</strong>sont appelées <strong class="mot2"> BITs </strong> </p1><br>
-<p1>- Ainsi avec <strong class="mot2">1</strong> bit on peut représenter <strong class="mot2">2 informations (0,1)</strong></p1><br>
-<p1>- Avec <strong class="mot2">2</strong> bits on peut représenter <strong class="mot2">2<sup>2</sup> = 4 informations (00, 01, 10,11)</strong></p1><br>
-<p1>- Avec <strong class="mot2">n</strong> bits on peut représenter <strong class="mot2">2<sup>n</sup> informations</strong>.</p1><br>
-<p1>- Un groupement de <strong class="mot2">8 </strong> bits est appelé <strong class="mot2">octet</strong></p1><br>
-</p>
-<div id="um"><T2>1- Les unités de mesures</T2></div><br>
-<conteneur><table width="80%">
-   <tr>
-       <td ><b>Unité</b></td>
-       <td><b>Symbole</b></td>
-       <td><b>Valeur</b></td>
-
-   </tr>
-   <tr>
-       <td>Octet</td>
-       <td>Octet</td>
-       <td>8 bits</td>
-   </tr>
-  <tr>
-       <td>Kilo-octet</td>
-       <td>Ko</td>
-       <td>2<sup>10</sup> octets</td>
-   </tr>
-
-     <tr>
-       <td>Méga-octet</td>
-       <td>Mo</td>
-       <td>2<sup>20</sup> octets</td>
-   </tr>
-
-        <tr>
-       <td>Giga-octet</td>
-       <td>Go</td>
-       <td>2<sup>30</sup> octets</td>
-   </tr>
-
-        <tr>
-       <td>Téra-octet</td>
-       <td>To</td>
-       <td>2<sup>40</sup> octets</td>
-   </tr>
-
-        <tr>
-       <td>Péta-octet</td>
-       <td>Po</td>
-       <td>2<sup>50</sup> octets</td>
-   </tr>
-
-           <tr>
-       <td>Exa-octet</td>
-       <td>Eo</td>
-       <td>2<sup>60</sup> octets</td>
-   </tr>
-
-              <tr>
-       <td>Zetta-octet</td>
-       <td>Zo</td>
-       <td>2<sup>70</sup> octets</td>
-   </tr>
-
-              <tr>
-       <td>Yotta-octet</td>
-       <td>Yo</td>
-       <td>2<sup>80</sup> octets</td>
-   </tr>
-
 </table>
-</conteneur>
 
-<br>
-<div id="sn"><T2>2- Les systèmes de numération </T2></div><br>
-<T33> a) Système binaire (b = 2):</T33>
-<p1>C’est le système utilisé par la machine, Ce système comporte <strong class="mgs">deux</strong> éléments : <strong class="mot2">0 et 1</strong>.</p1><br>
-<T33>b) <u>Système décimal</u> (b = 10):</T33>
-<p1>C’est le système que nous utilisons quotidiennement. Ce système comporte <strong class="mgs">dix</strong> éléments : <strong class="mot2">0,1,……et 9</strong>.</p1>
+<!-- 1. Les unités de mesures -->
+<div id="unites" class="titre-section">1- Les unités de mesures</div>
 
+<div class="bloc-accent">
+  <p1>
+    L'information traitée par un système informatique ne peut avoir que deux états logiques : <strong>0</strong> ou <strong>1</strong> (appelés <strong class="mot">bits</strong>).
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>1 Octet</strong> = 8 bits</li>
+    <li><strong>1 Ko (Kilo-octet)</strong> = 1024 octets</li>
+    <li><strong>1 Mo (Méga-octet)</strong> = 1024 Ko</li>
+    <li><strong>1 Go (Giga-octet)</strong> = 1024 Mo</li>
+    <li><strong>1 To (Téra-octet)</strong> = 1024 Go</li>
+  </ul>
+</div>
 
-<br>
-<div id="cb"><T2>3- Conversion en binaire </T2></div><br>
-<p1>Le principe consiste à faire des divisions successives du nombre décimal sur <strong class="mot2">2</strong> , et prendre le reste des divisions dans l’ordre inverse</p1><br>
-<T2><u>Exemple:</u> </T2><br>
-<conteneur> <img src="img/con_bin.png" ></conteneur>
-<br>
-<div id="cd"><T2>4 -Conversion en décimal </T2></div><br>
+<!-- 2. Les systèmes de numération -->
+<div id="numeration" class="titre-section">2- Les systèmes de numération</div>
 
-<p1>L’équivalent décimal d’un nombre binaire s’obtient par l’application de la formule suivante :</p1><br>
-<p1>N)<sub>10</sub> =a<sub>0</sub>x2<sup>0</sup> + a<sub>1</sub>x2<sup>1</sup>+ a<sub>2</sub>x2<sup>2</sup>+ …+ a<sub>n-1</sub>x2<sup>n-1</sup></p1><br>
-<p1>(a<sub>0</sub> , a<sub>1</sub> , a<sub>2</sub>……., a<sub>n-1</sub>) = 0 ou 1</p1><br>
-<p1>n = nombre des bits</p1><br>
-<T2><u>Exemple:</u> </T2><br>
-<conteneur> <img src="img/con_dec.png" ></conteneur>
-<br><br><br><br>
+<div class="carte-bloc">
+  <ul class="liste-cours">
+    <li><strong>a) Système binaire (b = 2) :</strong> C'est le système utilisé par la machine. Ce système comporte deux symboles : <strong>{0, 1}</strong>.</li>
+    <li><strong>b) Système décimal (b = 10) :</strong> C'est le système que nous utilisons quotidiennement. Il comporte dix symboles : <strong>{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</strong>.</li>
+  </ul>
+</div>
+
+<!-- 3. Conversion en binaire -->
+<div id="conv-bin" class="titre-section">3- Conversion en binaire</div>
+
+<div class="illustration-bloc">
+  <img src="img/Capture3.PNG" alt="Passage entre la base 2 et la base 10">
+  <div class="legende">Principe général du passage entre la base décimale (10) et la base binaire (2)</div>
+</div>
+
+<div class="fiche-box">
+  Le principe consiste à faire des <strong>divisions successives du nombre décimal sur 2</strong>, et prendre le reste de chaque division de bas en haut.<br>
+  <strong>Exemple :</strong>
+</div>
+
+<div class="illustration-bloc">
+  <img src="img/con_bin.png" alt="Exemple de division successive sur 2">
+</div>
+
+<!-- 4. Conversion en décimal -->
+<div id="conv-dec" class="titre-section">4- Conversion en décimal</div>
+
+<div class="fiche-box">
+  L'équivalent décimal d'un nombre binaire s'obtient par l'application de la formule polynomiale suivante :<br>
+  <strong>(N)<sub>10</sub> = a<sub>0</sub>×2<sup>0</sup> + a<sub>1</sub>×2<sup>1</sup> + a<sub>2</sub>×2<sup>2</sup> + ... + a<sub>n-1</sub>×2<sup>n-1</sup></strong> (avec a<sub>i</sub> ∈ {0, 1})<br>
+  <strong>Exemple :</strong>
+</div>
+
+<div class="illustration-bloc">
+  <img src="img/con_dec.png" alt="Exemple de conversion binaire vers décimal">
+</div>
+
+<!-- 5. Le codage de l'information -->
+<div id="codage" class="titre-section">5- Le codage de l'information</div>
+
+<div class="bloc-accent">
+  <strong>Définition :</strong> L'ordinateur ne manipule que des <strong>0</strong> et des <strong>1</strong> (langage binaire). Le <strong class="mot">codage de l'information</strong> est l'opération qui permet de convertir une information du monde réel (texte, image, son) en une suite de bits compréhensible et traitable par la machine.
+</div>
+
+<!-- 5.a Codage du texte -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">a) Le codage du texte (Code ASCII) :</span><br>
+  <p1>
+    Pour représenter un texte, chaque caractère (lettre, chiffre, symbole de ponctuation) est associé à un code numérique unique qui est ensuite converti en binaire.
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>Le code ASCII standard (7 bits) :</strong> Permet de coder 2<sup>7</sup> = <strong>128 caractères</strong> (de 0 à 127), suffisants pour l'alphabet anglais, les chiffres et les symboles de base.</li>
+    <li><strong>Le code ASCII étendu (8 bits / 1 octet) :</strong> Permet de coder 2<sup>8</sup> = <strong>256 caractères</strong> (de 0 à 255), ajoutant les caractères accentués (é, è, à, ç...) et des symboles spéciaux.</li>
+    <li><em>Remarque : Aujourd'hui, on utilise le standard universel <strong>UTF-8 (Unicode)</strong> pour supporter toutes les langues du monde (arabe, français, chinois, émojis...).</em></li>
+  </ul>
+
+  <div class="illustration-bloc">
+    <img src="img/image7.png" alt="Table complète du code ASCII" class="img-large">
+    <div class="legende">Table complète du code ASCII (Standard 7 bits et Étendu 8 bits)</div>
+  </div>
+</div>
+
+<!-- 5.b Codage des images -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">b) Le codage des images (Modèle RVB / RGB) :</span><br>
+  <p1>
+    Une image numérique est composée d'une grille de petits points lumineux appelés <strong class="mot">pixels</strong> (<em>Picture Elements</em>). Dans le système <strong class="mot">RVB</strong> (Rouge, Vert, Bleu — ou <em>RGB</em> en anglais), la couleur de chaque pixel est obtenue par le mélange de trois couleurs primaires :
+  </p1>
+
+  <div class="rvb-grid">
+    <div class="rvb-item">
+      <img src="img/image3.png" alt="Composante Rouge">
+      <div class="legende">Rouge (R)</div>
+    </div>
+    <div class="symbole-rvb">+</div>
+    <div class="rvb-item">
+      <img src="img/image4.png" alt="Composante Bleue">
+      <div class="legende">Bleu (B)</div>
+    </div>
+    <div class="symbole-rvb">+</div>
+    <div class="rvb-item">
+      <img src="img/image5.png" alt="Composante Verte">
+      <div class="legende">Vert (V)</div>
+    </div>
+    <div class="symbole-rvb">➔</div>
+    <div class="rvb-item">
+      <img src="img/image6.png" alt="Image finale en couleur">
+      <div class="legende"><strong>Image finale (RVB)</strong></div>
+    </div>
+  </div>
+
+  <p1>
+    <strong>Codage sur 24 bits (Couleurs vraies) :</strong> Chaque composante (Rouge, Vert, Bleu) est codée sur <strong>8 bits (1 octet)</strong>, ce qui offre 2<sup>8</sup> = <strong>256 niveaux d'intensité</strong> (de 0 à 255). Un pixel nécessite donc 3 × 8 = <strong>24 bits</strong> (plus de 16,7 millions de couleurs).
+  </p1>
+
+  <div class="illustration-bloc">
+    <img src="img/Capture4.PNG" alt="Dégradé des 256 niveaux de Rouge, Vert et Bleu sur 8 bits">
+    <div class="legende">Les 256 nuances (de 0 à 255) pour chacune des trois couleurs primaires codées sur 8 bits</div>
+  </div>
+
+  <p1>
+    <strong>Comment un appareil photo ou un téléphone capture-t-il une image ?</strong><br>
+    Le capteur de la caméra reçoit la lumière (les photons) à travers des filtres rouges, verts et bleus. Chaque capteur mesure l'intensité lumineuse reçue et la convertit en une valeur numérique comprise entre 0 et 255, puis en binaire :
+  </p1>
+
+  <div class="illustration-bloc">
+    <img src="img/Capture5.PNG" alt="Fonctionnement du capteur d'une caméra">
+    <div class="legende">Conversion de la lumière captée par les capteurs en valeurs RVB puis en binaire</div>
+  </div>
+</div>
+
+<!-- 5.c Codage du son -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">c) Le codage du son (Numérisation) :</span><br>
+  <p1>
+    Dans la nature, le son est une onde acoustique continue (signal <strong>analogique</strong>). Pour le stocker ou le traiter sur ordinateur, il doit être transformé en signal <strong>numérique</strong> en suivant trois étapes :
+  </p1>
+  <ol class="liste-cours">
+    <li><strong>La captation :</strong> Le microphone capte les vibrations de l'air et les transforme en un signal électrique analogique.</li>
+    <li><strong>L'échantillonnage et la quantification (CAN / ADC) :</strong> Le <em>Convertisseur Analogique-Numérique</em> prélève des mesures à intervalles réguliers et associe à chaque mesure une valeur numérique.</li>
+    <li><strong>Le codage binaire :</strong> Chaque valeur numérique est traduite en binaire (0 et 1) pour former le fichier audio final.</li>
+  </ol>
+
+  <div class="illustration-bloc">
+    <img src="img/image8.png" alt="Le voyage d'un son : du signal analogique au codage numérique">
+    <div class="legende">Les étapes de la numérisation d'un son (Source, Microphone, Convertisseur ADC, Flux de bits)</div>
+  </div>
+</div>
+
+<br><br><br>
 <p>-</p>
 <p>-</p>
 
-
-
-    <footer>
-      Mohamedelyaagoubi2013@gmail.com<br>
-      MOHAMED ELYAGAGOUBI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
-    </footer>
-
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
 
 </body>
-
-<!-- Mirrored from infotc.6te.net/chapitre1/representation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:11 GMT -->
-</html>
+</HTML>

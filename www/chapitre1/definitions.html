@@ -1,172 +1,374 @@
 <!DOCTYPE html>
 <HTML>
 
-<!-- Mirrored from infotc.6te.net/chapitre1/definitions.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:00 GMT -->
 <head>
-  <title>Système Informatique</title>
-        <!-- Des choses -->
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <meta charset='utf-8'>
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
-        <!--Encore des choses -->
+  <title>I- Notions et définitions - Système Informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset='utf-8'>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
 
+  <style id="theme-pastel-complet">
+    :root {
+      --pastel-bg: #f4f7fb;
+      --pastel-surface: #ffffff;
+      --pastel-header: #dbeafe;
+      --pastel-menu-bg: #eef2ff;
+      --pastel-menu-hover: #dbeafe;
+      --pastel-border: #cbd5e1;
+      --pastel-text: #1e293b;
+      --pastel-link: #1d4ed8;
+    }
 
-<style id="theme-pastel-complet">
-  :root {
-    --pastel-bg: #f4f7fb;
-    --pastel-surface: #ffffff;
-    --pastel-header: #dbeafe;
-    --pastel-menu-bg: #eef2ff;
-    --pastel-menu-hover: #dbeafe;
-    --pastel-border: #cbd5e1;
-    --pastel-text: #1e293b;
-    --pastel-link: #1d4ed8;
-  }
+    body,
+    .container,
+    .content,
+    .main,
+    main,
+    section,
+    article {
+      background-color: var(--pastel-bg) !important;
+      color: var(--pastel-text) !important;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    }
 
-  body,
-  .container,
-  .content,
-  .main,
-  main,
-  section,
-  article {
-    background-color: var(--pastel-bg) !important;
-    color: var(--pastel-text) !important;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
-  }
+    /* Bandeaux, barres de navigation et menus déroulants */
+    header,
+    nav,
+    .header,
+    .banner,
+    .navbar,
+    .menu,
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    ul ul,
+    [class*="menu"],
+    [class*="nav"],
+    [class*="header"],
+    [class*="banner"],
+    [class*="dropdown"] {
+      background-color: var(--pastel-menu-bg) !important;
+      background-image: none !important;
+      color: var(--pastel-text) !important;
+      border-color: var(--pastel-border) !important;
+    }
 
-  /* Bandeaux, barres de navigation et menus déroulants */
-  header,
-  nav,
-  .header,
-  .banner,
-  .navbar,
-  .menu,
-  .dropdown,
-  .dropdown-menu,
-  .dropdown-content,
-  ul ul,
-  [class*="menu"],
-  [class*="nav"],
-  [class*="header"],
-  [class*="banner"],
-  [class*="dropdown"] {
-    background-color: var(--pastel-menu-bg) !important;
-    background-image: none !important;
-    color: var(--pastel-text) !important;
-    border-color: var(--pastel-border) !important;
-  }
+    /* Liens et éléments actifs dans les menus */
+    a,
+    nav a,
+    .menu a,
+    .dropdown a,
+    .dropdown-content a,
+    li a {
+      color: var(--pastel-text) !important;
+      background-color: transparent !important;
+    }
 
-  /* Liens et éléments actifs dans les menus */
-  a,
-  nav a,
-  .menu a,
-  .dropdown a,
-  .dropdown-content a,
-  li a {
-    color: var(--pastel-text) !important;
-    background-color: transparent !important;
-  }
+    a:hover,
+    nav a:hover,
+    .menu a:hover,
+    .dropdown a:hover,
+    .dropdown-content a:hover,
+    li a:hover {
+      background-color: var(--pastel-menu-hover) !important;
+      color: #0f172a !important;
+    }
 
-  a:hover,
-  nav a:hover,
-  .menu a:hover,
-  .dropdown a:hover,
-  .dropdown-content a:hover,
-  li a:hover {
-    background-color: var(--pastel-menu-hover) !important;
-    color: #0f172a !important;
-  }
+    /* Grands titres bien visibles en gras */
+    .titre-section {
+      display: block;
+      font-size: 1.35em;
+      font-weight: 800 !important;
+      color: #1e3a8a !important;
+      background-color: #dbeafe;
+      border-left: 6px solid #1d4ed8;
+      padding: 8px 14px;
+      margin: 26px 0 14px 0;
+      border-radius: 4px;
+    }
 
-  /* Titres et tableaux */
-  h1, h2, h3, h4, th {
-    color: #1e3a8a !important;
-  }
+    .sous-titre-bloc {
+      display: inline-block;
+      font-size: 1.12em;
+      font-weight: 700 !important;
+      color: #1e3a8a !important;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
 
-  table, tr, td, th, .box, .cadre, .encadre {
-    border-color: var(--pastel-border) !important;
-  }
-</style>
-</head>	
-	
+    table, tr, td, th, .box, .cadre, .encadre {
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Sommaire en 2 colonnes sur toute la largeur */
+    .sommaire-tableau {
+      width: 100%;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 5px solid #1d4ed8;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .sommaire-tableau td {
+      width: 50%;
+      vertical-align: top;
+      padding: 12px 20px;
+      border: none !important;
+    }
+
+    .sommaire-tableau td:first-child {
+      border-right: 1px dashed var(--pastel-border) !important;
+    }
+
+    .sommaire-tableau ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sommaire-tableau li {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.02em;
+    }
+
+    .sommaire-tableau a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .sommaire-tableau a:hover {
+      text-decoration: underline;
+    }
+
+    /* Encadrés pédagogiques adaptés au thème pastel */
+    .fiche-box {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    /* Bloc mis en valeur et coloré (même style que .bloc-uct) */
+    .bloc-accent {
+      background-color: #eef6ff !important;
+      border: 1.5px solid #93c5fd !important;
+      border-left: 6px solid #2563eb !important;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 22px 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .schema-traitement {
+      width: 100%;
+      max-width: 780px;
+      border-collapse: collapse;
+      margin: 14px 0;
+      text-align: center;
+      background-color: var(--pastel-surface);
+    }
+
+    .schema-traitement th, .schema-traitement td {
+      border: 1px solid var(--pastel-border);
+      padding: 10px 14px;
+    }
+
+    .schema-traitement th {
+      background-color: var(--pastel-header);
+      color: #1e3a8a !important;
+    }
+
+    .liste-cours {
+      margin: 8px 0 14px 25px;
+      line-height: 1.75;
+    }
+
+    /* Uniformisation de la taille des images */
+    .illustration-bloc {
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .illustration-bloc img {
+      max-width: 460px !important;
+      width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+      border: 1px solid var(--pastel-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: inline-block;
+    }
+  </style>
+</head>
+
 <body>
 
-
-
-
-
+<!-- Barre de navigation harmonisée -->
 <div class="marge"> 
-<conteneur><a href="../../index.html"> Accueil </a></conteneur>
-<table width="100%">
-  <tr>
-    <td width="10%">Précèdent</td>
-   <td bgcolor="#ff6f61" align="center" width="80%">
-  <nav >
-    
-  <ul>
-    <li class="deroulant" ><a > I- Notions et définitions &ensp;</a>
-      <ul class="sous">
-        <li class="element"><a href="definitions.html">I- Notions et définitions</a></li>
-        <li ><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
-        <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
-        <li><a href="carte_mere.html">IV- La carte mère</a></li>
-        <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
-        <li><a href="eval_syst.html">évaluations</a></li>
-      </ul>
-    </li>
-   
-  </ul>
-
-  </td>
-    <td width="10%"><a href="representation.html">suivant</a></td>
-  </tr>
-</table></div>
+  <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+  <table width="100%">
+    <tr>
+      <td width="10%">Précédent</td>
+      <td bgcolor="#ff6f61" align="center" width="80%">
+        <nav>
+          <ul>
+            <li class="deroulant"><a> I- Notions et définitions &ensp;</a>
+              <ul class="sous">
+                <li class="element"><a href="definitions.html">I- Notions et définitions</a></li>
+                <li><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                <li><a href="carte_mere.html">IV- La carte mère</a></li>
+                <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                <li><a href="eval_syst.html">Évaluations</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </td>
+      <td width="10%"><a href="representation.html">Suivant</a></td>
+    </tr>
+  </table>
+</div>
 <br>
 
+<!-- Lien de téléchargement PDF -->
+<conteneur><a href="../ch1cours/def.pdf"><img src="../telecharger.png" alt="Télécharger PDF"></a></conteneur>
 
-<conteneur> <a href="../ch1cours/def.pdf"><img src="../telecharger.png" ></a></conteneur>
-<T2>I- Notions et Définition</T2><br>
+<T2><strong>I- Notions et Définitions</strong></T2><br>
 
-<T2> 1. Qu’est ce qu’une information ?</T2><br>
+<!-- Image 1 : Les 4 piliers de notre apprentissage -->
+<div class="illustration-bloc">
+  <img src="img/image1.png" alt="Les 4 piliers de notre apprentissage - Chapitre 1">
+</div>
 
-<p1> 
- <strong class="mot"> L’information </strong> est le support formel d’un élément de connaissance humaine susceptible d’être représentée à l’aide de conventions <strong>(codages) </strong> afin d’être conservée, traitée ou communiquée.
-L’information peut prendre différentes formes comme : son, image, texte, vidéo ...
-</p1><br>
-<T2> 2. traitement informatique</T2> <br>
-<p1> 
-déroulement systématique d'une suite d'opérations logiques et mathématiques effectuées par des moyens automatiques (<strong class="mot">ordinateur</strong>) sur des données pour les exploiter selon un programme
+<!-- Sommaire étendu sur 2 colonnes -->
+<table class="sommaire-tableau">
+  <tr>
+    <td>
+      <ul>
+        <li><a href="#info">1- L’information</a></li>
+        <li><a href="#traitement">2- Le traitement de l’information</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><a href="#sysinfo">3- Système informatique</a></li>
+        <li><a href="#informatique">4- Informatique</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-</p1><br>
-<T2> 3. Informatique</T2> <br>
-<p1 > 
- Contraction de <strong class="mot">INFOR</strong>mation et auto<strong class="mot">MATIQUE</strong></p1>
- <p1>L’informatique est la science du traitement automatique de l’information par ordinateur.
+<!-- 1. L'information -->
+<div id="info" class="titre-section">1- L’information</div>
 
-</p1><br>
-<T2> 4. Système informatique</T2> <br>
-<p1> 
- Le système informatique est composé de deux parties essentielles : <strong>le matériel</strong> et <strong>le logiciel</strong>.</p1><br>
+<span class="sous-titre-bloc">a) Définition :</span><br>
+<p1>
+  <strong class="mot">L’information</strong> est un ensemble de <strong class="mot">données</strong> ayant un <strong class="mot">sens</strong> (une signification). Elle nous permet d’avoir des renseignements sur une personne, un objet ou un événement.
+</p1>
 
+<div class="fiche-box">
+  <strong>Formule clé :</strong> Information = Données + Sens (Contexte)<br>
+  <strong>Remarque :</strong> L'information est différente de la <strong>désinformation</strong> (information fausse ou trompeuse).<br>
+  <strong>Exemple :</strong> La donnée isolée <code>« 40 »</code> n’a pas de sens en soi, mais selon le contexte elle devient une information :
+  <ul class="liste-cours">
+    <li>Panneau routier : vitesse limitée à <strong>40 km/h</strong>.</li>
+    <li>Commerce : prix d’un article égal à <strong>40 DH</strong>.</li>
+    <li>Météo : température de <strong>40 °C</strong>.</li>
+  </ul>
 
-<T3>- Le matériel (Hardware):</T3>
-<p1>Ensemble des éléments physiques d'un système informatique.<br></p1>
-<T3 >- Logiciel (software):</T3>
-<p1>Ensemble des programmes qui font fonctionner le système informatique.</p1>
+  <!-- Image 2 : Le contexte transforme la valeur brute (40) -->
+  <div class="illustration-bloc">
+    <img src="img/image2.png" alt="Le contexte transforme la valeur brute 40">
+  </div>
+</div>
 
-<br><br><br><br>
+<span class="sous-titre-bloc">b) Les formes d’information :</span><br>
+<p1>
+  Une même information peut être représentée sous plusieurs formes :
+</p1>
+<ul class="liste-cours">
+  <li><strong>Texte :</strong> mots, phrases, chiffres écrits.</li>
+  <li><strong>Image / Dessin :</strong> photos, schémas, pictogrammes (ex. panneau d'interdiction).</li>
+  <li><strong>Son (Audio) :</strong> parole, musique, alerte sonore.</li>
+  <li><strong>Vidéo :</strong> combinaison d'images animées et de son.</li>
+  <li><strong>Numérique :</strong> suite de chiffres binaires (<code>0</code> et <code>1</code>) compréhensible par la machine.</li>
+</ul>
+
+<span class="sous-titre-bloc">c) Les supports d’information :</span><br>
+<p1>
+  Le <strong class="mot">support d'information</strong> est le moyen matériel permettant de conserver, transporter ou communiquer l'information (exemples : journaux, livres, panneaux routiers, télévision, radio, clé USB, disque dur, CD-ROM...).
+</p1>
+
+<!-- 2. Le traitement -->
+<div id="traitement" class="titre-section">2- Le traitement de l’information</div>
+
+<span class="sous-titre-bloc">a) Définition :</span><br>
+<p1>
+  Un <strong class="mot">traitement</strong> est un ensemble d’opérations effectuées sur des données (état initial) suivant un ensemble de règles finies, afin d’obtenir des résultats utilisables (état final).
+</p1><br><br>
+
+<span class="sous-titre-bloc">b) Schéma simplifié du traitement :</span>
+<table class="schema-traitement">
+  <tr>
+    <th>Données (État initial)</th>
+    <th>➔</th>
+    <th>Traitement (Règles / Opérations)</th>
+    <th>➔</th>
+    <th>Résultats (État final)</th>
+  </tr>
+  <tr>
+    <td>Notes des matières et coefficients</td>
+    <td>➔</td>
+    <td>Calcul de la somme pondérée et division</td>
+    <td>➔</td>
+    <td>Moyenne générale de l'élève</td>
+  </tr>
+</table>
+
+<span class="sous-titre-bloc">c) Les types de traitement :</span>
+<ul class="liste-cours">
+  <li><strong>Traitement manuel :</strong> effectué uniquement par l’être humain sans aide de machine (ex. calcul mental, préparation du thé).</li>
+  <li><strong>Traitement semi-automatique :</strong> une partie est assurée par l’homme et l’autre par une machine (ex. calcul avec une calculatrice simple).</li>
+  <li><strong>Traitement automatique :</strong> effectué uniquement par des machines programmées sans intervention humaine directe durant l'exécution (ex. traitement par ordinateur).</li>
+</ul>
+
+<!-- 3. Système informatique -->
+<div id="sysinfo" class="titre-section">3- Système informatique</div>
+
+<div class="bloc-accent">
+  <p1>
+    Un <strong class="mot">système informatique</strong> est l’ensemble des moyens matériels et logiciels nécessaires pour satisfaire les besoins informatiques des utilisateurs. Il se compose de deux parties complémentaires :
+  </p1>
+  <ul class="liste-cours">
+    <li><strong class="mot">Le matériel (Hardware) :</strong> désigne tout ce qui est physique et palpable dans un système informatique (unité centrale, écran, clavier, souris, imprimante...).</li>
+    <li><strong class="mot">Le logiciel (Software) :</strong> désigne l’ensemble des programmes et applications qui font fonctionner le matériel et permettent d'exploiter l'ordinateur.</li>
+  </ul>
+</div>
+
+<!-- 4. Informatique -->
+<div id="informatique" class="titre-section">4- Informatique</div>
+
+<div class="fiche-box">
+  Le terme <strong class="mot">informatique</strong> est issu de la contraction de deux mots : <strong class="mot">INFOR</strong>mation et auto<strong class="mot">MATIQUE</strong>.<br><br>
+  <strong>Définition :</strong> L’informatique est la science du traitement automatique de l’information à l’aide d’un ordinateur.
+</div>
+
+<br><br><br>
 <p>-</p>
 <p>-</p>
 
-
-    <footer>
-      Mohamedelyaagoubi2013@gmail.com<br>
-      MOHAMED ELYAGAGOUBI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
-    </footer>
-
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
 
 </body>
-
-<!-- Mirrored from infotc.6te.net/chapitre1/definitions.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:01 GMT -->
-</html>
+</HTML>
