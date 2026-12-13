@@ -1,5 +1,9 @@
 {
-  "appId": "com.bnolyassamin.edu",
-  "appName": "ProfBnoLyassamin",
-  "webDir": "www"
+  "appId": "com.prof.bnolyassamin",
+  "appName": "Prof Bno Lyassamin",
+  "webDir": "www",
+  "server": {
+    "url": "https://mohamedewa.github.io/PROF_BNO_LYASSAMIN/",
+    "cleartext": true
+  }
 }
