@@ -1,69 +1,65 @@
 import os
 import re
 
-HTML_FILE = "carte_mere.html"
-IMG_DIRS = ["img", "images"]
-TARGET_IMAGES = ["carte3.png", "connecteur2.png", "carteex.png"]
+root_dir = os.getcwd()
 
-def find_and_fix_images():
-    found_files = {}
+# 1. Nettoyer les préfixes en double ou erronés : img/Imageimg/ ou Imageimg/ -> img/
+clean_prefix_pattern = re.compile(
+    r'((?:src|href)\s*=\s*["\'])(?:\./)?(?:img/)?Imageimg/',
+    re.IGNORECASE
+)
 
-    # 1. Scanner les dossiers d'images locaux
-    for folder in IMG_DIRS:
-        if os.path.exists(folder):
-            for fname in os.listdir(folder):
-                found_files[fname.lower()] = (folder, fname)
+# 2. Corriger les liens restants qui pointent directement vers une image sans dossier
+direct_img_pattern = re.compile(
+    r'((?:src|href)\s*=\s*["\'])(?:\./)?([^"\'/\\]+\.(?:jpg|jpeg|png|gif|webp|svg))(["\'])',
+    re.IGNORECASE
+)
 
-    print("=== Diagnostic des 3 images manquantes ===")
-    replacements = {}
+total_modified_files = 0
+total_links_fixed = 0
 
-    for target in TARGET_IMAGES:
-        base_name = os.path.splitext(target)[0].lower()
-        target_lower = target.lower()
+for current_folder, subdirs, files in os.walk(root_dir):
+    if ".git" in subdirs:
+        subdirs.remove(".git")
 
-        # Cas A : Le fichier existe avec une casse différente (ex: Carte3.PNG ou CARTE3.png)
-        if target_lower in found_files:
-            folder, real_name = found_files[target_lower]
-            old_path = os.path.join(folder, real_name)
-            new_path = os.path.join(folder, target)
+    html_files = [f for f in files if f.lower().endswith(".html")]
+    if not html_files:
+        continue
 
-            if real_name != target:
-                temp_path = old_path + ".tmp"
-                os.rename(old_path, temp_path)
-                os.rename(temp_path, new_path)
-                print(f"[CORRIGÉ CASSE] '{old_path}' renommé en '{new_path}'")
-            else:
-                print(f"[OK EN LOCAL] '{new_path}' existe déjà -> Pensez à faire Commit + Push sur GitHub Desktop !")
+    # Indexer les vrais noms dans le dossier img/ local pour corriger la casse (.jpg vs .JPG)
+    img_dir = os.path.join(current_folder, "img")
+    real_images = {}
+    if os.path.isdir(img_dir):
+        for img_name in os.listdir(img_dir):
+            real_images[img_name.lower()] = img_name
 
-            if folder != "img":
-                replacements[f"img/{target}"] = f"{folder}/{target}"
+    def fix_direct_path(match):
+        prefix, filename, suffix = match.groups()
+        exact_name = real_images.get(filename.lower(), filename)
+        return f'{prefix}img/{exact_name}{suffix}'
 
-        # Cas B : Le fichier existe avec une autre extension (ex: carte3.jpg ou carte3.jpeg)
-        else:
-            alt_match = None
-            for low_name, (folder, real_name) in found_files.items():
-                if os.path.splitext(low_name)[0] == base_name:
-                    alt_match = (folder, real_name)
-                    break
+    for filename in html_files:
+        filepath = os.path.join(current_folder, filename)
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                content = f.read()
+        except UnicodeDecodeError:
+            with open(filepath, "r", encoding="latin-1") as f:
+                content = f.read()
 
-            if alt_match:
-                folder, real_name = alt_match
-                print(f"[EXTENSION DIFFÉRENTE] Trouvé '{folder}/{real_name}' au lieu de 'img/{target}'")
-                replacements[f"img/{target}"] = f"{folder}/{real_name}"
-            else:
-                print(f"[MANQUANT] '{target}' est introuvable dans {IMG_DIRS}. Vérifiez où vous avez enregistré cette image.")
+        # Étape A : supprimer Imageimg/ (et img/Imageimg/) -> img/
+        new_content, count_clean = clean_prefix_pattern.subn(r'\1img/', content)
 
-    # 2. Mettre à jour carte_mere.html si un chemin ou une extension a changé
-    if replacements and os.path.exists(HTML_FILE):
-        with open(HTML_FILE, "r", encoding="utf-8", errors="ignore") as f:
-            content = f.read()
+        # Étape B : ajouter img/ aux liens directs restants et ajuster la casse
+        new_content, count_direct = direct_img_pattern.subn(fix_direct_path, new_content)
 
-        for old_ref, new_ref in replacements.items():
-            content = content.replace(old_ref, new_ref)
-            print(f"[HTML MIS À JOUR] '{old_ref}' -> '{new_ref}' dans {HTML_FILE}")
+        total_file_changes = count_clean + count_direct
+        if new_content != content:
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(new_content)
+            rel_path = os.path.relpath(filepath, root_dir)
+            print(f"✅ {rel_path} : {total_file_changes} lien(s) nettoyé(s)/corrigé(s)")
+            total_modified_files += 1
+            total_links_fixed += total_file_changes
 
-        with open(HTML_FILE, "w", encoding="utf-8") as f:
-            f.write(content)
-
-if __name__ == "__main__":
-    find_and_fix_images()
+print(f"\nTerminé : {total_links_fixed} lien(s) corrigé(s) dans {total_modified_files} fichier(s) HTML.")
