@@ -91,11 +91,11 @@
 
     .sous-titre-bloc {
       display: inline-block;
-      font-size: 1.12em;
+      font-size: 1.15em;
       font-weight: 700 !important;
       color: #1e3a8a !important;
-      margin-top: 12px;
-      margin-bottom: 6px;
+      margin-top: 18px;
+      margin-bottom: 8px;
     }
 
     table, tr, td, th, .box, .cadre, .encadre {
@@ -152,7 +152,7 @@
       border: 1px solid var(--pastel-border);
       border-left: 4px solid #1d4ed8;
       border-radius: 6px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin: 12px 0;
     }
 
@@ -194,7 +194,7 @@
       border: 1px solid var(--pastel-border);
       border-radius: 8px;
       padding: 20px;
-      margin: 16px 0;
+      margin: 16px 0 24px 0;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
     }
 
@@ -274,6 +274,36 @@
       border-radius: 4px;
       font-weight: 500;
     }
+
+    /* Tableau des exemples de logiciels d'application */
+    .table-applications {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 6px 0;
+      background-color: var(--pastel-surface);
+    }
+
+    .table-applications th {
+      background-color: var(--pastel-header);
+      color: #1e3a8a !important;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1px solid var(--pastel-border);
+    }
+
+    .table-applications td {
+      vertical-align: top;
+      padding: 10px 14px;
+      border: 1px solid var(--pastel-border);
+      width: 33.33%;
+    }
+
+    .table-applications ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.65;
+    }
   </style>
 </head>
 
@@ -323,8 +353,9 @@
     </td>
     <td>
       <ul>
-        <li><a href="#se">3- Le système d’exploitation</a></li>
-        <li><a href="#recherches">4- Recherches : Domaines d'application</a></li>
+        <li style="padding-left: 16px;"><a href="#base">a) Logiciels de base (Système d’exploitation)</a></li>
+        <li style="padding-left: 16px;"><a href="#application">b) Logiciels d’application</a></li>
+        <li><a href="#recherches">3- Recherches : Domaines d'application</a></li>
       </ul>
     </td>
   </tr>
@@ -337,7 +368,7 @@
   <ul class="liste-cours">
     <li><strong class="mot">Une instruction :</strong> est un ordre élémentaire compréhensible et exécutable par le processeur de l'ordinateur.</li>
     <li><strong class="mot">Un programme :</strong> est une suite ordonnée d'instructions écrites dans un langage de programmation afin d'accomplir une tâche précise.</li>
-    <li><strong class="mot">Un logiciel (Software) :</strong> est un ensemble structuré de programmes et de données permettant de faire fonctionner un ordinateur ou de réaliser des tâches spécifiques.</li>
+    <li><strong class="mot">Un logiciel (Software) :</strong> est un ensemble structuré de programmes permettant le fonctionnement et l'exploitation d'un ordinateur.</li>
   </ul>
 </div>
 
@@ -383,29 +414,69 @@
   </div>
 </div>
 
-<!-- 3. Le système d'exploitation -->
-<div id="se" class="titre-section">3- Le système d’exploitation</div>
+<!-- a) Logiciels de base (Système d'exploitation) -->
+<span id="base" class="sous-titre-bloc">a) Logiciels de base (Système d’exploitation) :</span>
 
 <div class="bloc-accent">
-  <span class="sous-titre-bloc">Définition :</span><br>
   <p1>
-    Un <strong class="mot">système d’exploitation</strong> (<em>Operating System - OS</em>) est un ensemble de programmes de base permettant de gérer et d'exploiter les ressources matérielles et logicielles d'un ordinateur. Il joue le rôle d'intermédiaire entre l'utilisateur et la machine.
+    Ils s'appellent aussi <strong class="mot">systèmes d’exploitation</strong> (<em>Operating System - OS</em>). C'est un ensemble de programmes permettant l'exploitation de toutes les ressources matérielles et logicielles de l'ordinateur. Il joue le rôle d'intermédiaire entre l'utilisateur et la machine.
   </p1>
   <ul class="liste-cours">
-    <li><strong>Pour ordinateurs :</strong> Windows, macOS, Linux (Ubuntu, Fedora...).</li>
-    <li><strong>Pour mobiles (Smartphones et Tablettes) :</strong> Android, iOS.</li>
+    <li><strong>Systèmes d'exploitation pour ordinateurs (PC) :</strong> MS-DOS, Windows (98, 2000, XP, Vista, 7, 10, 11...), Linux, Mac OS.</li>
+    <li><strong>Systèmes d'exploitation pour mobiles (Smartphones et Tablettes) :</strong> Android, iOS.</li>
   </ul>
 </div>
 
-<!-- 4. Recherches : Domaines d'application -->
-<div id="recherches" class="titre-section">4- Recherches : Domaines d'application de l'informatique</div>
+<!-- b) Logiciels d'application -->
+<span id="application" class="sous-titre-bloc">b) Logiciels d’application :</span>
+
+<div class="fiche-box">
+  <p1>
+    Ce sont des programmes qui fonctionnent en présence d'un <strong class="mot">système d'exploitation</strong> ; ils permettent de traiter des tâches particulières et utiles à l'utilisateur.
+  </p1>
+  <br><br>
+  <strong>Exemples selon le domaine d'utilisation :</strong>
+  <table class="table-applications">
+    <tr>
+      <th>Logiciels de bureautique</th>
+      <th>Logiciels de multimédia</th>
+      <th>Logiciels de programmation</th>
+    </tr>
+    <tr>
+      <td>
+        <ul>
+          <li>Traitement de texte (Microsoft Word)</li>
+          <li>Tableur (Microsoft Excel)</li>
+          <li>Présentation (PowerPoint)</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li>Paint Shop</li>
+          <li>Photoshop</li>
+          <li>Flash</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li>Turbo Pascal</li>
+          <li>Borland C++</li>
+          <li>Visual Basic</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- 3. Recherches : Domaines d'application -->
+<div id="recherches" class="titre-section">3- Recherches : Domaines d'application de l'informatique</div>
 
 <div class="bloc-accent">
   <p1>
     Actuellement, l’informatique est utilisée presque dans tous les domaines de la vie quotidienne et professionnelle.
   </p1>
   <br><br>
-  <span class="sous-titre-bloc">Travail de recherche à faire :</span>
+  <span class="sous-titre-bloc" style="margin-top: 0;">Travail de recherche à faire :</span>
   <ul class="liste-cours">
     <li><strong>Question :</strong> Citer des exemples des domaines d’application de l’informatique en précisant pour chaque domaine un exemple d'utilisation concrète (ex. : Éducation, Santé, Industrie, Commerce, Transport, Agriculture...).</li>
   </ul>
