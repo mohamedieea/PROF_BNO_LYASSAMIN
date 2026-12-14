@@ -1,144 +1,424 @@
 <!DOCTYPE html>
-<html lang="fr">
+<HTML>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapitre 1 : Notion de Logiciel et Domaines d'Application</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        h2 {
-            color: #1a5276;
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 5px;
-        }
-        /* Structure du schéma Logiciels */
-        .schema-container {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
-        }
-        .schema-root {
-            background-color: #27ae60;
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            padding: 10px;
-            border-radius: 5px;
-            width: 200px;
-            margin: 0 auto 20px auto;
-        }
-        .schema-branches {
-            display: flex;
-            justify-content: space-around;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .branch {
-            flex: 1;
-            min-width: 280px;
-            background: white;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            padding: 15px;
-        }
-        .branch-title {
-            text-align: center;
-            font-weight: bold;
-            color: white;
-            padding: 8px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-        }
-        .base-title { background-color: #546e7a; }
-        .app-title { background-color: #2980b9; }
-        .branch ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-        .branch li {
-            background-color: #eef2f5;
-            margin-bottom: 8px;
-            padding: 8px 12px;
-            border-left: 4px solid #2980b9;
-            border-radius: 3px;
-        }
-        .base-branch li {
-            border-left-color: #546e7a;
-        }
-        /* Section Recherches */
-        .recherche-box {
-            background-color: #ebf5fb;
-            border-left: 5px solid #2980b9;
-            padding: 15px 20px;
-            margin-top: 30px;
-            border-radius: 4px;
-        }
-        .recherche-box h3 {
-            margin-top: 0;
-            color: #1b4f72;
-            text-transform: uppercase;
-        }
-    </style>
+  <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
+  <title>V- Les logiciels informatiques - Système Informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset='utf-8'>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+
+  <style id="theme-pastel-complet">
+    :root {
+      --pastel-bg: #f4f7fb;
+      --pastel-surface: #ffffff;
+      --pastel-header: #dbeafe;
+      --pastel-menu-bg: #eef2ff;
+      --pastel-menu-hover: #dbeafe;
+      --pastel-border: #cbd5e1;
+      --pastel-text: #1e293b;
+      --pastel-link: #1d4ed8;
+    }
+
+    body,
+    .container,
+    .content,
+    .main,
+    main,
+    section,
+    article {
+      background-color: var(--pastel-bg) !important;
+      color: var(--pastel-text) !important;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+
+    /* Bandeaux, barres de navigation et menus déroulants */
+    header,
+    nav,
+    .header,
+    .banner,
+    .navbar,
+    .menu,
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    ul ul,
+    [class*="menu"],
+    [class*="nav"],
+    [class*="header"],
+    [class*="banner"],
+    [class*="dropdown"] {
+      background-color: var(--pastel-menu-bg) !important;
+      background-image: none !important;
+      color: var(--pastel-text) !important;
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Liens et éléments actifs dans les menus */
+    a,
+    nav a,
+    .menu a,
+    .dropdown a,
+    .dropdown-content a,
+    li a {
+      color: var(--pastel-text) !important;
+      background-color: transparent !important;
+    }
+
+    a:hover,
+    nav a:hover,
+    .menu a:hover,
+    .dropdown a:hover,
+    .dropdown-content a:hover,
+    li a:hover {
+      background-color: var(--pastel-menu-hover) !important;
+      color: #0f172a !important;
+    }
+
+    /* Grands titres bien visibles en gras */
+    .titre-section {
+      display: block;
+      font-size: 1.35em;
+      font-weight: 800 !important;
+      color: #1e3a8a !important;
+      background-color: #dbeafe;
+      border-left: 6px solid #1d4ed8;
+      padding: 8px 14px;
+      margin: 26px 0 14px 0;
+      border-radius: 4px;
+    }
+
+    .sous-titre-bloc {
+      display: inline-block;
+      font-size: 1.12em;
+      font-weight: 700 !important;
+      color: #1e3a8a !important;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    table, tr, td, th, .box, .cadre, .encadre {
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Sommaire en 2 colonnes sur toute la largeur */
+    .sommaire-tableau {
+      width: 100%;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 5px solid #1d4ed8;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .sommaire-tableau td {
+      width: 50%;
+      vertical-align: top;
+      padding: 12px 20px;
+      border: none !important;
+    }
+
+    .sommaire-tableau td:first-child {
+      border-right: 1px dashed var(--pastel-border) !important;
+    }
+
+    .sommaire-tableau ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sommaire-tableau li {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.02em;
+    }
+
+    .sommaire-tableau a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .sommaire-tableau a:hover {
+      text-decoration: underline;
+    }
+
+    /* Encadrés pédagogiques adaptés au thème pastel */
+    .fiche-box {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    /* Bloc mis en valeur et coloré */
+    .bloc-accent {
+      background-color: #eef6ff !important;
+      border: 1.5px solid #93c5fd !important;
+      border-left: 6px solid #2563eb !important;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 22px 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .liste-cours {
+      margin: 8px 0 14px 25px;
+      line-height: 1.75;
+    }
+
+    /* Uniformisation de la taille des images */
+    .illustration-bloc {
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .illustration-bloc img {
+      max-width: 520px !important;
+      width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+      border: 1px solid var(--pastel-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: inline-block;
+    }
+
+    /* Schéma HTML harmonisé au thème pastel */
+    .schema-logiciels {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .schema-racine {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.1em;
+      padding: 10px 24px;
+      border-radius: 6px;
+      width: 220px;
+      margin: 0 auto 10px auto;
+    }
+
+    .schema-fleches {
+      display: flex;
+      justify-content: space-around;
+      max-width: 550px;
+      margin: 0 auto 10px auto;
+      color: #1d4ed8;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .schema-branches {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .schema-colonne {
+      flex: 1;
+      min-width: 270px;
+      background-color: var(--pastel-bg);
+      border: 1px solid var(--pastel-border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .colonne-titre-base {
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #a5b4fc;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .colonne-titre-app {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .schema-colonne ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .schema-colonne li {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #2563eb;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+  </style>
 </head>
+
 <body>
 
-    <!-- Section 1 : Illustration enregistrée -->
-    <section>
-        <h2>1. Notion de programme et de logiciel</h2>
-        <p>Un <strong>logiciel</strong> est un ensemble de programmes permettant de faire fonctionner un ordinateur ou d'accomplir des tâches spécifiques.</p>
-        <div style="text-align: center; margin: 15px 0;">
-            <img src="img/log.png" alt="Notion programme logiciel" style="max-width: 100%; border: 1px solid #ddd; border-radius: 5px;">
-        </div>
-    </section>
+<!-- Barre de navigation harmonisée -->
+<div class="marge"> 
+  <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+  <table width="100%">
+    <tr>
+      <td width="10%"><a href="carte_mere.html">Précédent</a></td>
+      <td bgcolor="#ff6f61" align="center" width="80%">
+        <nav>
+          <ul>
+            <li class="deroulant"><a> V- Les logiciels informatiques &ensp;</a>
+              <ul class="sous">
+                <li><a href="definitions.html">I- Notions et définitions</a></li>
+                <li><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                <li><a href="carte_mere.html">IV- La carte mère</a></li>
+                <li class="element"><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                <li><a href="eval_syst.html">Évaluations</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </td>
+      <td width="10%"><a href="eval_syst.html">Suivant</a></td>
+    </tr>
+  </table>
+</div>
+<br>
 
-    <!-- Section 2 : Le schéma transformé en structure texte/HTML -->
-    <section>
-        <h2>2. Classification des logiciels</h2>
-        <div class="schema-container">
-            <div class="schema-root">Logiciels</div>
-            
-            <div class="schema-branches">
-                <!-- Branche 1 : Logiciels de base -->
-                <div class="branch base-branch">
-                    <div class="branch-title base-title">Logiciels de base</div>
-                    <ul>
-                        <li>Windows</li>
-                        <li>Mac</li>
-                        <li>Android</li>
-                    </ul>
-                </div>
+<!-- Lien de téléchargement PDF -->
+<conteneur><a href="../ch1cours/logiciels.pdf"><img src="img/telecharger.png" alt="Télécharger PDF"></a></conteneur>
 
-                <!-- Branche 2 : Logiciels d'applications -->
-                <div class="branch">
-                    <div class="branch-title app-title">Logiciels d'applications</div>
-                    <ul>
-                        <li>Logiciels de traitement de texte (Word, ...)</li>
-                        <li>Logiciels de tableur (Excel, ...)</li>
-                        <li>Logiciels de présentation (PowerPoint, ...)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<T2><strong>V- Les Logiciels Informatiques</strong></T2><br>
 
-    <!-- Section 3 : Recherches (Domaines d'application) -->
-    <section class="recherche-box">
-        <h3>🔍 Recherches</h3>
-        <p>Actuellement, l'informatique est utilisée presque dans tous les domaines :</p>
-        <ul>
-            <li><strong>Travail à faire :</strong> Citer des exemples des domaines d'application de l'informatique.</li>
-        </ul>
-    </section>
+<!-- Sommaire étendu sur 2 colonnes -->
+<table class="sommaire-tableau">
+  <tr>
+    <td>
+      <ul>
+        <li><a href="#definition">1- Définition (Programme et Logiciel)</a></li>
+        <li><a href="#classification">2- Classification des logiciels</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><a href="#se">3- Le système d’exploitation</a></li>
+        <li><a href="#recherches">4- Recherches : Domaines d'application</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- 1. Définition -->
+<div id="definition" class="titre-section">1- Définition</div>
+
+<div class="fiche-box">
+  <ul class="liste-cours">
+    <li><strong class="mot">Une instruction :</strong> est un ordre élémentaire compréhensible et exécutable par le processeur de l'ordinateur.</li>
+    <li><strong class="mot">Un programme :</strong> est une suite ordonnée d'instructions écrites dans un langage de programmation afin d'accomplir une tâche précise.</li>
+    <li><strong class="mot">Un logiciel (Software) :</strong> est un ensemble structuré de programmes et de données permettant de faire fonctionner un ordinateur ou de réaliser des tâches spécifiques.</li>
+  </ul>
+</div>
+
+<!-- Image enregistrée : Notion programme logiciel -->
+<div class="illustration-bloc">
+  <img src="img/log.png" alt="Notion d'instruction, programme et logiciel">
+</div>
+
+<!-- 2. Classification des logiciels -->
+<div id="classification" class="titre-section">2- Classification des logiciels</div>
+
+<p1>
+  On distingue deux grandes catégories de logiciels selon leur rôle dans le système informatique :
+</p1>
+
+<!-- Schéma structuré en HTML/CSS respectant le thème pastel -->
+<div class="schema-logiciels">
+  <div class="schema-racine">Logiciels</div>
+  <div class="schema-fleches">
+    <span>⬇</span>
+    <span>⬇</span>
+  </div>
+  <div class="schema-branches">
+    <!-- Branche 1 : Logiciels de base -->
+    <div class="schema-colonne">
+      <div class="colonne-titre-base">Logiciels de base</div>
+      <ul>
+        <li>Windows</li>
+        <li>Mac (macOS)</li>
+        <li>Android</li>
+      </ul>
+    </div>
+
+    <!-- Branche 2 : Logiciels d'applications -->
+    <div class="schema-colonne">
+      <div class="colonne-titre-app">Logiciels d'applications</div>
+      <ul>
+        <li>Logiciels de traitement de texte (Word, ...)</li>
+        <li>Logiciels de tableur (Excel, ...)</li>
+        <li>Logiciels de présentation (PowerPoint, ...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Le système d'exploitation -->
+<div id="se" class="titre-section">3- Le système d’exploitation</div>
+
+<div class="bloc-accent">
+  <span class="sous-titre-bloc">Définition :</span><br>
+  <p1>
+    Un <strong class="mot">système d’exploitation</strong> (<em>Operating System - OS</em>) est un ensemble de programmes de base permettant de gérer et d'exploiter les ressources matérielles et logicielles d'un ordinateur. Il joue le rôle d'intermédiaire entre l'utilisateur et la machine.
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>Pour ordinateurs :</strong> Windows, macOS, Linux (Ubuntu, Fedora...).</li>
+    <li><strong>Pour mobiles (Smartphones et Tablettes) :</strong> Android, iOS.</li>
+  </ul>
+</div>
+
+<!-- 4. Recherches : Domaines d'application -->
+<div id="recherches" class="titre-section">4- Recherches : Domaines d'application de l'informatique</div>
+
+<div class="bloc-accent">
+  <p1>
+    Actuellement, l’informatique est utilisée presque dans tous les domaines de la vie quotidienne et professionnelle.
+  </p1>
+  <br><br>
+  <span class="sous-titre-bloc">Travail de recherche à faire :</span>
+  <ul class="liste-cours">
+    <li><strong>Question :</strong> Citer des exemples des domaines d’application de l’informatique en précisant pour chaque domaine un exemple d'utilisation concrète (ex. : Éducation, Santé, Industrie, Commerce, Transport, Agriculture...).</li>
+  </ul>
+</div>
+
+<br><br><br>
+<p>-</p>
+<p>-</p>
+
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
 
 </body>
-</html>
+</HTML>
