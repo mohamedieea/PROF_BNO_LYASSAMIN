@@ -1,0 +1,2906 @@
+[
+  {
+    "module": "chapitre1/systeme",
+    "slides": 28,
+    "code_fixes": [
+      "javascript/ludiscape.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 9,
+    "images_generated": 13,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre1\\systeme_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\fx\\qcm\\carre0.png"
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\fx\\qcm\\carre1.png"
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          3,
+          5,
+          6,
+          9,
+          10,
+          11,
+          14,
+          17,
+          19,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          3,
+          5,
+          6,
+          9,
+          10,
+          11,
+          14,
+          17,
+          19,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/2015x2014x7x1x15x8x28xpicto_instructions.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v2.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "copied",
+        "from": "chapitre4\\qcm\\1\\images\\backbase-v4.png"
+      },
+      {
+        "image": "images/call-to-action.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          26
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          4,
+          12,
+          13,
+          15,
+          16,
+          18,
+          20,
+          21,
+          22
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/docs-icon.png",
+        "action": "generated",
+        "kind": "icon_quiz",
+        "pages": [
+          0
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\fond-white.png"
+      },
+      {
+        "image": "images/imgvivbvh756786.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          1
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v2.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "copied",
+        "from": "chapitre4\\qcm\\1\\images\\low-backbase-v4.jpg"
+      },
+      {
+        "image": "images/low-secondbackbase-v2.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          0,
+          26
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      },
+      {
+        "image": "images/secondbackbase-v2.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "copied",
+        "from": "chapitre4\\qcm\\1\\images\\secondbackbase-v4.png"
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/1",
+    "slides": 13,
+    "code_fixes": [
+      "qcm1.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscape698d.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 8,
+    "images_generated": 1,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\1_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/imgjquvzl666943.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\imgjquvzl666943.png"
+      },
+      {
+        "image": "images/imgnzpemc63896.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\imgnzpemc63896.png"
+      },
+      {
+        "image": "images/imgufesjs419959.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\imgufesjs419959.png"
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/2",
+    "slides": 13,
+    "code_fixes": [
+      "qcm2.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscapee26d.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 17,
+    "images_generated": 1,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\2_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\images\\carre0.png"
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\fx\\qcm\\carre1.png"
+      },
+      {
+        "image": "images/20230218085838.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\20230218085838.jpg"
+      },
+      {
+        "image": "images/20230218154232.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\20230218154232.jpg"
+      },
+      {
+        "image": "images/aligner.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\aligner.jpg"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/fus.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\fus.jpg"
+      },
+      {
+        "image": "images/fusionner.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\fusionner.jpg"
+      },
+      {
+        "image": "images/imglswgnh938759.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\imglswgnh938759.png"
+      },
+      {
+        "image": "images/imglvvjkb849780.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\imglvvjkb849780.png"
+      },
+      {
+        "image": "images/imgnzcfvb288352.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\imgnzcfvb288352.png"
+      },
+      {
+        "image": "images/imgvbbjlm185290.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\imgvbbjlm185290.png"
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      },
+      {
+        "image": "images/orientere.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\Nouveau dossier\\orientere.jpg"
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/3",
+    "slides": 13,
+    "code_fixes": [
+      "qcm3.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscape5dc2.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 7,
+    "images_generated": 16,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\3_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\2\\fx\\qcm\\carre0.png"
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\fx\\qcm\\carre1.png"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/im.jpg",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgbncrjh542931.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": [
+          "Forme"
+        ]
+      },
+      {
+        "image": "images/imgdbnvkn13789.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgdnrlbz822442.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imghmddvq871934.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgmejmkq740866.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgnbtbdf434475.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          1
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgtngtfl935622.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgutepbe747382.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": [
+          "Associer chaque étiquette Ã son image"
+        ]
+      },
+      {
+        "image": "images/imgvoisnj575385.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": [
+          "Associer chaque étiquette Ã son image"
+        ]
+      },
+      {
+        "image": "images/imgzorbfa937852.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      },
+      {
+        "image": "images/modifier.jpg",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/stzle1.jpg",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/stzle2.jpg",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/stzle3.jpg",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/4",
+    "slides": 13,
+    "code_fixes": [
+      "qcm4.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscapecb17.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 13,
+    "images_generated": 2,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\4_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/entr.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\entr.jpg"
+      },
+      {
+        "image": "images/equat.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\equat.jpg"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/imgaqzsuh15224.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\imgaqzsuh15224.png"
+      },
+      {
+        "image": "images/imgvszeww9739.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          1
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      },
+      {
+        "image": "images/sz1.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\sz1.jpg"
+      },
+      {
+        "image": "images/sz11.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\sz11.jpg"
+      },
+      {
+        "image": "images/sz3.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\sz3.jpg"
+      },
+      {
+        "image": "images/sz4.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\sz4.jpg"
+      },
+      {
+        "image": "images/sz8.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\images\\sz8.jpg"
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/5",
+    "slides": 13,
+    "code_fixes": [
+      "qcm5.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscape7fce.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 7,
+    "images_generated": 3,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\5_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\6\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\6\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/imglogdgv17143.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\6\\images\\imglogdgv17143.png"
+      },
+      {
+        "image": "images/imgvcttng304885.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/man_bat_up.gif",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      },
+      {
+        "image": "images/portarit.jpg",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\6\\images\\portarit.jpg"
+      }
+    ]
+  },
+  {
+    "module": "chapitre3/qcm/6",
+    "slides": 11,
+    "code_fixes": [
+      "qcm6.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscape5081.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 5,
+    "images_generated": 2,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre3\\qcm\\6_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\bilan.png"
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "copied",
+        "from": "chapitre1\\systeme\\images\\fond-white.png"
+      },
+      {
+        "image": "images/man_bat_up.gif",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "copied",
+        "from": "chapitre3\\qcm\\1\\mat-right.png"
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/_audit_1/1",
+    "slides": 17,
+    "code_fixes": [
+      "qcm1.html: CSS intrusif supprime",
+      "css/ludiscape.css: URLs 404 remplacees",
+      "javascript/ludiscapea432.js: gardes JS appliquees",
+      "javascript/scorm.js: SetScormScore(scormProcessScore)"
+    ],
+    "images_copied": 0,
+    "images_generated": 26,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\_audit_1\\1_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230407012126.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410001325.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          5,
+          6
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          14,
+          15,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgakfbin857829.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgcozlom589279.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgpqmzgd298247.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgrqslhl249587.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgzdajit532846.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          13
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/qcm/1",
+    "slides": 17,
+    "code_fixes": [
+      "javascript/ludiscapea432.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 26,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\1_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230407012126.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410001325.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          5,
+          6
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          14,
+          15,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgakfbin857829.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgcozlom589279.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgpqmzgd298247.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgrqslhl249587.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgzdajit532846.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          13
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          13
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/qcm/2",
+    "slides": 15,
+    "code_fixes": [
+      "javascript/ludiscaped14b.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 25,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\2_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          7,
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          7,
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230409113413.png",
+        "action": "generated",
+        "kind": "tool_remplissage",
+        "pages": [
+          1,
+          9
+        ],
+        "labels": [
+          "remplisssage"
+        ]
+      },
+      {
+        "image": "images/20230409114003.png",
+        "action": "generated",
+        "kind": "tool_bordure",
+        "pages": [
+          2,
+          9
+        ],
+        "labels": [
+          "Bordure"
+        ]
+      },
+      {
+        "image": "images/20230409114021.png",
+        "action": "generated",
+        "kind": "tool_alignement",
+        "pages": [
+          3,
+          9
+        ],
+        "labels": [
+          "Alignement"
+        ]
+      },
+      {
+        "image": "images/20230409114048.png",
+        "action": "generated",
+        "kind": "tool_fusionner",
+        "pages": [
+          4,
+          9
+        ],
+        "labels": [
+          "Fusionner"
+        ]
+      },
+      {
+        "image": "images/20230409122931.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          10,
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          7,
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgrfwfza37498.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          10,
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/qcm/3",
+    "slides": 20,
+    "code_fixes": [
+      "javascript/ludiscape2896.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 29,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\3_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410011335.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410104125.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          4
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410105921.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410110142.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410170729.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410175003.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          14
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          15,
+          16
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          16
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          17,
+          18,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgazkvhk417297.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgpqmzgd298247.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgprzwov775291.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgvazenu790908.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          15,
+          16
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          16
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          16
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/qcm/4",
+    "slides": 15,
+    "code_fixes": [
+      "javascript/ludiscape17d0.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 24,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\4_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5,
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5,
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          3,
+          4,
+          7,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          3,
+          4,
+          7,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230410182339.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411000928.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411001355.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411003957.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/imgazkvhk417297.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      }
+    ]
+  },
+  {
+    "module": "chapitre4/qcm/5",
+    "slides": 15,
+    "code_fixes": [
+      "javascript/ludiscape486a.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 31,
+    "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\5_corrige.zip",
+    "details": [
+      {
+        "image": "css/ajax_loader_orange.gif",
+        "action": "generated",
+        "kind": "loader",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/Badge.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/badges/BadgeNo.png",
+        "action": "generated",
+        "kind": "badge",
+        "pages": [
+          99
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/carre1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen0.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "fx/qcm/matgreen1.png",
+        "action": "generated",
+        "kind": "checkbox",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/1.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/11.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/2.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411171909.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          2
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411173037.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          3
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411174651.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          4
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411183649.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411183939.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411183955.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          8,
+          9
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411222719.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/20230411225719.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          7
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/3.png",
+        "action": "generated",
+        "kind": "excel_grid",
+        "pages": [
+          6,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/backbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          10,
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/bilan.png",
+        "action": "generated",
+        "kind": "bilan",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/caution.png",
+        "action": "generated",
+        "kind": "caution",
+        "pages": [
+          5
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/fond-white.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          12,
+          13,
+          1400
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-backbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          10,
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v3.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/low-secondbackbase-v4.jpg",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/mat-right.png",
+        "action": "generated",
+        "kind": "arrow",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v3.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "labels": []
+      },
+      {
+        "image": "images/secondbackbase-v4.png",
+        "action": "generated",
+        "kind": "fond",
+        "pages": [
+          11
+        ],
+        "labels": []
+      }
+    ]
+  }
+]

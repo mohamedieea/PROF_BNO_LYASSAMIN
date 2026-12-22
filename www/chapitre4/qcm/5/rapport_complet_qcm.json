@@ -1,0 +1,79 @@
+{
+  "module": "www/chapitre4/qcm/5",
+  "pages_count": 15,
+  "code_fixes": [
+    "javascript/ludiscape486a.js: gardes JS appliquees"
+  ],
+  "images_copied": 0,
+  "images_generated": 31,
+  "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\5_corrige.zip",
+  "questions_summary": [
+    {
+      "page": 1,
+      "texts": [
+        "1/10: Que faut-il sélectionner avant de faire le graphique :"
+      ],
+      "qcm_answers": [
+        "Une sÃ©rie de donnÃ©es"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 2,
+      "texts": [
+        "2/10: Quel type de graphique s’agit-il:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Secteur"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 3,
+      "texts": [
+        "3/10: Quel type de graphique s’agit-il:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Courbe"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 4,
+      "texts": [
+        "4/10: Quel type de graphique s’agit-il:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Histogramme"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 5,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "5/10: Lorsque vous sélectionnez le graphique les onglets suivants sont affichées",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "CrÃ©ation",
+        "Format"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 7,
+      "texts": [
+        "7/10: Quelles données devez-vous sélectionner pour réaliser un graphique en secteur représantant la répartition des heures par logiciel?",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "de A1 jusqu'Ã B4"
+      ],
+      "input_answers": []
+    }
+  ]
+}

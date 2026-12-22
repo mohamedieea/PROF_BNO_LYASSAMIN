@@ -1,0 +1,165 @@
+{
+  "module": "www/chapitre4/qcm/3",
+  "pages_count": 20,
+  "code_fixes": [
+    "javascript/ludiscape2896.js: gardes JS appliquees"
+  ],
+  "images_copied": 0,
+  "images_generated": 29,
+  "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\3_corrige.zip",
+  "questions_summary": [
+    {
+      "page": 1,
+      "texts": [
+        "1/15: chaque cellule a une adresse que l’on appelle:"
+      ],
+      "qcm_answers": [
+        "rÃ©fÃ©rence"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 2,
+      "texts": [
+        "2/15: Remplissez les zones suivantes:",
+        "- Le contenu de la cellule A4 sera",
+        "- Le contenu de la cellule B4 sera",
+        "- Le contenu de la cellule C4 sera",
+        "- Le contenu de la cellule D4 sera",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "5",
+        "3",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "page": 3,
+      "texts": [
+        "3/15: une formule de calcul débute toujour par le signe:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "="
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 4,
+      "texts": [
+        "4/15: la formule = A2+B2 stockée en C1 est recopiée en C3. C3 contiendra la formule:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "=A4+B4"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 5,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "5/15: Quelle est la formule qui permet de calculer la moyenne de 3 nombres situés dans A1, B1 et C1:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "= A1/3+B1/3+C1/3",
+        "=(A1+B1+C1)/3"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 7,
+      "texts": [
+        "7/15: la formule = A1+A2/2 renvoie la valeur?",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "7"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 8,
+      "texts": [
+        "8/15: la formule = A1 stockée en D2 est recopiée en F4. F4 contiendra la formule:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "=C3"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 9,
+      "texts": [
+        "9/15: la formule = A2 stockée en D1 est recopiée en F3.",
+        "- Le contenu de la cellule F3 sera",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "9"
+      ]
+    },
+    {
+      "page": 10,
+      "texts": [
+        "10/15: La cellule C2 contiendra la formule:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "=(A2+B2)/2"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 11,
+      "texts": [
+        "11/15: A quel type de référence fait appel la notation suivante: =$B$5",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "La rÃ©fÃ©rence absolue"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 12,
+      "texts": [
+        "12/15: A quel type de référence fait appel la notation suivante: =B5",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "La rÃ©fÃ©rence relative"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 14,
+      "texts": [
+        "14/15: la formule = $B$1 stockée en D2 est recopiée en F4.",
+        "- Le contenu de la cellule F4 sera",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "7"
+      ]
+    },
+    {
+      "page": 15,
+      "texts": [
+        "15/15 : la formule = $A$1 stockée en D2 est recopiée en F4. F4 contiendra la formule:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "=$A$1"
+      ],
+      "input_answers": []
+    }
+  ]
+}

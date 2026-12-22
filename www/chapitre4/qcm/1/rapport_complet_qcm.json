@@ -1,0 +1,147 @@
+{
+  "module": "www/chapitre4/qcm/1",
+  "pages_count": 17,
+  "code_fixes": [
+    "javascript/ludiscapea432.js: gardes JS appliquees"
+  ],
+  "images_copied": 0,
+  "images_generated": 26,
+  "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\1_corrige.zip",
+  "questions_summary": [
+    {
+      "page": 1,
+      "texts": [
+        "1/12: Microsoft Excel est un logiciel de type:"
+      ],
+      "qcm_answers": [
+        "Tableur"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 2,
+      "texts": [
+        "2/15: Un classeur est une collection de:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Feuilles de calcul"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 3,
+      "texts": [
+        "3/12: La zonne séléctionnée est appelée :",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Cellule"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 4,
+      "texts": [
+        "4/12: L’adresse de la cellule active est:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "B4"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 5,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "5/12: La cellule active:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Est dÃ©fini par une bordure autour de la cellule.",
+        "ReÃ§oit les donnÃ©es entrÃ©es par lâutilisateur."
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 6,
+      "texts": [
+        "6/12: L’adresse de la cellule active est:",
+        "L’adresse de la cellule ne contient pas d’espace vide",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "C3"
+      ]
+    },
+    {
+      "page": 7,
+      "texts": [
+        "7/12: Une feuille est identifiée grace Ã un nom visible dans:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "un onglet"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 8,
+      "texts": [
+        "8/12: La zone séléctionnée est appelée:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Plage de cellules"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 9,
+      "texts": [
+        "9/12: La référence de la plage ci-dessus est:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "B2:C5"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 10,
+      "texts": [
+        "plages de cellulles",
+        "10/12: La feuille ci-dessus contient:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "3"
+      ]
+    },
+    {
+      "page": 11,
+      "texts": [
+        "11/12: Dans un tableur, comment nomme-t-on l’enssemble des feuilles de calcul d’un document:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Classeur"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 12,
+      "texts": [
+        "12/12: Quels sont les onglets qui apparaissent au bas de chaque calasseur:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Onglets de feuille"
+      ],
+      "input_answers": []
+    }
+  ]
+}

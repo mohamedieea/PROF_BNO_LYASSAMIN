@@ -1,0 +1,910 @@
+{
+  "pages_analyzed": 17,
+  "images_created": 1,
+  "created_files": [
+    "images/low-secondbackbase-v3.jpg"
+  ],
+  "entries": [
+    {
+      "page": 0,
+      "fonds": [],
+      "blocs": [],
+      "questions": [],
+      "images_referenced": [],
+      "warnings": [
+        "XML parse error: unclosed CDATA section: line 1, column 1375"
+      ]
+    },
+    {
+      "page": 1,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "1/12: Microsoft Excel est un logiciel de type:"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "qcm",
+          "id": "QCM8l3j2",
+          "src": "",
+          "text": "Tableau;Tabulateur;*Tableur"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM8l3j2",
+          "options": [
+            "Tableau",
+            "Tabulateur",
+            "*Tableur"
+          ],
+          "correct": [
+            "Tableur"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 2,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "2/15: Un classeur est une collection de:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "Feuilles de donnÃ©es;*Feuilles de calcul;Feuilles de graphiques"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "Feuilles de donnÃ©es",
+            "*Feuilles de calcul",
+            "Feuilles de graphiques"
+          ],
+          "correct": [
+            "Feuilles de calcul"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 3,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgpqmzgd298247.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "3/12: La zonne séléctionnée est appelée :"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "*Cellule;Plage de cellules;Ligne;Colonne"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "*Cellule",
+            "Plage de cellules",
+            "Ligne",
+            "Colonne"
+          ],
+          "correct": [
+            "Cellule"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/imgpqmzgd298247.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": [
+        "Incohérence énoncé/réponse : 'zonne sélectionnée' attend '*Cellule' au lieu de 'Plage de cellules'."
+      ]
+    },
+    {
+      "page": 4,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgpqmzgd298247.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "4/12: L’adresse de la cellule active est:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "*B4;4B;B/4"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "*B4",
+            "4B",
+            "B/4"
+          ],
+          "correct": [
+            "B4"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/imgpqmzgd298247.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 5,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgpqmzgd298247.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "ATTENTION, plusieurs réponses sont possibles"
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "5/12: La cellule active:"
+        },
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/caution.png",
+          "text": ""
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "*Est dÃ©fini par une bordure autour de la cellule.;*ReÃ§oit les donnÃ©es entrÃ©es par lâutilisateur.;Est dÃ©fini par une couleur de remplissage."
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "*Est dÃ©fini par une bordure autour de la cellule.",
+            "*ReÃ§oit les donnÃ©es entrÃ©es par lâutilisateur.",
+            "Est dÃ©fini par une couleur de remplissage."
+          ],
+          "correct": [
+            "Est dÃ©fini par une bordure autour de la cellule.",
+            "ReÃ§oit les donnÃ©es entrÃ©es par lâutilisateur."
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/caution.png",
+        "images/imgpqmzgd298247.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 6,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgrqslhl249587.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "6/12: L’adresse de la cellule active est:"
+        },
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/caution.png",
+          "text": ""
+        },
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/20230407012126.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "L’adresse de la cellule ne contient pas d’espace vide"
+        },
+        {
+          "type": "input",
+          "id": "aan691",
+          "src": "",
+          "text": "C3"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "input",
+          "id": "aan691",
+          "expected": "C3"
+        }
+      ],
+      "images_referenced": [
+        "images/20230407012126.png",
+        "images/backbase-v3.png",
+        "images/caution.png",
+        "images/imgrqslhl249587.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 7,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgcozlom589279.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "7/12: Une feuille est identifiée grace Ã un nom visible dans:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "une cellule;une plage de cellules;*un onglet"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "une cellule",
+            "une plage de cellules",
+            "*un onglet"
+          ],
+          "correct": [
+            "un onglet"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/imgcozlom589279.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 8,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgakfbin857829.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "8/12: La zone séléctionnée est appelée:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "Cellule;*Plage de cellules;Ligne;Colonne"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "Cellule",
+            "*Plage de cellules",
+            "Ligne",
+            "Colonne"
+          ],
+          "correct": [
+            "Plage de cellules"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/imgakfbin857829.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 9,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgakfbin857829.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "9/12: La référence de la plage ci-dessus est:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "B2:C2;B2,C2;*B2:C5;B2,C5"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "B2:C2",
+            "B2,C2",
+            "*B2:C5",
+            "B2,C5"
+          ],
+          "correct": [
+            "B2:C5"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/imgakfbin857829.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 10,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/imgzdajit532846.png",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "plages de cellulles"
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "10/12: La feuille ci-dessus contient:"
+        },
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/20230407012126.png",
+          "text": ""
+        },
+        {
+          "type": "input",
+          "id": "mkz672",
+          "src": "",
+          "text": "3"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "input",
+          "id": "mkz672",
+          "expected": "3"
+        }
+      ],
+      "images_referenced": [
+        "images/20230407012126.png",
+        "images/backbase-v3.png",
+        "images/imgzdajit532846.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 11,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v3.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "11/12: Dans un tableur, comment nomme-t-on l’enssemble des feuilles de calcul d’un document:"
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "Dossier;*Classeur;Page;Feuille de calcul"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "Dossier",
+            "*Classeur",
+            "Page",
+            "Feuille de calcul"
+          ],
+          "correct": [
+            "Classeur"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/backbase-v3.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 12,
+      "fonds": [
+        "images/backbase-v3.png",
+        "images/secondbackbase-v3.png",
+        "images/backbase-v4.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "12/12: Quels sont les onglets qui apparaissent au bas de chaque calasseur:"
+        },
+        {
+          "type": "img",
+          "id": "",
+          "src": "images/20230410001325.png",
+          "text": ""
+        },
+        {
+          "type": "qcm",
+          "id": "QCM4n7j6",
+          "src": "",
+          "text": "Onglet accueil;Onglet fichier;*Onglets de feuille"
+        },
+        {
+          "type": "material-button",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "qcm",
+          "id": "QCM4n7j6",
+          "options": [
+            "Onglet accueil",
+            "Onglet fichier",
+            "*Onglets de feuille"
+          ],
+          "correct": [
+            "Onglets de feuille"
+          ]
+        }
+      ],
+      "images_referenced": [
+        "images/20230410001325.png",
+        "images/backbase-v3.png",
+        "images/backbase-v4.png",
+        "images/low-backbase-v3.jpg",
+        "images/low-backbase-v4.jpg",
+        "images/low-secondbackbase-v3.jpg",
+        "images/mat-right.png",
+        "images/secondbackbase-v3.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 13,
+      "fonds": [
+        "images/backbase-v4.png",
+        "images/secondbackbase-v4.png"
+      ],
+      "blocs": [
+        {
+          "type": "bilanresult",
+          "id": "",
+          "src": "1",
+          "text": "General||||||||||||||||||||"
+        },
+        {
+          "type": "note",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "Résumé :"
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [],
+      "images_referenced": [
+        "1",
+        "images/backbase-v4.png",
+        "images/bilan.png",
+        "images/low-backbase-v4.jpg",
+        "images/low-secondbackbase-v4.jpg",
+        "images/secondbackbase-v4.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 14,
+      "fonds": [
+        "images/fond-white.png",
+        "images/fond-white.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [],
+      "images_referenced": [
+        "images/fond-white.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 15,
+      "fonds": [
+        "images/fond-white.png",
+        "images/fond-white.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [],
+      "images_referenced": [
+        "images/fond-white.png"
+      ],
+      "warnings": []
+    },
+    {
+      "page": 1400,
+      "fonds": [
+        "images/fond-white.png",
+        "images/fond-white.png"
+      ],
+      "blocs": [
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "id": "",
+          "src": "",
+          "text": "LycÃ©e bnou alyassamine / quiz Excel"
+        }
+      ],
+      "questions": [],
+      "images_referenced": [
+        "images/fond-white.png"
+      ],
+      "warnings": []
+    }
+  ]
+}

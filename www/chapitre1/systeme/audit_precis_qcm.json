@@ -1,0 +1,326 @@
+{
+  "module": "chapitre1/systeme",
+  "slides": 28,
+  "code_fixes": [
+    "javascript/ludiscape.js: gardes JS appliquees",
+    "javascript/scorm.js: SetScormScore(scormProcessScore)"
+  ],
+  "images_copied": 9,
+  "images_generated": 13,
+  "zip": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre1\\systeme_corrige.zip",
+  "details": [
+    {
+      "image": "css/ajax_loader_orange.gif",
+      "action": "generated",
+      "kind": "loader",
+      "pages": [
+        99
+      ],
+      "labels": []
+    },
+    {
+      "image": "fx/badges/Badge.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\5\\fx\\badges\\Badge.png"
+    },
+    {
+      "image": "fx/badges/BadgeNo.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\5\\fx\\badges\\BadgeNo.png"
+    },
+    {
+      "image": "fx/qcm/carre0.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\2\\fx\\qcm\\carre0.png"
+    },
+    {
+      "image": "fx/qcm/carre1.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\2\\fx\\qcm\\carre1.png"
+    },
+    {
+      "image": "fx/qcm/matgreen0.png",
+      "action": "generated",
+      "kind": "checkbox",
+      "pages": [
+        3,
+        5,
+        6,
+        9,
+        10,
+        11,
+        14,
+        17,
+        19,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "fx/qcm/matgreen1.png",
+      "action": "generated",
+      "kind": "checkbox",
+      "pages": [
+        3,
+        5,
+        6,
+        9,
+        10,
+        11,
+        14,
+        17,
+        19,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/2015x2014x7x1x15x8x28xpicto_instructions.png",
+      "action": "generated",
+      "kind": "excel_grid",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/backbase-v2.png",
+      "action": "generated",
+      "kind": "fond",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/backbase-v4.png",
+      "action": "copied",
+      "from": "chapitre4\\qcm\\1\\images\\backbase-v4.png"
+    },
+    {
+      "image": "images/call-to-action.png",
+      "action": "generated",
+      "kind": "excel_grid",
+      "pages": [
+        26
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/caution.png",
+      "action": "generated",
+      "kind": "caution",
+      "pages": [
+        4,
+        12,
+        13,
+        15,
+        16,
+        18,
+        20,
+        21,
+        22
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/docs-icon.png",
+      "action": "generated",
+      "kind": "icon_quiz",
+      "pages": [
+        0
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/fond-white.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\1\\fond-white.png"
+    },
+    {
+      "image": "images/imgvivbvh756786.png",
+      "action": "generated",
+      "kind": "excel_grid",
+      "pages": [
+        1
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/low-backbase-v2.jpg",
+      "action": "generated",
+      "kind": "fond",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/low-backbase-v4.jpg",
+      "action": "copied",
+      "from": "chapitre4\\qcm\\1\\images\\low-backbase-v4.jpg"
+    },
+    {
+      "image": "images/low-secondbackbase-v2.jpg",
+      "action": "generated",
+      "kind": "fond",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/low-secondbackbase-v4.jpg",
+      "action": "generated",
+      "kind": "fond",
+      "pages": [
+        0,
+        26
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/mat-right.png",
+      "action": "copied",
+      "from": "chapitre3\\qcm\\1\\mat-right.png"
+    },
+    {
+      "image": "images/secondbackbase-v2.png",
+      "action": "generated",
+      "kind": "fond",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "labels": []
+    },
+    {
+      "image": "images/secondbackbase-v4.png",
+      "action": "copied",
+      "from": "chapitre4\\qcm\\1\\images\\secondbackbase-v4.png"
+    }
+  ]
+}

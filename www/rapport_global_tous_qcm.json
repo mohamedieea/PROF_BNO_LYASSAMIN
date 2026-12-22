@@ -1,0 +1,609 @@
+[
+  {
+    "module": "www/chapitre4/qcm/1",
+    "pages_count": 17,
+    "code_fixes": [
+      "javascript/ludiscapea432.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 26,
+    "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\1_corrige.zip",
+    "questions_summary": [
+      {
+        "page": 1,
+        "texts": [
+          "1/12: Microsoft Excel est un logiciel de type:"
+        ],
+        "qcm_answers": [
+          "Tableur"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 2,
+        "texts": [
+          "2/15: Un classeur est une collection de:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Feuilles de calcul"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 3,
+        "texts": [
+          "3/12: La zonne séléctionnée est appelée :",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Cellule"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 4,
+        "texts": [
+          "4/12: L’adresse de la cellule active est:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "B4"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 5,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "5/12: La cellule active:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Est dÃ©fini par une bordure autour de la cellule.",
+          "ReÃ§oit les donnÃ©es entrÃ©es par lâutilisateur."
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 6,
+        "texts": [
+          "6/12: L’adresse de la cellule active est:",
+          "L’adresse de la cellule ne contient pas d’espace vide",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "C3"
+        ]
+      },
+      {
+        "page": 7,
+        "texts": [
+          "7/12: Une feuille est identifiée grace Ã un nom visible dans:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "un onglet"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 8,
+        "texts": [
+          "8/12: La zone séléctionnée est appelée:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Plage de cellules"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 9,
+        "texts": [
+          "9/12: La référence de la plage ci-dessus est:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "B2:C5"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 10,
+        "texts": [
+          "plages de cellulles",
+          "10/12: La feuille ci-dessus contient:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "3"
+        ]
+      },
+      {
+        "page": 11,
+        "texts": [
+          "11/12: Dans un tableur, comment nomme-t-on l’enssemble des feuilles de calcul d’un document:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Classeur"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 12,
+        "texts": [
+          "12/12: Quels sont les onglets qui apparaissent au bas de chaque calasseur:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Onglets de feuille"
+        ],
+        "input_answers": []
+      }
+    ]
+  },
+  {
+    "module": "www/chapitre4/qcm/2",
+    "pages_count": 15,
+    "code_fixes": [
+      "javascript/ludiscaped14b.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 25,
+    "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\2_corrige.zip",
+    "questions_summary": [
+      {
+        "page": 1,
+        "texts": [
+          "1/10: Que signifie ce bouton:"
+        ],
+        "qcm_answers": [
+          "fusionner les cellules choisies"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 2,
+        "texts": [
+          "2/10 : Que signifie ce bouton:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Aligner le texte dans une cellule"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 3,
+        "texts": [
+          "3/10: Que signifie ce bouton :",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Encadrer les cellules choisies"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 4,
+        "texts": [
+          "4/10: Que signifie ce bouton:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Couleur de remplissage"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 6,
+        "texts": [
+          "6/10: La mise en forme conditionnelle est une mise en forme qui s’applique aux cellules sous condition:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "VRAI"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 7,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "7/10: La mise en forme conditionnelle permet de:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "modifier La couleur de fond de la cellule.",
+          "modifier la bordure de la cellule."
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 8,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "8/10: les formes appliquées Ã la plage G2:I6 sont :",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Fusionnement",
+          "Alignement"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 10,
+        "texts": [
+          "10/10: c’est elle qui reçoit les chiffres et les lettres tapés au clavier, il s’agit de :",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "cellule"
+        ],
+        "input_answers": []
+      }
+    ]
+  },
+  {
+    "module": "www/chapitre4/qcm/3",
+    "pages_count": 20,
+    "code_fixes": [
+      "javascript/ludiscape2896.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 29,
+    "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\3_corrige.zip",
+    "questions_summary": [
+      {
+        "page": 1,
+        "texts": [
+          "1/15: chaque cellule a une adresse que l’on appelle:"
+        ],
+        "qcm_answers": [
+          "rÃ©fÃ©rence"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 2,
+        "texts": [
+          "2/15: Remplissez les zones suivantes:",
+          "- Le contenu de la cellule A4 sera",
+          "- Le contenu de la cellule B4 sera",
+          "- Le contenu de la cellule C4 sera",
+          "- Le contenu de la cellule D4 sera",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "5",
+          "3",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "page": 3,
+        "texts": [
+          "3/15: une formule de calcul débute toujour par le signe:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "="
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 4,
+        "texts": [
+          "4/15: la formule = A2+B2 stockée en C1 est recopiée en C3. C3 contiendra la formule:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "=A4+B4"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 5,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "5/15: Quelle est la formule qui permet de calculer la moyenne de 3 nombres situés dans A1, B1 et C1:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "= A1/3+B1/3+C1/3",
+          "=(A1+B1+C1)/3"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 7,
+        "texts": [
+          "7/15: la formule = A1+A2/2 renvoie la valeur?",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "7"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 8,
+        "texts": [
+          "8/15: la formule = A1 stockée en D2 est recopiée en F4. F4 contiendra la formule:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "=C3"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 9,
+        "texts": [
+          "9/15: la formule = A2 stockée en D1 est recopiée en F3.",
+          "- Le contenu de la cellule F3 sera",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "9"
+        ]
+      },
+      {
+        "page": 10,
+        "texts": [
+          "10/15: La cellule C2 contiendra la formule:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "=(A2+B2)/2"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 11,
+        "texts": [
+          "11/15: A quel type de référence fait appel la notation suivante: =$B$5",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "La rÃ©fÃ©rence absolue"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 12,
+        "texts": [
+          "12/15: A quel type de référence fait appel la notation suivante: =B5",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "La rÃ©fÃ©rence relative"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 14,
+        "texts": [
+          "14/15: la formule = $B$1 stockée en D2 est recopiée en F4.",
+          "- Le contenu de la cellule F4 sera",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "7"
+        ]
+      },
+      {
+        "page": 15,
+        "texts": [
+          "15/15 : la formule = $A$1 stockée en D2 est recopiée en F4. F4 contiendra la formule:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "=$A$1"
+        ],
+        "input_answers": []
+      }
+    ]
+  },
+  {
+    "module": "www/chapitre4/qcm/4",
+    "pages_count": 15,
+    "code_fixes": [
+      "javascript/ludiscape17d0.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 24,
+    "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\4_corrige.zip",
+    "questions_summary": [
+      {
+        "page": 1,
+        "texts": [
+          "1/10: Permet d’additionner une série de valeurs, il s’agit de :"
+        ],
+        "qcm_answers": [
+          "Fonction Somme"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 2,
+        "texts": [
+          "2/10: Remplissez les zones vides:",
+          "- La fonction qui affiche la valeur la plus petite parmi une liste de valeur appelée:",
+          "- La fonction qui affiche la valeur la plus grande parmi une liste de valeur appelée:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [],
+        "input_answers": [
+          "min",
+          "max"
+        ]
+      },
+      {
+        "page": 3,
+        "texts": [
+          "3/10: Additionne des valeurs basées sur une condition donnée, il s’agit de:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "somme.si"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 4,
+        "texts": [
+          "4/10: compte des valeurs suivant un critÃ¨re donné, il s’agit de:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "nb.si"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 5,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "5/10: la formule qui permet de calculer la moyenne des cellules allant de A1 Ã D1 est:",
+          "=MOYENNE(A1;B1;C1;D1)",
+          "=MOYENNE(A1,B1,C1,D1)",
+          "=MOYENNE(A1,D1)",
+          "=MOYENNE(A1:D1)",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "",
+          ""
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 7,
+        "texts": [
+          "7/10: la fonction = somme(A1,D1) renvoie la valeur?",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "3"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 8,
+        "texts": [
+          "8/10: la moyenne de l’élÃ¨ve se trouve en E1, laquelle de ces formules indique la situation ( Réussi ou échoué ) :",
+          "=SI(E1<10; \"échoué\" ; \"Réussi\" )",
+          "=SI(E1>=10; \"Réussi\" ; \"échoué\" )",
+          "=SI(E1<10, \"échoué\" , \"Réussi\" )",
+          "=SI(E1<10 ; échoué ; Réussi )",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "",
+          ""
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 9,
+        "texts": [
+          "09/10: quel est le résultat de la formule =NB.SI(A1:F1;\">10\") :",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "3"
+        ],
+        "input_answers": []
+      }
+    ]
+  },
+  {
+    "module": "www/chapitre4/qcm/5",
+    "pages_count": 15,
+    "code_fixes": [
+      "javascript/ludiscape486a.js: gardes JS appliquees"
+    ],
+    "images_copied": 0,
+    "images_generated": 31,
+    "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\5_corrige.zip",
+    "questions_summary": [
+      {
+        "page": 1,
+        "texts": [
+          "1/10: Que faut-il sélectionner avant de faire le graphique :"
+        ],
+        "qcm_answers": [
+          "Une sÃ©rie de donnÃ©es"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 2,
+        "texts": [
+          "2/10: Quel type de graphique s’agit-il:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Secteur"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 3,
+        "texts": [
+          "3/10: Quel type de graphique s’agit-il:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Courbe"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 4,
+        "texts": [
+          "4/10: Quel type de graphique s’agit-il:",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "Histogramme"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 5,
+        "texts": [
+          "ATTENTION, plusieurs réponses sont possibles",
+          "5/10: Lorsque vous sélectionnez le graphique les onglets suivants sont affichées",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "CrÃ©ation",
+          "Format"
+        ],
+        "input_answers": []
+      },
+      {
+        "page": 7,
+        "texts": [
+          "7/10: Quelles données devez-vous sélectionner pour réaliser un graphique en secteur représantant la répartition des heures par logiciel?",
+          "LycÃ©e bnou alyassamine / quiz Excel"
+        ],
+        "qcm_answers": [
+          "de A1 jusqu'Ã B4"
+        ],
+        "input_answers": []
+      }
+    ]
+  }
+]
