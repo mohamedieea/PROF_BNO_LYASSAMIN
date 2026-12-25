@@ -451,7 +451,7 @@ function SetScormIncomplete(){
 	if (ScormSubmitted == true){
 		return;
 	}
-	if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+	SetScormScore();
 	if (API != null){
 		//SCORM 1.2
 		if (typeof(API.LMSSetValue) != "undefined") {
@@ -483,7 +483,7 @@ function SetScormComplete(){
 			//SCORM 1.2
 			if (typeof(API.LMSSetValue) != "undefined") {
 
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.LMSCommit('');
 				
 				if(autoFinishScore){
@@ -496,7 +496,7 @@ function SetScormComplete(){
 			//SCORM 2004
 			if (typeof(API.Terminate) != "undefined") {
 				
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.Commit('');
 				
 				if(autoFinishScore){
@@ -523,14 +523,14 @@ function SetScormTimedOut(){
 			
 			//SCORM 1.2
 			if (typeof(API.LMSSetValue) != "undefined") {
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.LMSSetValue('cmi.core.exit', 'time-out'); 
 				API.LMSCommit('');
 				CheckLMSFinish();
 			}
 			//SCORM 2004
 			if (typeof(API.Terminate) != "undefined") {
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.SetValue('cmi.core.exit', 'time-out');
 				API.SetValue('cmi.exit', 'time-out'); 
 				API.Commit('');
