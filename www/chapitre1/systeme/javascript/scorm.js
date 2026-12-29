@@ -451,7 +451,7 @@ function SetScormIncomplete(){
 	if (ScormSubmitted == true){
 		return;
 	}
-	if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+	SetScormScore();
 	if (API != null){
 		//SCORM 1.2
 		if (typeof(API.LMSSetValue) != "undefined") {
@@ -483,7 +483,7 @@ function SetScormComplete(){
 			//SCORM 1.2
 			if (typeof(API.LMSSetValue) != "undefined") {
 
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.LMSCommit('');
 				
 				if(autoFinishScore){
@@ -496,7 +496,7 @@ function SetScormComplete(){
 			//SCORM 2004
 			if (typeof(API.Terminate) != "undefined") {
 				
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.Commit('');
 				
 				if(autoFinishScore){
@@ -512,6 +512,8 @@ function SetScormComplete(){
 
 	}
 
+
+  if (typeof _envoyerNoteEleve === "function") _envoyerNoteEleve(typeof N_F !== "undefined" ? N_F : 0, "complete");
 }
 
 var ScormStartTime = (new Date()).getTime();
@@ -523,14 +525,14 @@ function SetScormTimedOut(){
 			
 			//SCORM 1.2
 			if (typeof(API.LMSSetValue) != "undefined") {
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.LMSSetValue('cmi.core.exit', 'time-out'); 
 				API.LMSCommit('');
 				CheckLMSFinish();
 			}
 			//SCORM 2004
 			if (typeof(API.Terminate) != "undefined") {
-				if(typeof scormProcessScore!=='undefined'){SetScormScore(scormProcessScore);}
+				SetScormScore();
 				API.SetValue('cmi.core.exit', 'time-out');
 				API.SetValue('cmi.exit', 'time-out'); 
 				API.Commit('');
@@ -632,3 +634,126 @@ function escapeSco(unsafe){
 	
 }
 
+
+
+
+
+
+
+// === PONT AUTOMATIQUE VERS PAGE ?L?VE ===
+var scoreDejaTransmis = false;
+function _envoyerNoteEleve(score, source) {
+  var totalQuestions = (typeof N_T !== "undefined") ? parseFloat(N_T) : 0;
+  var scoreNum = parseFloat(score);
+  console.log("[SCORM BRIDGE]", source || "call", "score:", score, "N_F:", typeof N_F !== "undefined" ? N_F : "N/A", "N_T:", totalQuestions);
+
+  if (source !== "complete" && isNaN(scoreNum) && totalQuestions <= 0) {
+    return;
+  }
+  if (!scoreDejaTransmis && window.parent && window.parent !== window) {
+    var noteSur20 = 0;
+    if (totalQuestions > 0 && typeof N_F !== "undefined" && !isNaN(parseFloat(N_F))) {
+      noteSur20 = +((parseFloat(N_F) / totalQuestions) * 20).toFixed(2);
+    } else if (!isNaN(scoreNum)) {
+      noteSur20 = scoreNum <= 20 ? +scoreNum.toFixed(2) : +((scoreNum / 100) * 20).toFixed(2);
+    }
+    noteSur20 = Math.max(0, Math.min(20, noteSur20));
+    scoreDejaTransmis = true;
+    console.log("[SCORM BRIDGE] Envoi QUIZ_RESULT -> note:", noteSur20);
+    window.parent.postMessage({ type: "QUIZ_RESULT", note: noteSur20 }, "*");
+  }
+}
+
+
+// === PONT AUTOMATIQUE VERS PAGE ÉLÈVE ===
+var _dernierScoreEnvoye = null;
+var _horodatageEnvoi = 0;
+
+function _envoyerNoteEleve(score, origine) {
+  if (!window.parent || window.parent === window) return;
+
+  var totalQ = (typeof N_T !== "undefined") ? parseFloat(N_T) : 0;
+  var bonnes = (typeof N_F !== "undefined") ? parseFloat(N_F) : NaN;
+  var scoreNum = parseFloat(score);
+
+  // Ignorer uniquement un appel initial vide avant toute question
+  if (origine === "score" && isNaN(scoreNum) && totalQ <= 0) return;
+
+  var noteSur20 = 0;
+  if (totalQ > 0 && !isNaN(bonnes)) {
+    noteSur20 = +((bonnes / totalQ) * 20).toFixed(2);
+  } else if (!isNaN(scoreNum)) {
+    noteSur20 = scoreNum <= 20 ? +scoreNum.toFixed(2) : +((scoreNum / 100) * 20).toFixed(2);
+  }
+
+  noteSur20 = Math.max(0, Math.min(20, noteSur20));
+
+  // Eviter les doublons identiques dans les 2 secondes
+  var maintenant = Date.now();
+  if (_dernierScoreEnvoye === noteSur20 && (maintenant - _horodatageEnvoi) < 2000) {
+    return;
+  }
+
+  _dernierScoreEnvoye = noteSur20;
+  _horodatageEnvoi = maintenant;
+  console.log("[PONT SCORM] Envoi QUIZ_RESULT :", noteSur20, "/ 20 (origine:", origine, ")");
+  window.parent.postMessage({ type: "QUIZ_RESULT", note: noteSur20 }, "*");
+}
+
+(function () {
+  var _origComplete = typeof window.SetScormComplete === "function" ? window.SetScormComplete : null;
+  window.SetScormComplete = function () {
+    var res = _origComplete ? _origComplete.apply(this, arguments) : undefined;
+    _envoyerNoteEleve(typeof N_F !== "undefined" ? N_F : 0, "complete");
+    return res;
+  };
+})();
+
+
+// === PONT MULTI-SORTIES VERS PAGE ÉLÈVE ===
+(function () {
+  var dejaEnvoye = false;
+
+  function calculerNoteSur20(valExterne) {
+    var total = (typeof window.N_T !== "undefined") ? parseFloat(window.N_T) : 0;
+    var bonnes = (typeof window.N_F !== "undefined") ? parseFloat(window.N_F) : NaN;
+    var ext = parseFloat(valExterne);
+
+    if (total > 0 && !isNaN(bonnes)) {
+      return Math.max(0, Math.min(20, +((bonnes / total) * 20).toFixed(2)));
+    }
+    if (!isNaN(ext)) {
+      var sur20 = ext <= 20 ? ext : (ext / 100) * 20;
+      return Math.max(0, Math.min(20, +sur20.toFixed(2)));
+    }
+    return 0;
+  }
+
+  window._transmettreScoreParent = function (val, origine) {
+    if (dejaEnvoye || !window.parent || window.parent === window) return;
+    var note = calculerNoteSur20(val);
+    dejaEnvoye = true;
+    console.log("[PONT SCORM] Note calculee :", note, "/ 20 depuis", origine, "| N_F:", window.N_F, "N_T:", window.N_T, "val:", val);
+    window.parent.postMessage({ type: "QUIZ_RESULT", note: note }, "*");
+  };
+
+  function envelopperFonction(nom) {
+    var fn = window[nom];
+    if (typeof fn !== "function" || fn._estEnveloppee) return;
+    var wrapper = function () {
+      var res = fn.apply(this, arguments);
+      try {
+        window._transmettreScoreParent(arguments[0], nom);
+      } catch (e) {
+        console.error("[PONT SCORM] Erreur hook " + nom + ":", e);
+      }
+      return res;
+    };
+    wrapper._estEnveloppee = true;
+    window[nom] = wrapper;
+  }
+
+  setTimeout(function () {
+    ["SetScormScore", "SetScormComplete", "LMSFinish", "CommitData"].forEach(envelopperFonction);
+  }, 500);
+})();

@@ -4285,8 +4285,8 @@ complete : function(){
 if(document.getElementById("targetbloc" + obj.idstr)){
 if(obj.mymenu==menu_global){
 obj.border=parseInt(parseInt(obj.border) +1);
-obj.x =parseInt(parsedPt[0]) - wb;
-obj.y =parseInt(parsedPt[1]) - hb;
+obj.getX()=parseInt(parsedPt[0]) - wb;
+obj.getY()=parseInt(parsedPt[1]) - hb;
 document.getElementById("targetbloc" + obj.idstr).src="images/" + parsedIMG[parseInt(obj.border)];
 animludi(obj);
 }
@@ -7665,7 +7665,7 @@ loadFile( 'data/' + p + '.xml');
 }
 }
 }
-var paintVerifPage=(setInterval("verifPage()",500));
+paint=(setInterval("verifPage()",500));
 function openXML(data){
 if(data==''){
 noresp();
@@ -7973,7 +7973,7 @@ exceptionForkDragDrop=false;
 }
 });
 }
-function objetzoom(obj,e_x,e_y){if(typeof obj==='undefined'||obj==null){return false;}
+function objetzoom(obj,e_x,e_y){
 if(obj.type=='fluxitems'){
 return false;
 }
@@ -11223,7 +11223,7 @@ function playshow3(){
 if(globalSound==1){
 playSoundOne('data/tiiin3.wav','data/tiiin3.mp3');
 }
-if(typeof obj!=='undefined'&&obj!=null){$("#starD" + obj.id).fadeIn();}
+$("#starD" + obj.id).fadeIn();
 }
 function installIsoAvatar(obj){
 if(obj.type=='gameisoavatar'){
@@ -12229,7 +12229,7 @@ bilansource += '<ul>';
 bilansource += '<li>Actions</li>';
 bilansource += '</ul>';
 if(r==false){
-bilansource += '<span style="color:red;" >' + (obj?obj.remarque:'') + '</span>';
+bilansource += '<span style="color:red;" >' + CObjets[i].remarque + '</span>';
 }
 bilansource += '</div>';
 return bilansource;
