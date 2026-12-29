@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+   <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
+   <title>IV- La carte mère — Système Informatique</title>
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+
+  .content-section {
+    background-color: var(--pastel-surface);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid var(--pastel-border);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 4px;
+  }
+
+  /* Style pour les boutons interactifs de solution */
+  details.solution-box {
+    background-color: #f8fafc;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 15px 0;
+  }
+
+  details.solution-box summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #1d4ed8;
+    font-size: 1.05em;
+    user-select: none;
+  }
+
+  details.solution-box summary:hover {
+    color: #1e3a8a;
+  }
+
+  details.solution-box ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    line-height: 1.7;
+    list-style-type: none;
+  }
+</style>
+<style id="theme-cours-2027">
+html body{background:#dfe9e8!important;color:#132b3a!important;font-family:"Segoe UI",system-ui,sans-serif!important;font-size:17px;line-height:1.7;max-width:980px;margin:16px auto!important;padding:0 16px 40px!important}
+html body .page-wrapper{background:transparent!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .barre-cours{width:auto!important;margin:0 0 20px!important;padding:12px!important;background:#10384a!important;border:0!important;border-bottom:6px solid #f0b63f!important;border-radius:14px}
+html body .barre-cours table{width:100%!important;border:0!important;background:transparent!important;margin:0!important;box-shadow:none!important}
+html body .barre-cours tr,html body .barre-cours td{border:0!important;background:transparent!important;padding:4px!important}
+html body .barre-cours nav{background:transparent!important}
+html body .barre-cours nav>ul{margin:0!important;padding:0!important;background:transparent!important}
+html body .barre-cours li.deroulant>a{display:block;background:#fff!important;color:#10384a!important;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+html body .barre-cours ul.sous{background:#fff!important;border:1px solid #b7cac8!important;box-shadow:0 10px 24px #0004;z-index:50}
+html body .barre-cours ul.sous a{color:#132b3a!important}
+html body .barre-cours ul.sous a:hover{background:#ffe8b5!important}
+html body .barre-cours td[width="10%"] a,html body .barre-cours>conteneur a{display:inline-block;color:#132b3a!important;background:#f0b63f!important;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:8px;white-space:nowrap}
+html body h1,html body h2,html body .titre-section{color:#fff!important;background:#0f766e!important;border:0!important;border-radius:10px;padding:10px 16px!important;font-size:1.35rem!important;margin:28px 0 14px!important}
+html body h1 *,html body h2 *,html body .titre-section *{color:#fff!important;text-decoration:none!important}
+html body h3{color:#0f5f59!important;background:#fff!important;border-left:6px solid #f0b63f!important;border-radius:0 8px 8px 0;padding:8px 14px!important;font-size:1.15rem!important;margin:24px 0 12px!important}
+html body h3 span{color:inherit!important;text-decoration:none!important;margin-left:0!important}
+html body p{margin:10px 0}
+html body blockquote{background:#fff!important;border-left:5px solid #0f766e;border-radius:8px;margin:14px 0!important;padding:8px 18px!important}
+html body table:not(.barre-cours table){border-collapse:collapse;background:#fff!important;max-width:100%}
+html body table:not(.barre-cours table) th{background:#cfe8e4!important;color:#10384a!important}
+html body table:not(.barre-cours table) th,html body table:not(.barre-cours table) td{border:1px solid #a9c4c1!important;padding:8px 12px!important}
+html body img{max-width:100%;height:auto;border-radius:8px}
+html body pre{background:#10262f!important;color:#e8f4f2!important;padding:14px;border-radius:10px;overflow-x:auto}
+html body pre *{color:inherit!important;background:transparent!important}
+html body .barre-cours ul.sous{display:none!important;position:absolute;left:0;right:0;margin:0!important;padding:6px!important;list-style:none!important;border-radius:8px}
+html body .barre-cours li.deroulant{position:relative;list-style:none!important;display:block;width:auto!important;float:none!important}
+html body .barre-cours li.deroulant:hover>ul.sous,html body .barre-cours li.deroulant:focus-within>ul.sous{display:block!important}
+html body .barre-cours ul.sous li{list-style:none!important;width:auto!important;float:none!important;text-align:left}
+html body .barre-cours ul.sous a{display:block;padding:7px 10px;text-decoration:none;border-radius:6px}
+html body p,html body li,html body blockquote{font-family:"Segoe UI",system-ui,sans-serif!important}
+@media(max-width:600px){html body{font-size:16px;padding:0 8px 24px!important}html body .barre-cours tr{display:flex;flex-wrap:wrap;justify-content:space-between}html body .barre-cours td{width:auto!important}html body .barre-cours td[bgcolor]{order:-1;width:100%!important}}
+@media print{html body .barre-cours{display:none}}
+</style>
+</head> 
+  
+<body>
+
+<center>
+  <div class="marge barre-cours"> 
+    <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+    <table width="100%">
+      <tr>
+        <td width="10%"><a href="structure.html">◄ Précédent</a></td>
+        <td bgcolor="#ff6f61" align="center" width="80%">
+          <nav>
+            <ul>
+              <li class="deroulant"><a> IV- La carte mère &ensp;</a>
+                <ul class="sous">
+                  <li><a href="definitions.html">I- Notions et définitions</a></li>
+                  <li><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                  <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                  <li class="element"><a href="carte_mere.html">IV- La carte mère</a></li>
+                  <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                  <li><a href="eval_syst.html">Évaluations</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </td>
+        <td width="10%"><a href="logiciels.html">Suivant ►</a></td>
+      </tr>
+    </table>
+  </div>
+  <br>
+</center>
+
+<conteneur><a href="img/carte3.png"><img src="../telecharger.png" alt="Télécharger le cours"></a></conteneur>
+
+<T2>IV- La carte mère</T2>
+<p1>La carte mère est considérée comme la pièce principale d’un PC. Elle permet de connecter d’autres composants pour assurer le bon fonctionnement d’un ordinateur.</p1>
+
+<div class="content-section">
+  <T34>Aperçu général de la carte mère</T34>
+  <img src="img/carte3.png" alt="Schéma général de la carte mère">
+</div>
+
+<T34>Quels sont les connecteurs de la carte mère ?</T34>
+<p1>La carte mère possède trois catégories principales de connecteurs :</p1>
+
+<div class="content-section">
+  <T33>1. Les connecteurs externes (Les ports)</T33>
+  <p1>Ce sont les interfaces permettant de brancher les périphériques externes. Ils sont situés à l’arrière de l’unité centrale.</p1>
+  <img src="img/connecteur2.png" alt="Connecteurs externes">
+
+  <details class="solution-box">
+    <summary>👁️ Voir la solution de l'exercice 1 (Ports externes)</summary>
+    <ul>
+      <li><strong>1 :</strong> Port PS/2 (Souris)</li>
+      <li><strong>2 :</strong> Port PS/2 (Clavier)</li>
+      <li><strong>3 :</strong> Port USB</li>
+      <li><strong>4 :</strong> Port Série</li>
+      <li><strong>5 :</strong> Port VGA</li>
+      <li><strong>6 :</strong> Port Parallèle</li>
+      <li><strong>7 :</strong> Port RJ45 (Réseau)</li>
+      <li><strong>8 :</strong> Prise Audio (Sortie haut-parleurs)</li>
+      <li><strong>9 :</strong> Prise Audio (Entrée ligne)</li>
+      <li><strong>10 :</strong> Prise Audio (Microphone)</li>
+    </ul>
+  </details>
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Port PS/2 :</strong> Pour le clavier et la souris.</li>
+    <li><strong>Port Série :</strong> Pour les anciens périphériques (modem, souris...).</li>
+    <li><strong>Port Parallèle :</strong> Principalement pour les anciennes imprimantes.</li>
+    <li><strong>Port VGA :</strong> Pour connecter un écran analogique.</li>
+    <li><strong>Port USB :</strong> Pour connecter des périphériques variés (souris, clavier, disques externes...).</li>
+    <li><strong>Port RJ45 :</strong> Pour la connexion au réseau local ou Internet.</li>
+    <li><strong>Prises audio :</strong> Pour haut-parleurs, microphone et appareils audio externes.</li>
+    <li><strong>Port HDMI :</strong> Pour la vidéo et l'audio numériques haute définition.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <T33>2. Les connecteurs internes</T33>
+  <p1>Situés directement sur la carte mère, ils permettent de brancher les composants internes essentiels.</p1>
+  <img src="img/carte2.png" alt="Connecteurs internes">
+
+  <details class="solution-box">
+    <summary>👁️ Voir la solution de l'exercice 2 (Composants internes)</summary>
+    <ul>
+      <li><strong>1 :</strong> Socket processeur</li>
+      <li><strong>2 :</strong> Contrôleur Nord (Northbridge)</li>
+      <li><strong>3 :</strong> Slot DDR RAM</li>
+      <li><strong>4 :</strong> Connecteur d'alimentation</li>
+      <li><strong>5 :</strong> Connecteurs IDE</li>
+      <li><strong>6 :</strong> Connecteurs SATA</li>
+      <li><strong>7 :</strong> Slot AGP</li>
+      <li><strong>8 :</strong> BIOS</li>
+      <li><strong>9 :</strong> Contrôleur Sud (Southbridge)</li>
+      <li><strong>10 :</strong> Slots PCI</li>
+      <li><strong>11 :</strong> Slots CNR</li>
+      <li><strong>12 :</strong> Connecteurs externes</li>
+    </ul>
+  </details>
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Support de processeur (Socket) :</strong> Reçoit le microprocesseur.</li>
+    <li><strong>Ports de RAM :</strong> Pour les barrettes de mémoire vive (SDRAM, DDR...).</li>
+    <li><strong>Port d'alimentation :</strong> Reçoit les câbles du bloc d'alimentation.</li>
+    <li><strong>Ports IDE / SATA :</strong> Pour connecter les disques durs, SSD et lecteurs optiques.</li>
+    <li><strong>Le BIOS :</strong> Puce contenant les instructions de démarrage de l'ordinateur.</li>
+    <li><strong>Chipsets :</strong> Puces (Pont Nord / Pont Sud) gérant les échanges de données.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <T33>3. Les connecteurs des cartes d'extension (Slots)</T33>
+  <p1>Ils permettent d'ajouter de nouvelles fonctionnalités ou d'améliorer les performances de l'ordinateur grâce à des cartes spécifiques.</p1>
+  <img src="img/carteex.png" alt="Cartes d'extension">
+  
+  <ul style="line-height: 1.8;">
+    <li><strong>Ports PCI / PCI-Express / AGP :</strong> Pour ajouter une carte graphique, carte son, carte réseau, carte TV...</li>
+  </ul>
+</div>
+
+<br><br>
+
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
+
+</body>
+</html>

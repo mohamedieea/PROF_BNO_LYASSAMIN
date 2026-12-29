@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<HTML>
+
+<head>
+  <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
+  <title>V- Les logiciels informatiques - Système Informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset='utf-8'>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+
+  <style id="theme-pastel-complet">
+    :root {
+      --pastel-bg: #f4f7fb;
+      --pastel-surface: #ffffff;
+      --pastel-header: #dbeafe;
+      --pastel-menu-bg: #eef2ff;
+      --pastel-menu-hover: #dbeafe;
+      --pastel-border: #cbd5e1;
+      --pastel-text: #1e293b;
+      --pastel-link: #1d4ed8;
+    }
+
+    body,
+    .container,
+    .content,
+    .main,
+    main,
+    section,
+    article {
+      background-color: var(--pastel-bg) !important;
+      color: var(--pastel-text) !important;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+
+    /* Bandeaux, barres de navigation et menus déroulants */
+    header,
+    nav,
+    .header,
+    .banner,
+    .navbar,
+    .menu,
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    ul ul,
+    [class*="menu"],
+    [class*="nav"],
+    [class*="header"],
+    [class*="banner"],
+    [class*="dropdown"] {
+      background-color: var(--pastel-menu-bg) !important;
+      background-image: none !important;
+      color: var(--pastel-text) !important;
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Liens et éléments actifs dans les menus */
+    a,
+    nav a,
+    .menu a,
+    .dropdown a,
+    .dropdown-content a,
+    li a {
+      color: var(--pastel-text) !important;
+      background-color: transparent !important;
+    }
+
+    a:hover,
+    nav a:hover,
+    .menu a:hover,
+    .dropdown a:hover,
+    .dropdown-content a:hover,
+    li a:hover {
+      background-color: var(--pastel-menu-hover) !important;
+      color: #0f172a !important;
+    }
+
+    /* Grands titres bien visibles en gras */
+    .titre-section {
+      display: block;
+      font-size: 1.35em;
+      font-weight: 800 !important;
+      color: #1e3a8a !important;
+      background-color: #dbeafe;
+      border-left: 6px solid #1d4ed8;
+      padding: 8px 14px;
+      margin: 26px 0 14px 0;
+      border-radius: 4px;
+    }
+
+    .sous-titre-bloc {
+      display: inline-block;
+      font-size: 1.15em;
+      font-weight: 700 !important;
+      color: #1e3a8a !important;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    table, tr, td, th, .box, .cadre, .encadre {
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Sommaire en 2 colonnes sur toute la largeur */
+    .sommaire-tableau {
+      width: 100%;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 5px solid #1d4ed8;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .sommaire-tableau td {
+      width: 50%;
+      vertical-align: top;
+      padding: 12px 20px;
+      border: none !important;
+    }
+
+    .sommaire-tableau td:first-child {
+      border-right: 1px dashed var(--pastel-border) !important;
+    }
+
+    .sommaire-tableau ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sommaire-tableau li {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.02em;
+    }
+
+    .sommaire-tableau a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .sommaire-tableau a:hover {
+      text-decoration: underline;
+    }
+
+    /* Encadrés pédagogiques adaptés au thème pastel */
+    .fiche-box {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+
+    /* Bloc mis en valeur et coloré */
+    .bloc-accent {
+      background-color: #eef6ff !important;
+      border: 1.5px solid #93c5fd !important;
+      border-left: 6px solid #2563eb !important;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 22px 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .liste-cours {
+      margin: 8px 0 14px 25px;
+      line-height: 1.75;
+    }
+
+    /* Uniformisation de la taille des images */
+    .illustration-bloc {
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .illustration-bloc img {
+      max-width: 520px !important;
+      width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+      border: 1px solid var(--pastel-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: inline-block;
+    }
+
+    /* Schéma HTML harmonisé au thème pastel */
+    .schema-logiciels {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0 24px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .schema-racine {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.1em;
+      padding: 10px 24px;
+      border-radius: 6px;
+      width: 220px;
+      margin: 0 auto 10px auto;
+    }
+
+    .schema-fleches {
+      display: flex;
+      justify-content: space-around;
+      max-width: 550px;
+      margin: 0 auto 10px auto;
+      color: #1d4ed8;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .schema-branches {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .schema-colonne {
+      flex: 1;
+      min-width: 270px;
+      background-color: var(--pastel-bg);
+      border: 1px solid var(--pastel-border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .colonne-titre-base {
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #a5b4fc;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .colonne-titre-app {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .schema-colonne ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .schema-colonne li {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #2563eb;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Tableau des exemples de logiciels d'application */
+    .table-applications {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 6px 0;
+      background-color: var(--pastel-surface);
+    }
+
+    .table-applications th {
+      background-color: var(--pastel-header);
+      color: #1e3a8a !important;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1px solid var(--pastel-border);
+    }
+
+    .table-applications td {
+      vertical-align: top;
+      padding: 10px 14px;
+      border: 1px solid var(--pastel-border);
+      width: 33.33%;
+    }
+
+    .table-applications ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.65;
+    }
+  </style>
+<style id="theme-cours-2027">
+html body{background:#dfe9e8!important;color:#132b3a!important;font-family:"Segoe UI",system-ui,sans-serif!important;font-size:17px;line-height:1.7;max-width:980px;margin:16px auto!important;padding:0 16px 40px!important}
+html body .page-wrapper{background:transparent!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .barre-cours{width:auto!important;margin:0 0 20px!important;padding:12px!important;background:#10384a!important;border:0!important;border-bottom:6px solid #f0b63f!important;border-radius:14px}
+html body .barre-cours table{width:100%!important;border:0!important;background:transparent!important;margin:0!important;box-shadow:none!important}
+html body .barre-cours tr,html body .barre-cours td{border:0!important;background:transparent!important;padding:4px!important}
+html body .barre-cours nav{background:transparent!important}
+html body .barre-cours nav>ul{margin:0!important;padding:0!important;background:transparent!important}
+html body .barre-cours li.deroulant>a{display:block;background:#fff!important;color:#10384a!important;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+html body .barre-cours ul.sous{background:#fff!important;border:1px solid #b7cac8!important;box-shadow:0 10px 24px #0004;z-index:50}
+html body .barre-cours ul.sous a{color:#132b3a!important}
+html body .barre-cours ul.sous a:hover{background:#ffe8b5!important}
+html body .barre-cours td[width="10%"] a,html body .barre-cours>conteneur a{display:inline-block;color:#132b3a!important;background:#f0b63f!important;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:8px;white-space:nowrap}
+html body h1,html body h2,html body .titre-section{color:#fff!important;background:#0f766e!important;border:0!important;border-radius:10px;padding:10px 16px!important;font-size:1.35rem!important;margin:28px 0 14px!important}
+html body h1 *,html body h2 *,html body .titre-section *{color:#fff!important;text-decoration:none!important}
+html body h3{color:#0f5f59!important;background:#fff!important;border-left:6px solid #f0b63f!important;border-radius:0 8px 8px 0;padding:8px 14px!important;font-size:1.15rem!important;margin:24px 0 12px!important}
+html body h3 span{color:inherit!important;text-decoration:none!important;margin-left:0!important}
+html body p{margin:10px 0}
+html body blockquote{background:#fff!important;border-left:5px solid #0f766e;border-radius:8px;margin:14px 0!important;padding:8px 18px!important}
+html body table:not(.barre-cours table){border-collapse:collapse;background:#fff!important;max-width:100%}
+html body table:not(.barre-cours table) th{background:#cfe8e4!important;color:#10384a!important}
+html body table:not(.barre-cours table) th,html body table:not(.barre-cours table) td{border:1px solid #a9c4c1!important;padding:8px 12px!important}
+html body img{max-width:100%;height:auto;border-radius:8px}
+html body pre{background:#10262f!important;color:#e8f4f2!important;padding:14px;border-radius:10px;overflow-x:auto}
+html body pre *{color:inherit!important;background:transparent!important}
+html body .barre-cours ul.sous{display:none!important;position:absolute;left:0;right:0;margin:0!important;padding:6px!important;list-style:none!important;border-radius:8px}
+html body .barre-cours li.deroulant{position:relative;list-style:none!important;display:block;width:auto!important;float:none!important}
+html body .barre-cours li.deroulant:hover>ul.sous,html body .barre-cours li.deroulant:focus-within>ul.sous{display:block!important}
+html body .barre-cours ul.sous li{list-style:none!important;width:auto!important;float:none!important;text-align:left}
+html body .barre-cours ul.sous a{display:block;padding:7px 10px;text-decoration:none;border-radius:6px}
+html body p,html body li,html body blockquote{font-family:"Segoe UI",system-ui,sans-serif!important}
+@media(max-width:600px){html body{font-size:16px;padding:0 8px 24px!important}html body .barre-cours tr{display:flex;flex-wrap:wrap;justify-content:space-between}html body .barre-cours td{width:auto!important}html body .barre-cours td[bgcolor]{order:-1;width:100%!important}}
+@media print{html body .barre-cours{display:none}}
+</style>
+</head>
+
+<body>
+
+<!-- Barre de navigation harmonisée -->
+<div class="marge barre-cours"> 
+  <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+  <table width="100%">
+    <tr>
+      <td width="10%"><a href="carte_mere.html">◄ Précédent</a></td>
+      <td bgcolor="#ff6f61" align="center" width="80%">
+        <nav>
+          <ul>
+            <li class="deroulant"><a> V- Les logiciels informatiques &ensp;</a>
+              <ul class="sous">
+                <li><a href="definitions.html">I- Notions et définitions</a></li>
+                <li><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                <li><a href="carte_mere.html">IV- La carte mère</a></li>
+                <li class="element"><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                <li><a href="eval_syst.html">Évaluations</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </td>
+      <td width="10%"><a href="eval_syst.html">Suivant ►</a></td>
+    </tr>
+  </table>
+</div>
+<br>
+
+<!-- Lien de téléchargement PDF -->
+<conteneur><a href="../ch1cours/logiciels.pdf"><img src="img/telecharger.png" alt="Télécharger PDF"></a></conteneur>
+
+<T2><strong>V- Les Logiciels Informatiques</strong></T2><br>
+
+<!-- Sommaire étendu sur 2 colonnes -->
+<table class="sommaire-tableau">
+  <tr>
+    <td>
+      <ul>
+        <li><a href="#definition">1- Définition (Programme et Logiciel)</a></li>
+        <li><a href="#classification">2- Classification des logiciels</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li style="padding-left: 16px;"><a href="#base">a) Logiciels de base (Système d’exploitation)</a></li>
+        <li style="padding-left: 16px;"><a href="#application">b) Logiciels d’application</a></li>
+        <li><a href="#recherches">3- Recherches : Domaines d'application</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- 1. Définition -->
+<div id="definition" class="titre-section">1- Définition</div>
+
+<div class="fiche-box">
+  <ul class="liste-cours">
+    <li><strong class="mot">Une instruction :</strong> est un ordre élémentaire compréhensible et exécutable par le processeur de l'ordinateur.</li>
+    <li><strong class="mot">Un programme :</strong> est une suite ordonnée d'instructions écrites dans un langage de programmation afin d'accomplir une tâche précise.</li>
+    <li><strong class="mot">Un logiciel (Software) :</strong> est un ensemble structuré de programmes permettant le fonctionnement et l'exploitation d'un ordinateur.</li>
+  </ul>
+</div>
+
+<!-- Image enregistrée : Notion programme logiciel -->
+<div class="illustration-bloc">
+  <img src="img/log.png" alt="Notion d'instruction, programme et logiciel">
+</div>
+
+<!-- 2. Classification des logiciels -->
+<div id="classification" class="titre-section">2- Classification des logiciels</div>
+
+<p1>
+  On distingue deux grandes catégories de logiciels selon leur rôle dans le système informatique :
+</p1>
+
+<!-- Schéma structuré en HTML/CSS respectant le thème pastel -->
+<div class="schema-logiciels">
+  <div class="schema-racine">Logiciels</div>
+  <div class="schema-fleches">
+    <span>⬇</span>
+    <span>⬇</span>
+  </div>
+  <div class="schema-branches">
+    <!-- Branche 1 : Logiciels de base -->
+    <div class="schema-colonne">
+      <div class="colonne-titre-base">Logiciels de base</div>
+      <ul>
+        <li>Windows</li>
+        <li>Mac (macOS)</li>
+        <li>Android</li>
+      </ul>
+    </div>
+
+    <!-- Branche 2 : Logiciels d'applications -->
+    <div class="schema-colonne">
+      <div class="colonne-titre-app">Logiciels d'applications</div>
+      <ul>
+        <li>Logiciels de traitement de texte (Word, ...)</li>
+        <li>Logiciels de tableur (Excel, ...)</li>
+        <li>Logiciels de présentation (PowerPoint, ...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- a) Logiciels de base (Système d'exploitation) -->
+<span id="base" class="sous-titre-bloc">a) Logiciels de base (Système d’exploitation) :</span>
+
+<div class="bloc-accent">
+  <p1>
+    Ils s'appellent aussi <strong class="mot">systèmes d’exploitation</strong> (<em>Operating System - OS</em>). C'est un ensemble de programmes permettant l'exploitation de toutes les ressources matérielles et logicielles de l'ordinateur. Il joue le rôle d'intermédiaire entre l'utilisateur et la machine.
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>Systèmes d'exploitation pour ordinateurs (PC) :</strong> MS-DOS, Windows (98, 2000, XP, Vista, 7, 10, 11...), Linux, Mac OS.</li>
+    <li><strong>Systèmes d'exploitation pour mobiles (Smartphones et Tablettes) :</strong> Android, iOS.</li>
+  </ul>
+</div>
+
+<!-- b) Logiciels d'application -->
+<span id="application" class="sous-titre-bloc">b) Logiciels d’application :</span>
+
+<div class="fiche-box">
+  <p1>
+    Ce sont des programmes qui fonctionnent en présence d'un <strong class="mot">système d'exploitation</strong> ; ils permettent de traiter des tâches particulières et utiles à l'utilisateur.
+  </p1>
+  <br><br>
+  <strong>Exemples selon le domaine d'utilisation :</strong>
+  <table class="table-applications">
+    <tr>
+      <th>Logiciels de bureautique</th>
+      <th>Logiciels de multimédia</th>
+      <th>Logiciels de programmation</th>
+    </tr>
+    <tr>
+      <td>
+        <ul>
+          <li>Traitement de texte (Microsoft Word)</li>
+          <li>Tableur (Microsoft Excel)</li>
+          <li>Présentation (PowerPoint)</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li>Paint Shop</li>
+          <li>Photoshop</li>
+          <li>Flash</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li>Turbo Pascal</li>
+          <li>Borland C++</li>
+          <li>Visual Basic</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- 3. Recherches : Domaines d'application -->
+<div id="recherches" class="titre-section">3- Recherches : Domaines d'application de l'informatique</div>
+
+<div class="bloc-accent">
+  <p1>
+    Actuellement, l’informatique est utilisée presque dans tous les domaines de la vie quotidienne et professionnelle.
+  </p1>
+  <br><br>
+  <span class="sous-titre-bloc" style="margin-top: 0;">Travail de recherche à faire :</span>
+  <ul class="liste-cours">
+    <li><strong>Question :</strong> Citer des exemples des domaines d’application de l’informatique en précisant pour chaque domaine un exemple d'utilisation concrète (ex. : Éducation, Santé, Industrie, Commerce, Transport, Agriculture...).</li>
+  </ul>
+</div>
+
+<br><br><br>
+<p>-</p>
+<p>-</p>
+
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
+
+</body>
+</HTML>

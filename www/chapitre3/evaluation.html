@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre3/evaluation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:37:41 GMT -->
+<head>
+  <title>Traitement des textes</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+<style id="theme-cours-2027">
+html body{background:#dfe9e8!important;color:#132b3a!important;font-family:"Segoe UI",system-ui,sans-serif!important;font-size:17px;line-height:1.7;max-width:980px;margin:16px auto!important;padding:0 16px 40px!important}
+html body .page-wrapper{background:transparent!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .barre-cours{width:auto!important;margin:0 0 20px!important;padding:12px!important;background:#10384a!important;border:0!important;border-bottom:6px solid #f0b63f!important;border-radius:14px}
+html body .barre-cours table{width:100%!important;border:0!important;background:transparent!important;margin:0!important;box-shadow:none!important}
+html body .barre-cours tr,html body .barre-cours td{border:0!important;background:transparent!important;padding:4px!important}
+html body .barre-cours nav{background:transparent!important}
+html body .barre-cours nav>ul{margin:0!important;padding:0!important;background:transparent!important}
+html body .barre-cours li.deroulant>a{display:block;background:#fff!important;color:#10384a!important;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+html body .barre-cours ul.sous{background:#fff!important;border:1px solid #b7cac8!important;box-shadow:0 10px 24px #0004;z-index:50}
+html body .barre-cours ul.sous a{color:#132b3a!important}
+html body .barre-cours ul.sous a:hover{background:#ffe8b5!important}
+html body .barre-cours td[width="10%"] a,html body .barre-cours>conteneur a{display:inline-block;color:#132b3a!important;background:#f0b63f!important;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:8px;white-space:nowrap}
+html body h1,html body h2,html body .titre-section{color:#fff!important;background:#0f766e!important;border:0!important;border-radius:10px;padding:10px 16px!important;font-size:1.35rem!important;margin:28px 0 14px!important}
+html body h1 *,html body h2 *,html body .titre-section *{color:#fff!important;text-decoration:none!important}
+html body h3{color:#0f5f59!important;background:#fff!important;border-left:6px solid #f0b63f!important;border-radius:0 8px 8px 0;padding:8px 14px!important;font-size:1.15rem!important;margin:24px 0 12px!important}
+html body h3 span{color:inherit!important;text-decoration:none!important;margin-left:0!important}
+html body p{margin:10px 0}
+html body blockquote{background:#fff!important;border-left:5px solid #0f766e;border-radius:8px;margin:14px 0!important;padding:8px 18px!important}
+html body table:not(.barre-cours table){border-collapse:collapse;background:#fff!important;max-width:100%}
+html body table:not(.barre-cours table) th{background:#cfe8e4!important;color:#10384a!important}
+html body table:not(.barre-cours table) th,html body table:not(.barre-cours table) td{border:1px solid #a9c4c1!important;padding:8px 12px!important}
+html body img{max-width:100%;height:auto;border-radius:8px}
+html body pre{background:#10262f!important;color:#e8f4f2!important;padding:14px;border-radius:10px;overflow-x:auto}
+html body pre *{color:inherit!important;background:transparent!important}
+html body .barre-cours ul.sous{display:none!important;position:absolute;left:0;right:0;margin:0!important;padding:6px!important;list-style:none!important;border-radius:8px}
+html body .barre-cours li.deroulant{position:relative;list-style:none!important;display:block;width:auto!important;float:none!important}
+html body .barre-cours li.deroulant:hover>ul.sous,html body .barre-cours li.deroulant:focus-within>ul.sous{display:block!important}
+html body .barre-cours ul.sous li{list-style:none!important;width:auto!important;float:none!important;text-align:left}
+html body .barre-cours ul.sous a{display:block;padding:7px 10px;text-decoration:none;border-radius:6px}
+html body p,html body li,html body blockquote{font-family:"Segoe UI",system-ui,sans-serif!important}
+@media(max-width:600px){html body{font-size:16px;padding:0 8px 24px!important}html body .barre-cours tr{display:flex;flex-wrap:wrap;justify-content:space-between}html body .barre-cours td{width:auto!important}html body .barre-cours td[bgcolor]{order:-1;width:100%!important}}
+@media print{html body .barre-cours{display:none}}
+</style>
+</head> 
+  
+<body>
+
+<center>
+
+<div class="marge barre-cours"> 
+<conteneur><a href="../../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%"><a href="table_des_matieres.html">◄ Précédent</a></td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > Traitement des textes (MS WORD 2016) &ensp;</a>
+      <ul class="sous">
+<li><a href="fenetre.html">La fenêtre de l’application</a></li>
+<li><a href="mise_en_forme.html">La mise en forme des textes et des paragraphes</a></li>
+<li><a href="tableau.html">Insertion des tableaux</a></li>
+<li><a href="les_formes.html">Insérer une forme, une image, un objet WordArt et un objet SmartArt </a></li>
+<li><a href="mise_en_page.html">Insérer une lettrine, des puces et numéros, Symbole et équation </a></li>
+<li><a href="mise_en_page2.html">Mise en page, Arrière-plan de la page, Entête et pied de page </a></li>
+<li><a href="table_des_matieres.html">Insérer une table des matières</a></li>
+<li class="element"><a href="evaluation.html">Évaluations</a></li>
+
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%">&nbsp;</td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+<BR>
+
+<p1>
+<table width="90%" border="2" bgcolor="#EFFDED" align="center" class="ret">
+    <tr>
+        <th colspan="2" style="text-align:center;"><a href="#">Cours complet MS Word</a></th>
+    </tr>
+    <tr>
+        <td style="text-align:center;">
+            <a href="Manuel_Cours_Complet_MS_Word_Tronc_Commun.docx" download>
+                Cours complet MS Word (Format Word) <img src="tp/word2.png">
+            </a>
+        </td>
+        <td style="text-align:center;">
+            <a href="Manuel_Cours_Complet_MS_Word_Tronc_Commun.pdf" download>
+                Cours complet MS Word (Format PDF) <img src="tp/pdf2.png">
+            </a>
+        </td>
+    </tr>
+</table>
+</p1>
+
+<br>
+
+<p1>
+
+<table width="90%" border="2" bgcolor="#EFFDED" align="center" class="ret">
+    
+        <tr>
+            <th colspan="4" style ="text-align:center ;"><a href="#">Travaux pratiques </a></th>
+        </tr>
+        <tr>
+            <th colspan="4" style ="text-align:center ;">Travaux pratiques faits dans la classe</th>
+        </tr>
+   <td colspan="2" style ="text-align:center ;" class="mot">Format Word <img src="tp/word2.png" ></td>
+   <td colspan="2" style ="text-align:center ;" class="mot">Format pdf <img src="tp/pdf2.png" ></td>
+  
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP1_Personnalisé_saisie%20.docx">TP N°1</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP1_Personnalisé_saisie%20.pdf">TP N°1</a></td>
+        </tr>
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP2_Mise_en_forme_Groupe_Police.docx">TP N°2</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP2_Mise_en_forme_Groupe_Police.pdf">TP N°2</a></td>
+        </tr>
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP3_Mise_en_forme_Paragraphe.docx">TP N°3</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP3_Mise_en_forme_Paragraphe.pdf">TP N°3</a></td>
+        </tr>
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP4%20tableau.docx">TP N°4</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP4%20tableau.pdf">TP N°4</a></td>
+        </tr>
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP5_Insertion_Images_Objets_Word.docx">TP N°5</a> &mdash; <a href="tp/classe/image1.png" download>Télécharger image1.png</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP5_Insertion_Images_Objets_Word.pdf">TP N°5</a></td>
+        </tr>
+        <tr>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP6_Mise_en_Page_Impression.docx">TP N°6</a></td>
+            <td colspan="2" style ="text-align:center ;"><a href="tp/classe/TP6_Mise_en_Page_Impression.pdf">TP N°6</a></td>
+        </tr>
+        <tr>
+            <td colspan="4" style ="text-align:center ;"><a href="tp/classe/Vocabulaire.docx">Vocabulaire Word</a></td>
+        </tr>
+        <tr>
+            <th colspan="4" style ="text-align:center ;">Travaux pratiques à faire</th>
+        </tr>
+   <td colspan="2" style ="text-align:center ;" class="mot">Format Word <img src="tp/word2.png" ></td>
+   <td colspan="2" style ="text-align:center ;" class="mot">Format pdf <img src="tp/pdf2.png" ></td>
+  
+        <tr>
+            <td style ="text-align:center ;"><a href="tp/tp1.docx">TP  N°1</a></td>
+            <td style ="text-align:center ;"><a href="tp/tp1.pdf">TP  N°1</a></td>
+        </tr>
+        <tr>
+            <td style ="text-align:center ;"><a href="tp/tp2.docx">TP  N°2</a></td>
+            <td style ="text-align:center ;"><a href="tp/tp2.pdf">TP  N°2</a></td>
+        </tr>
+                <tr>
+            <td style ="text-align:center ;"><a href="tp/tp3.docx">TP  N°3</a></td>
+            <td style ="text-align:center ;"><a href="tp/tp3.pdf">TP  N°3</a></td>
+        </tr>
+                <tr>
+            <td style ="text-align:center ;"><a href="tp/tp4.docx">TP  N°4</a></td>
+            <td style ="text-align:center ;">---</td>
+            <td style ="text-align:center ;"><a href="tp/tp4.pdf">TP  N°4</a></td>
+              <td style ="text-align:center ;">---</td>
+        </tr>
+                </tr>
+                <tr>
+            <td style ="text-align:center ;"><a href="tp/tp5.docx">TP  N°5</a><br> (<a href="tp/Texte%20Microsoft%20Word.docx">Texte de travail</a>)</td>
+            <td style ="text-align:center ;"><a href="tp/tp5.pdf">TP  N°5</a></td>
+        </tr>
+
+
+
+    
+</table>
+</p1>
+------------
+<p1>
+
+<table width="90%" border="2" bgcolor="#EFFDED" align="center" class="ret">
+    
+
+        <tr>
+            <th style ="text-align:center ;"><a href="#">QUIZ </a></th>
+        </tr>
+
+  
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/1/qcm1.html" target="_blank">QUIZ N°1</a></td>
+            
+
+        </tr>
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/2/qcm2.html" target="_blank">QUIZ N°2</a></td>
+           
+
+        </tr>
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/3/qcm3.html" target="_blank">QUIZ N°3</a></td>
+           
+        </tr>
+
+
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/4/qcm4.html" target="_blank">QUIZ N°4</a></td>
+           
+        </tr>
+
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/5/qcm5.html" target="_blank">QUIZ N°5</a></td>
+           
+        </tr>
+
+        <tr>
+            <td style ="text-align:center ;"><a href="qcm/6/qcm6.html" target="_blank">QUIZ N°6</a></td>
+           
+        </tr>
+    
+</table>
+</p1>
+
+
+
+<br>
+
+
+
+
+
+
+<BR>
+
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      Mohamedelyaagoubi2013@gmail.com<br>
+      MOHAMED ELYAGAGOUBI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+
+
+
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre3/evaluation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:42:45 GMT -->
+</html>

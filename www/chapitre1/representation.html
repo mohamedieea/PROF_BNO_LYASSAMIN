@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<HTML>
+
+<head>
+  <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA==" type="image/x-icon">
+  <title>II- Représentation de l'information - Système Informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset='utf-8'>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+
+  <style id="theme-pastel-complet">
+    :root {
+      --pastel-bg: #f4f7fb;
+      --pastel-surface: #ffffff;
+      --pastel-header: #dbeafe;
+      --pastel-menu-bg: #eef2ff;
+      --pastel-menu-hover: #dbeafe;
+      --pastel-border: #cbd5e1;
+      --pastel-text: #1e293b;
+      --pastel-link: #1d4ed8;
+    }
+
+    body,
+    .container,
+    .content,
+    .main,
+    main,
+    section,
+    article {
+      background-color: var(--pastel-bg) !important;
+      color: var(--pastel-text) !important;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+
+    /* Bandeaux, barres de navigation et menus déroulants */
+    header,
+    nav,
+    .header,
+    .banner,
+    .navbar,
+    .menu,
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    ul ul,
+    [class*="menu"],
+    [class*="nav"],
+    [class*="header"],
+    [class*="banner"],
+    [class*="dropdown"] {
+      background-color: var(--pastel-menu-bg) !important;
+      background-image: none !important;
+      color: var(--pastel-text) !important;
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Liens et éléments actifs dans les menus */
+    a,
+    nav a,
+    .menu a,
+    .dropdown a,
+    .dropdown-content a,
+    li a {
+      color: var(--pastel-text) !important;
+      background-color: transparent !important;
+    }
+
+    a:hover,
+    nav a:hover,
+    .menu a:hover,
+    .dropdown a:hover,
+    .dropdown-content a:hover,
+    li a:hover {
+      background-color: var(--pastel-menu-hover) !important;
+      color: #0f172a !important;
+    }
+
+    /* Grands titres bien visibles en gras */
+    .titre-section {
+      display: block;
+      font-size: 1.35em;
+      font-weight: 800 !important;
+      color: #1e3a8a !important;
+      background-color: #dbeafe;
+      border-left: 6px solid #1d4ed8;
+      padding: 8px 14px;
+      margin: 26px 0 14px 0;
+      border-radius: 4px;
+    }
+
+    .sous-titre-bloc {
+      display: inline-block;
+      font-size: 1.12em;
+      font-weight: 700 !important;
+      color: #1e3a8a !important;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    table, tr, td, th, .box, .cadre, .encadre {
+      border-color: var(--pastel-border) !important;
+    }
+
+    /* Sommaire en 2 colonnes sur toute la largeur */
+    .sommaire-tableau {
+      width: 100%;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 5px solid #1d4ed8;
+      border-radius: 6px;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    }
+
+    .sommaire-tableau td {
+      width: 50%;
+      vertical-align: top;
+      padding: 12px 20px;
+      border: none !important;
+    }
+
+    .sommaire-tableau td:first-child {
+      border-right: 1px dashed var(--pastel-border) !important;
+    }
+
+    .sommaire-tableau ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sommaire-tableau li {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.02em;
+    }
+
+    .sommaire-tableau a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .sommaire-tableau a:hover {
+      text-decoration: underline;
+    }
+
+    /* Encadrés pédagogiques adaptés au thème pastel */
+    .fiche-box {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    /* Bloc mis en valeur et coloré */
+    .bloc-accent {
+      background-color: #eef6ff !important;
+      border: 1.5px solid #93c5fd !important;
+      border-left: 6px solid #2563eb !important;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 22px 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    /* Cartes de distinction */
+    .carte-bloc {
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-left: 4px solid #3b82f6;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .liste-cours {
+      margin: 8px 0 14px 25px;
+      line-height: 1.75;
+    }
+
+    /* Gestion uniforme des images */
+    .illustration-bloc {
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .illustration-bloc img {
+      max-width: 460px !important;
+      width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+      border: 1px solid var(--pastel-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: inline-block;
+    }
+
+    /* Image large uniquement pour la table ASCII afin qu'elle reste lisible */
+    .illustration-bloc img.img-large {
+      max-width: 680px !important;
+    }
+
+    .legende {
+      font-size: 0.9em;
+      color: #475569;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Grille pour les 3 couches RVB + Résultat */
+    .rvb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 14px;
+      background-color: var(--pastel-surface);
+      border: 1px solid var(--pastel-border);
+      border-radius: 8px;
+    }
+
+    .rvb-item {
+      text-align: center;
+      max-width: 130px;
+    }
+
+    .rvb-item img {
+      max-width: 120px !important;
+      width: 100%;
+      height: auto !important;
+      border: 1px solid var(--pastel-border);
+      border-radius: 4px;
+    }
+
+    .symbole-rvb {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+  </style>
+<style id="theme-cours-2027">
+html body{background:#dfe9e8!important;color:#132b3a!important;font-family:"Segoe UI",system-ui,sans-serif!important;font-size:17px;line-height:1.7;max-width:980px;margin:16px auto!important;padding:0 16px 40px!important}
+html body .page-wrapper{background:transparent!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .barre-cours{width:auto!important;margin:0 0 20px!important;padding:12px!important;background:#10384a!important;border:0!important;border-bottom:6px solid #f0b63f!important;border-radius:14px}
+html body .barre-cours table{width:100%!important;border:0!important;background:transparent!important;margin:0!important;box-shadow:none!important}
+html body .barre-cours tr,html body .barre-cours td{border:0!important;background:transparent!important;padding:4px!important}
+html body .barre-cours nav{background:transparent!important}
+html body .barre-cours nav>ul{margin:0!important;padding:0!important;background:transparent!important}
+html body .barre-cours li.deroulant>a{display:block;background:#fff!important;color:#10384a!important;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+html body .barre-cours ul.sous{background:#fff!important;border:1px solid #b7cac8!important;box-shadow:0 10px 24px #0004;z-index:50}
+html body .barre-cours ul.sous a{color:#132b3a!important}
+html body .barre-cours ul.sous a:hover{background:#ffe8b5!important}
+html body .barre-cours td[width="10%"] a,html body .barre-cours>conteneur a{display:inline-block;color:#132b3a!important;background:#f0b63f!important;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:8px;white-space:nowrap}
+html body h1,html body h2,html body .titre-section{color:#fff!important;background:#0f766e!important;border:0!important;border-radius:10px;padding:10px 16px!important;font-size:1.35rem!important;margin:28px 0 14px!important}
+html body h1 *,html body h2 *,html body .titre-section *{color:#fff!important;text-decoration:none!important}
+html body h3{color:#0f5f59!important;background:#fff!important;border-left:6px solid #f0b63f!important;border-radius:0 8px 8px 0;padding:8px 14px!important;font-size:1.15rem!important;margin:24px 0 12px!important}
+html body h3 span{color:inherit!important;text-decoration:none!important;margin-left:0!important}
+html body p{margin:10px 0}
+html body blockquote{background:#fff!important;border-left:5px solid #0f766e;border-radius:8px;margin:14px 0!important;padding:8px 18px!important}
+html body table:not(.barre-cours table){border-collapse:collapse;background:#fff!important;max-width:100%}
+html body table:not(.barre-cours table) th{background:#cfe8e4!important;color:#10384a!important}
+html body table:not(.barre-cours table) th,html body table:not(.barre-cours table) td{border:1px solid #a9c4c1!important;padding:8px 12px!important}
+html body img{max-width:100%;height:auto;border-radius:8px}
+html body pre{background:#10262f!important;color:#e8f4f2!important;padding:14px;border-radius:10px;overflow-x:auto}
+html body pre *{color:inherit!important;background:transparent!important}
+html body .barre-cours ul.sous{display:none!important;position:absolute;left:0;right:0;margin:0!important;padding:6px!important;list-style:none!important;border-radius:8px}
+html body .barre-cours li.deroulant{position:relative;list-style:none!important;display:block;width:auto!important;float:none!important}
+html body .barre-cours li.deroulant:hover>ul.sous,html body .barre-cours li.deroulant:focus-within>ul.sous{display:block!important}
+html body .barre-cours ul.sous li{list-style:none!important;width:auto!important;float:none!important;text-align:left}
+html body .barre-cours ul.sous a{display:block;padding:7px 10px;text-decoration:none;border-radius:6px}
+html body p,html body li,html body blockquote{font-family:"Segoe UI",system-ui,sans-serif!important}
+@media(max-width:600px){html body{font-size:16px;padding:0 8px 24px!important}html body .barre-cours tr{display:flex;flex-wrap:wrap;justify-content:space-between}html body .barre-cours td{width:auto!important}html body .barre-cours td[bgcolor]{order:-1;width:100%!important}}
+@media print{html body .barre-cours{display:none}}
+</style>
+</head>
+
+<body>
+
+<!-- Barre de navigation harmonisée -->
+<div class="marge barre-cours"> 
+  <conteneur><a href="../../index.html"> Accueil </a></conteneur>
+  <table width="100%">
+    <tr>
+      <td width="10%"><a href="definitions.html">◄ Précédent</a></td>
+      <td bgcolor="#ff6f61" align="center" width="80%">
+        <nav>
+          <ul>
+            <li class="deroulant"><a> II- Représentation de l'information dans un système informatique &ensp;</a>
+              <ul class="sous">
+                <li><a href="definitions.html">I- Notions et définitions</a></li>
+                <li class="element"><a href="representation.html">II- Représentation de l'information dans un système informatique</a></li>
+                <li><a href="structure.html">III- Structure de base d'un système informatique</a></li>
+                <li><a href="carte_mere.html">IV- La carte mère</a></li>
+                <li><a href="logiciels.html">V- Les logiciels informatiques</a></li>
+                <li><a href="eval_syst.html">Évaluations</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </td>
+      <td width="10%"><a href="structure.html">Suivant ►</a></td>
+    </tr>
+  </table>
+</div>
+<br>
+
+<T2><strong>II- Représentation de l'information dans un système informatique</strong></T2><br>
+
+<div class="fiche-box">
+  • Une même information peut avoir plusieurs représentations très distinctes : le nombre <strong>quatre</strong>, <strong>4</strong> ou <strong>IV</strong>.<br>
+  • La représentation de l'information dans le monde réel est <strong class="mot">analogique</strong>, tandis que la représentation de l'information dans un système informatique est <strong class="mot">numérique</strong>.
+</div>
+
+<!-- Sommaire étendu sur 2 colonnes (1 et 2 à gauche ; 3, 4 et 5 à droite) -->
+<table class="sommaire-tableau">
+  <tr>
+    <td>
+      <ul>
+        <li><a href="#unites">1- Les unités de mesures</a></li>
+        <li><a href="#numeration">2- Les systèmes de numération</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><a href="#conv-bin">3- Conversion en binaire</a></li>
+        <li><a href="#conv-dec">4- Conversion en décimal</a></li>
+        <li><a href="#codage">5- Le codage de l'information</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- 1. Les unités de mesures -->
+<div id="unites" class="titre-section">1- Les unités de mesures</div>
+
+<div class="bloc-accent">
+  <p1>
+    L'information traitée par un système informatique ne peut avoir que deux états logiques : <strong>0</strong> ou <strong>1</strong> (appelés <strong class="mot">bits</strong>).
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>1 Octet</strong> = 8 bits</li>
+    <li><strong>1 Ko (Kilo-octet)</strong> = 1024 octets</li>
+    <li><strong>1 Mo (Méga-octet)</strong> = 1024 Ko</li>
+    <li><strong>1 Go (Giga-octet)</strong> = 1024 Mo</li>
+    <li><strong>1 To (Téra-octet)</strong> = 1024 Go</li>
+  </ul>
+</div>
+
+<!-- 2. Les systèmes de numération -->
+<div id="numeration" class="titre-section">2- Les systèmes de numération</div>
+
+<div class="carte-bloc">
+  <ul class="liste-cours">
+    <li><strong>a) Système binaire (b = 2) :</strong> C'est le système utilisé par la machine. Ce système comporte deux symboles : <strong>{0, 1}</strong>.</li>
+    <li><strong>b) Système décimal (b = 10) :</strong> C'est le système que nous utilisons quotidiennement. Il comporte dix symboles : <strong>{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</strong>.</li>
+  </ul>
+</div>
+
+<!-- 3. Conversion en binaire -->
+<div id="conv-bin" class="titre-section">3- Conversion en binaire</div>
+
+<div class="illustration-bloc">
+  <img src="img/Capture3.png" alt="Passage entre la base 2 et la base 10">
+  <div class="legende">Principe général du passage entre la base décimale (10) et la base binaire (2)</div>
+</div>
+
+<div class="fiche-box">
+  Le principe consiste à faire des <strong>divisions successives du nombre décimal sur 2</strong>, et prendre le reste de chaque division de bas en haut.<br>
+  <strong>Exemple :</strong>
+</div>
+
+<div class="illustration-bloc">
+  <img src="img/con_bin.png" alt="Exemple de division successive sur 2">
+</div>
+
+<!-- 4. Conversion en décimal -->
+<div id="conv-dec" class="titre-section">4- Conversion en décimal</div>
+
+<div class="fiche-box">
+  L'équivalent décimal d'un nombre binaire s'obtient par l'application de la formule polynomiale suivante :<br>
+  <strong>(N)<sub>10</sub> = a<sub>0</sub>×2<sup>0</sup> + a<sub>1</sub>×2<sup>1</sup> + a<sub>2</sub>×2<sup>2</sup> + ... + a<sub>n-1</sub>×2<sup>n-1</sup></strong> (avec a<sub>i</sub> ∈ {0, 1})<br>
+  <strong>Exemple :</strong>
+</div>
+
+<div class="illustration-bloc">
+  <img src="img/con_dec.png" alt="Exemple de conversion binaire vers décimal">
+</div>
+
+<!-- 5. Le codage de l'information -->
+<div id="codage" class="titre-section">5- Le codage de l'information</div>
+
+<div class="bloc-accent">
+  <strong>Définition :</strong> L'ordinateur ne manipule que des <strong>0</strong> et des <strong>1</strong> (langage binaire). Le <strong class="mot">codage de l'information</strong> est l'opération qui permet de convertir une information du monde réel (texte, image, son) en une suite de bits compréhensible et traitable par la machine.
+</div>
+
+<!-- 5.a Codage du texte -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">a) Le codage du texte (Code ASCII) :</span><br>
+  <p1>
+    Pour représenter un texte, chaque caractère (lettre, chiffre, symbole de ponctuation) est associé à un code numérique unique qui est ensuite converti en binaire.
+  </p1>
+  <ul class="liste-cours">
+    <li><strong>Le code ASCII standard (7 bits) :</strong> Permet de coder 2<sup>7</sup> = <strong>128 caractères</strong> (de 0 à 127), suffisants pour l'alphabet anglais, les chiffres et les symboles de base.</li>
+    <li><strong>Le code ASCII étendu (8 bits / 1 octet) :</strong> Permet de coder 2<sup>8</sup> = <strong>256 caractères</strong> (de 0 à 255), ajoutant les caractères accentués (é, è, à, ç...) et des symboles spéciaux.</li>
+    <li><em>Remarque : Aujourd'hui, on utilise le standard universel <strong>UTF-8 (Unicode)</strong> pour supporter toutes les langues du monde (arabe, français, chinois, émojis...).</em></li>
+  </ul>
+
+  <div class="illustration-bloc">
+    <img src="img/Image7.png" alt="Table complète du code ASCII" class="img-large">
+    <div class="legende">Table complète du code ASCII (Standard 7 bits et Étendu 8 bits)</div>
+  </div>
+</div>
+
+<!-- 5.b Codage des images -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">b) Le codage des images (Modèle RVB / RGB) :</span><br>
+  <p1>
+    Une image numérique est composée d'une grille de petits points lumineux appelés <strong class="mot">pixels</strong> (<em>Picture Elements</em>). Dans le système <strong class="mot">RVB</strong> (Rouge, Vert, Bleu — ou <em>RGB</em> en anglais), la couleur de chaque pixel est obtenue par le mélange de trois couleurs primaires :
+  </p1>
+
+  <div class="rvb-grid">
+    <div class="rvb-item">
+      <img src="img/Image3.png" alt="Composante Rouge">
+      <div class="legende">Rouge (R)</div>
+    </div>
+    <div class="symbole-rvb">+</div>
+    <div class="rvb-item">
+      <img src="img/Image4.png" alt="Composante Bleue">
+      <div class="legende">Bleu (B)</div>
+    </div>
+    <div class="symbole-rvb">+</div>
+    <div class="rvb-item">
+      <img src="img/Image5.png" alt="Composante Verte">
+      <div class="legende">Vert (V)</div>
+    </div>
+    <div class="symbole-rvb">➔</div>
+    <div class="rvb-item">
+      <img src="img/Image6.png" alt="Image finale en couleur">
+      <div class="legende"><strong>Image finale (RVB)</strong></div>
+    </div>
+  </div>
+
+  <p1>
+    <strong>Codage sur 24 bits (Couleurs vraies) :</strong> Chaque composante (Rouge, Vert, Bleu) est codée sur <strong>8 bits (1 octet)</strong>, ce qui offre 2<sup>8</sup> = <strong>256 niveaux d'intensité</strong> (de 0 à 255). Un pixel nécessite donc 3 × 8 = <strong>24 bits</strong> (plus de 16,7 millions de couleurs).
+  </p1>
+
+  <div class="illustration-bloc">
+    <img src="img/Capture4.png" alt="Dégradé des 256 niveaux de Rouge, Vert et Bleu sur 8 bits">
+    <div class="legende">Les 256 nuances (de 0 à 255) pour chacune des trois couleurs primaires codées sur 8 bits</div>
+  </div>
+
+  <p1>
+    <strong>Comment un appareil photo ou un téléphone capture-t-il une image ?</strong><br>
+    Le capteur de la caméra reçoit la lumière (les photons) à travers des filtres rouges, verts et bleus. Chaque capteur mesure l'intensité lumineuse reçue et la convertit en une valeur numérique comprise entre 0 et 255, puis en binaire :
+  </p1>
+
+  <div class="illustration-bloc">
+    <img src="img/Capture5.png" alt="Fonctionnement du capteur d'une caméra">
+    <div class="legende">Conversion de la lumière captée par les capteurs en valeurs RVB puis en binaire</div>
+  </div>
+</div>
+
+<!-- 5.c Codage du son -->
+<div class="carte-bloc">
+  <span class="sous-titre-bloc">c) Le codage du son (Numérisation) :</span><br>
+  <p1>
+    Dans la nature, le son est une onde acoustique continue (signal <strong>analogique</strong>). Pour le stocker ou le traiter sur ordinateur, il doit être transformé en signal <strong>numérique</strong> en suivant trois étapes :
+  </p1>
+  <ol class="liste-cours">
+    <li><strong>La captation :</strong> Le microphone capte les vibrations de l'air et les transforme en un signal électrique analogique.</li>
+    <li><strong>L'échantillonnage et la quantification (CAN / ADC) :</strong> Le <em>Convertisseur Analogique-Numérique</em> prélève des mesures à intervalles réguliers et associe à chaque mesure une valeur numérique.</li>
+    <li><strong>Le codage binaire :</strong> Chaque valeur numérique est traduite en binaire (0 et 1) pour former le fichier audio final.</li>
+  </ol>
+
+  <div class="illustration-bloc">
+    <img src="img/Image8.png" alt="Le voyage d'un son : du signal analogique au codage numérique">
+    <div class="legende">Les étapes de la numérisation d'un son (Source, Microphone, Convertisseur ADC, Flux de bits)</div>
+  </div>
+</div>
+
+<br><br><br>
+<p>-</p>
+<p>-</p>
+
+<footer>
+  Mohamedelyaagoubi2013@gmail.com<br>
+  MOHAMED EL YAAGOUBI <strong class="mot2">##</strong> Lycée Bnou Alyassamine <strong class="mot2">##</strong> Taza
+</footer>
+
+</body>
+</HTML>

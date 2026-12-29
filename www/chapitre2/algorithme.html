@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<HTML>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/algorithme.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:17:59 GMT -->
+<head>
+  <title>Algorithmique et Programmation</title>
+        <!-- Des choses -->
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <link rel="stylesheet" media="screen" type="text/css" title="css" href="cours.css" />
+        <!--Encore des choses -->
+
+
+<style id="theme-pastel-complet">
+  :root {
+    --pastel-bg: #f4f7fb;
+    --pastel-surface: #ffffff;
+    --pastel-header: #dbeafe;
+    --pastel-menu-bg: #eef2ff;
+    --pastel-menu-hover: #dbeafe;
+    --pastel-border: #cbd5e1;
+    --pastel-text: #1e293b;
+    --pastel-link: #1d4ed8;
+  }
+
+  body,
+  .container,
+  .content,
+  .main,
+  main,
+  section,
+  article {
+    background-color: var(--pastel-bg) !important;
+    color: var(--pastel-text) !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  /* Bandeaux, barres de navigation et menus déroulants */
+  header,
+  nav,
+  .header,
+  .banner,
+  .navbar,
+  .menu,
+  .dropdown,
+  .dropdown-menu,
+  .dropdown-content,
+  ul ul,
+  [class*="menu"],
+  [class*="nav"],
+  [class*="header"],
+  [class*="banner"],
+  [class*="dropdown"] {
+    background-color: var(--pastel-menu-bg) !important;
+    background-image: none !important;
+    color: var(--pastel-text) !important;
+    border-color: var(--pastel-border) !important;
+  }
+
+  /* Liens et éléments actifs dans les menus */
+  a,
+  nav a,
+  .menu a,
+  .dropdown a,
+  .dropdown-content a,
+  li a {
+    color: var(--pastel-text) !important;
+    background-color: transparent !important;
+  }
+
+  a:hover,
+  nav a:hover,
+  .menu a:hover,
+  .dropdown a:hover,
+  .dropdown-content a:hover,
+  li a:hover {
+    background-color: var(--pastel-menu-hover) !important;
+    color: #0f172a !important;
+  }
+
+  /* Titres et tableaux */
+  h1, h2, h3, h4, th {
+    color: #1e3a8a !important;
+  }
+
+  table, tr, td, th, .box, .cadre, .encadre {
+    border-color: var(--pastel-border) !important;
+  }
+</style>
+<style id="theme-cours-2027">
+html body{background:#dfe9e8!important;color:#132b3a!important;font-family:"Segoe UI",system-ui,sans-serif!important;font-size:17px;line-height:1.7;max-width:980px;margin:16px auto!important;padding:0 16px 40px!important}
+html body .page-wrapper{background:transparent!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .barre-cours{width:auto!important;margin:0 0 20px!important;padding:12px!important;background:#10384a!important;border:0!important;border-bottom:6px solid #f0b63f!important;border-radius:14px}
+html body .barre-cours table{width:100%!important;border:0!important;background:transparent!important;margin:0!important;box-shadow:none!important}
+html body .barre-cours tr,html body .barre-cours td{border:0!important;background:transparent!important;padding:4px!important}
+html body .barre-cours nav{background:transparent!important}
+html body .barre-cours nav>ul{margin:0!important;padding:0!important;background:transparent!important}
+html body .barre-cours li.deroulant>a{display:block;background:#fff!important;color:#10384a!important;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+html body .barre-cours ul.sous{background:#fff!important;border:1px solid #b7cac8!important;box-shadow:0 10px 24px #0004;z-index:50}
+html body .barre-cours ul.sous a{color:#132b3a!important}
+html body .barre-cours ul.sous a:hover{background:#ffe8b5!important}
+html body .barre-cours td[width="10%"] a,html body .barre-cours>conteneur a{display:inline-block;color:#132b3a!important;background:#f0b63f!important;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:8px;white-space:nowrap}
+html body h1,html body h2,html body .titre-section{color:#fff!important;background:#0f766e!important;border:0!important;border-radius:10px;padding:10px 16px!important;font-size:1.35rem!important;margin:28px 0 14px!important}
+html body h1 *,html body h2 *,html body .titre-section *{color:#fff!important;text-decoration:none!important}
+html body h3{color:#0f5f59!important;background:#fff!important;border-left:6px solid #f0b63f!important;border-radius:0 8px 8px 0;padding:8px 14px!important;font-size:1.15rem!important;margin:24px 0 12px!important}
+html body h3 span{color:inherit!important;text-decoration:none!important;margin-left:0!important}
+html body p{margin:10px 0}
+html body blockquote{background:#fff!important;border-left:5px solid #0f766e;border-radius:8px;margin:14px 0!important;padding:8px 18px!important}
+html body table:not(.barre-cours table){border-collapse:collapse;background:#fff!important;max-width:100%}
+html body table:not(.barre-cours table) th{background:#cfe8e4!important;color:#10384a!important}
+html body table:not(.barre-cours table) th,html body table:not(.barre-cours table) td{border:1px solid #a9c4c1!important;padding:8px 12px!important}
+html body img{max-width:100%;height:auto;border-radius:8px}
+html body pre{background:#10262f!important;color:#e8f4f2!important;padding:14px;border-radius:10px;overflow-x:auto}
+html body pre *{color:inherit!important;background:transparent!important}
+html body .barre-cours ul.sous{display:none!important;position:absolute;left:0;right:0;margin:0!important;padding:6px!important;list-style:none!important;border-radius:8px}
+html body .barre-cours li.deroulant{position:relative;list-style:none!important;display:block;width:auto!important;float:none!important}
+html body .barre-cours li.deroulant:hover>ul.sous,html body .barre-cours li.deroulant:focus-within>ul.sous{display:block!important}
+html body .barre-cours ul.sous li{list-style:none!important;width:auto!important;float:none!important;text-align:left}
+html body .barre-cours ul.sous a{display:block;padding:7px 10px;text-decoration:none;border-radius:6px}
+html body p,html body li,html body blockquote{font-family:"Segoe UI",system-ui,sans-serif!important}
+@media(max-width:600px){html body{font-size:16px;padding:0 8px 24px!important}html body .barre-cours tr{display:flex;flex-wrap:wrap;justify-content:space-between}html body .barre-cours td{width:auto!important}html body .barre-cours td[bgcolor]{order:-1;width:100%!important}}
+@media print{html body .barre-cours{display:none}}
+</style>
+</head> 
+  
+<body>
+
+
+
+
+
+
+
+<center>
+
+<div class="marge barre-cours"> 
+<conteneur><a href="../../index.html"> Accueil </a></conteneur>
+<table width="100%">
+  <tr>
+    <td width="10%">&nbsp;</td>
+   <td bgcolor="#ff6f61" align="center" width="80%">
+  <nav>
+  <ul>
+    <li class="deroulant" ><a > I- Qu’est-ce qu’un algorithme ? &ensp;</a>
+      <ul class="sous">
+        <li class="element"><a href="algorithme.html">I- Qu’est-ce qu’un algorithme ?</a></li>
+        <li ><a href="donnees.html">II- Notions de données</a></li>
+        <li><a href="structure.html">III- Structure d’un algorithme</a></li>
+        <li ><a href="instructionsdebase.html">IV- Les instructions de base</a></li>
+        <li><a href="instructionscontrole.html">V- Structure de contrôle de base</a></li>
+        <li><a href="ide.html">Les mots clés + Compilateurs Python</a></li>
+        <li><a href="evaluations.html">évaluations</a></li>
+      </ul>
+    </li>
+   
+  </ul>
+  </td>
+    <td width="10%"><a href="donnees.html">Suivant ►</a></td>
+  </tr>
+</table></div>
+<br>
+</center>
+
+
+
+<conteneur> <a href="ch2cours/definitions.pdf"><img src="../telecharger.png" ></a></conteneur>
+
+
+<div style="background:#e0ecff;border:3PX double black;border-radius:10px;-moz-border-radius:10px;-webkit-border-radius:10px;width:90%;margin:2%;">
+
+<ul>
+  <li>▼ <strong class="mot5" >Qu’est-ce qu’un algorithme ?</strong>
+<ul>
+  <li > <strong class="mot4">► Activité</strong></li>
+  <li > <strong class="mot4">► Notion d’algorithme</strong></li>
+  <li><strong class="mot4">► Programme informatique</strong></li>
+  <li><strong class="mot4">► Langage de programmation</strong></li>
+
+</ul>
+</li>
+</ul>
+</div>
+<hr><br>
+<h3><strong><span style="text-decoration:underline;"><span style="color:#000080;">I) Qu’est-ce qu’un algorithme ?</span></span></strong></h3>
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">1. Activité</span></span></strong></h3>
+<p class="retrait2", style="text-align:justify;">Donner l’ensembles des étapes à suivre par ordre pour calculer la somme de deux nombres. <br>Supposons qu’on veut faire par une machine l’addition de deux nombres A et B<br>Le résultat de cette addition sera appelé S.</p>
+
+
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="text-decoration:underline;"><span style="color:#000080;"><span style="text-align:center;">Réponse</span></span></span></strong></p>
+
+
+
+<p class="marge3"> 
+
+► Entrer la valeur A<br>
+► Entrer la valeur B<br>
+► Calculer la somme de A et B : (S=A+B)<br>
+► Afficher le contenu de S<br>
+</p>
+
+<p style="text-align: center; font-size:1.2em ;"><strong><span style="text-decoration:underline;"><span style="color:#000080;"><span style="text-align:center;">Conclusion</span></span></span></strong></p>
+
+<blockquote>
+<p class="retrait2", style="text-align:justify;">•  Les étapes précédentes sont appelées un algorithme <br></p>
+<p class="retrait2", style="text-align:justify;">•  Chaque algorithme est caractérisé par trois phases : <br></p>
+<p class="retrait4", style="text-align:justify;">-  Les données à fournir (entrées) ; <br></p>
+<p class="retrait4", style="text-align:justify;">- Les instructions à exécuter ;<br></p>
+<p class="retrait4", style="text-align:justify;">- Les résultats à produire (sorties) ;<br></p>
+
+</blockquote>
+
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">2. Notions d’algorithme</span></span></strong></h3>
+
+
+
+<p class="retrait2", style="text-align:justify;"><span style="font-weight:bold;">Un Algorithme </span> est une suite finie d’instructions élémentaires (règles), qui s’appliquent dans un ordre déterminé à un nombre fini de données pour fournir un résultat. <br>
+
+
+
+
+<p><p1><span style="font-style: italic; font-family: Farmhouse;font-weight: bold; background-color : #e0ecff;">‼ Le mot algorithme est dérivé du mathématicien arabe AL-Khawarizmi.</span></p1></p><br>
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">3. Programme informatique</span></span></strong></h3>
+
+
+
+<p class="retrait2", style="text-align:justify;"><span style="font-weight:bold;">Programme informatique </span> est un ensemble d'instructions et d'opérations destinées à être exécutées par un ordinateur pour résoudre un problème. <br>
+
+
+
+
+
+
+
+
+<h3><strong><span style="text-decoration:underline; margin-left: 20px;"><span style="color:blue;">4. Langage de programmation</span></span></strong></h3>
+
+
+
+<p class="retrait2", style="text-align:justify;"><span style="font-weight:bold;">Un Langage de programmation </span> est un ensemble des mots, des règles et des signes utilisés pour écrire des instructions (programme) destinées à un ordinateur. <br>
+
+
+
+
+<span style="text-decoration:underline;color:#0000ff;margin-left: 30px; font-weight: bold;">exemple:</span>
+
+<p class="retrait2", style="text-align:justify;"><span style="font-weight:bold;">Pascale, Paython, C, PHP, Java, VB, ….
+</span> </p><br>
+
+
+
+
+
+<BR>
+
+<hr>
+
+<p style="text-align:center;"> ◄<span style="color:#1e293b000;background:#e0ecff;"> Précèdent </span> <span style="color:#1e293b000;"><strong>///</strong></span> <a href="donnees.html"> <span style="color:#1e293b000;background:#e0ecff;">Suivant </span></a>►</p>
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<p></p>
+
+
+    <footer>
+      Mohamedelyaagoubi2013@gmail.com<br>
+      MOHAMED ELYAGAGOUBI <strong class="mot2" >##</strong> Lycée bnou alyassamine <strong class="mot2" >##</strong> Taza
+    </footer>
+
+
+</body>
+
+<!-- Mirrored from infotc.6te.net/chapitre2/algorithme.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 31 Oct 2023 18:18:01 GMT -->
+</html>
