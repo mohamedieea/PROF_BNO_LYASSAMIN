@@ -1,0 +1,13 @@
+{
+  "module": "www/chapitre4/qcm/1",
+  "code_fixes": [
+    [
+      "javascript/ludiscapea432.js",
+      "Correction getMinimalBilan + gardes obj + affectations getX/getY",
+      "Corrigé"
+    ]
+  ],
+  "copied_from_pool": 0,
+  "rebuilt_assets": 0,
+  "assets": []
+}

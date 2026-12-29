@@ -1,0 +1,103 @@
+{
+  "module": "www/chapitre4/qcm/2",
+  "pages_count": 15,
+  "code_fixes": [
+    "javascript/ludiscaped14b.js: gardes JS appliquees"
+  ],
+  "images_copied": 0,
+  "images_generated": 25,
+  "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\2_corrige.zip",
+  "questions_summary": [
+    {
+      "page": 1,
+      "texts": [
+        "1/10: Que signifie ce bouton:"
+      ],
+      "qcm_answers": [
+        "fusionner les cellules choisies"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 2,
+      "texts": [
+        "2/10 : Que signifie ce bouton:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Aligner le texte dans une cellule"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 3,
+      "texts": [
+        "3/10: Que signifie ce bouton :",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Encadrer les cellules choisies"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 4,
+      "texts": [
+        "4/10: Que signifie ce bouton:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Couleur de remplissage"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 6,
+      "texts": [
+        "6/10: La mise en forme conditionnelle est une mise en forme qui s’applique aux cellules sous condition:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "VRAI"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 7,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "7/10: La mise en forme conditionnelle permet de:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "modifier La couleur de fond de la cellule.",
+        "modifier la bordure de la cellule."
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 8,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "8/10: les formes appliquées Ã la plage G2:I6 sont :",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "Fusionnement",
+        "Alignement"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 10,
+      "texts": [
+        "10/10: c’est elle qui reçoit les chiffres et les lettres tapés au clavier, il s’agit de :",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "cellule"
+      ],
+      "input_answers": []
+    }
+  ]
+}

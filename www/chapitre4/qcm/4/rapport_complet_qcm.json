@@ -1,0 +1,113 @@
+{
+  "module": "www/chapitre4/qcm/4",
+  "pages_count": 15,
+  "code_fixes": [
+    "javascript/ludiscape17d0.js: gardes JS appliquees"
+  ],
+  "images_copied": 0,
+  "images_generated": 24,
+  "zip_archive": "C:\\Users\\mohamed\\Documents\\GitHub\\PROF_BNO_LYASSAMIN\\www\\chapitre4\\qcm\\4_corrige.zip",
+  "questions_summary": [
+    {
+      "page": 1,
+      "texts": [
+        "1/10: Permet d’additionner une série de valeurs, il s’agit de :"
+      ],
+      "qcm_answers": [
+        "Fonction Somme"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 2,
+      "texts": [
+        "2/10: Remplissez les zones vides:",
+        "- La fonction qui affiche la valeur la plus petite parmi une liste de valeur appelée:",
+        "- La fonction qui affiche la valeur la plus grande parmi une liste de valeur appelée:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [],
+      "input_answers": [
+        "min",
+        "max"
+      ]
+    },
+    {
+      "page": 3,
+      "texts": [
+        "3/10: Additionne des valeurs basées sur une condition donnée, il s’agit de:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "somme.si"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 4,
+      "texts": [
+        "4/10: compte des valeurs suivant un critÃ¨re donné, il s’agit de:",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "nb.si"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 5,
+      "texts": [
+        "ATTENTION, plusieurs réponses sont possibles",
+        "5/10: la formule qui permet de calculer la moyenne des cellules allant de A1 Ã D1 est:",
+        "=MOYENNE(A1;B1;C1;D1)",
+        "=MOYENNE(A1,B1,C1,D1)",
+        "=MOYENNE(A1,D1)",
+        "=MOYENNE(A1:D1)",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "",
+        ""
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 7,
+      "texts": [
+        "7/10: la fonction = somme(A1,D1) renvoie la valeur?",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "3"
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 8,
+      "texts": [
+        "8/10: la moyenne de l’élÃ¨ve se trouve en E1, laquelle de ces formules indique la situation ( Réussi ou échoué ) :",
+        "=SI(E1<10; \"échoué\" ; \"Réussi\" )",
+        "=SI(E1>=10; \"Réussi\" ; \"échoué\" )",
+        "=SI(E1<10, \"échoué\" , \"Réussi\" )",
+        "=SI(E1<10 ; échoué ; Réussi )",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "",
+        ""
+      ],
+      "input_answers": []
+    },
+    {
+      "page": 9,
+      "texts": [
+        "09/10: quel est le résultat de la formule =NB.SI(A1:F1;\">10\") :",
+        "LycÃ©e bnou alyassamine / quiz Excel"
+      ],
+      "qcm_answers": [
+        "3"
+      ],
+      "input_answers": []
+    }
+  ]
+}
