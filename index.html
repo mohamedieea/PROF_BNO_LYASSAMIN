@@ -1,314 +1,192 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cours INFO — Tronc Commun | Lycée Ibn Al-Yassamine</title>
-  <link rel="stylesheet" href="index.css" />
-  <style>
-    .auto-eval-btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background-color: #10b981;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-    .auto-eval-btn:hover {
-      background-color: #059669;
-    }
-    .apk-download-btn {
-      display: inline-block;
-      margin-top: 14px;
-      margin-left: 10px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-    .apk-download-btn:hover {
-      background-color: #1d4ed8;
-    }
-    .chapter-btn {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      margin-top: 8px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      background-color: #f9fafb;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-    .chapter-list {
-      display: none;
-      padding-left: 16px;
-      margin-top: 6px;
-    }
-    .chapter-block.open .chapter-list {
-      display: block;
-    }
-    .subMenu {
-      display: none;
-    }
-    .module-card.open .subMenu {
-      display: block;
-    }
-    .empty-note {
-      font-size: 0.9rem;
-      color: #6b7280;
-      font-style: italic;
-      padding: 6px 0;
-    }
-    #menu-accordeon a.active-link,
-    #menu-accordeon li.active-item > a {
-      display: inline-block;
-      background-color: #16a34a;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      border-left: 4px solid #14532d;
-      text-decoration: none;
-    }
-    #menu-accordeon a.active-link:hover,
-    #menu-accordeon li.active-item > a:hover {
-      background-color: #15803d;
-      color: #ffffff;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours d’informatique, Tronc Commun | Lycée Ibn Al-Yassamine</title>
+<meta name="description" content="Cours, travaux pratiques et évaluations d’informatique pour le Tronc Commun, Lycée Ibn Al-Yassamine, Taza.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f5f4;--card:#fff;--ink:#132b3a;--muted:#536873;--line:#d5dfdd;--hero:#10384a;--gold:#f0b63f;--m1:#0f766e;--m2:#2558b8;--m3:#8a3f9e;--m4:#8a6412}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e191f;--card:#16252d;--ink:#e6eff1;--muted:#9db1ba;--line:#2b404a;--hero:#0b2a38;--m1:#4fd1c0;--m2:#8ab0ff;--m3:#dc9bec;--m4:#e6bd62}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Readex Pro",system-ui,sans-serif}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.hero{background:var(--hero);color:#fff;padding:40px 0;border-bottom:6px solid var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(1.8rem,4.5vw,2.9rem);line-height:1.15;margin:8px 0 14px}
+.hero p{margin:0;max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+.btn.main{background:var(--gold);color:#132b3a}
+.btn:hover{filter:brightness(1.1);text-decoration:underline}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:120px 120px 10px 10px}
+figcaption{font-size:.85rem;text-align:center;margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:28px auto 8px}
+.tools input{flex:1 1 240px;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tools button{font:inherit;padding:11px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;padding:16px 0 40px}
+.col{display:grid;gap:20px}
+.module{--c:var(--m1);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;overflow:hidden}
+.m2{--c:var(--m2)}.m3{--c:var(--m3)}.m4{--c:var(--m4)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--c)}
+details[open]>summary::after{content:"−"}
+.module>summary{padding:18px}
+h2{font-size:1.15rem;margin:0;color:var(--c)}
+summary small{display:block;color:var(--muted);font-size:.85rem}
+.body{padding:0 18px 18px}
+.chapter{border-top:1px solid var(--line)}
+.chapter>summary{padding:12px 0;font-weight:500}
+ul{list-style:none;margin:0 0 8px;padding:0}
+li a{display:block;padding:9px 12px;margin:3px 0;border-left:3px solid var(--c);border-radius:0 6px 6px 0;background:var(--bg);text-decoration:none}
+li a:hover{background:var(--c);color:var(--card)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+[hidden]{display:none!important}
+#none{grid-column:1/-1;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:760px){.hero .wrap,main{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-content">
-      <span class="badge">Tronc Commun Lettres &amp; Sciences</span>
-      <h1>Portail des cours d'Informatique</h1>
-      <p>Cours, exercices, évaluations et travaux pratiques (TP) organisés par module et chapitre.</p>
-      <a href="https://mohamedieea.github.io/Gestion-Notes-2027/eleve.html"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="auto-eval-btn">
-        🎓 Espace Élève (Auto-évaluation / Quiz)
-      </a>
-      <a href="www/cours.apk"
-         download="cours.apk"
-         class="apk-download-btn">
-        📱 Télécharger l'application (cours.apk)
-      </a>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span>Tronc Commun Lettres et Sciences</span>
+      <h1>Portail des cours d’informatique</h1>
+      <p>Retrouvez vos leçons, travaux pratiques et évaluations. Choisissez un module ou cherchez un sujet, par exemple « Excel » ou « algorithme ».</p>
+      <div class="actions">
+        <a class="btn main" href="https://mohamedieea.github.io/Gestion-Notes-2027/eleve.html" target="_blank" rel="noopener noreferrer">Faire un quiz (Espace élève)</a>
+        <a class="btn" href="www/cours.apk" download="cours.apk">Télécharger l’application (APK)</a>
+      </div>
     </div>
-    <figure class="hero-media">
-      <img src="lycee.jpg" alt="Lycée Ibn Al-Yassamine à Taza" />
-      <figcaption>Lycée Ibn Al-Yassamine — Taza</figcaption>
+    <figure>
+      <img src="lycee.jpg" alt="Lycée Ibn Al-Yassamine à Taza" onerror="this.parentElement.hidden=true">
+      <figcaption>Lycée Ibn Al-Yassamine, Taza</figcaption>
     </figure>
-  </header>
+  </div>
+</header>
 
-  <main class="dashboard" id="menu-accordeon">
-    <div class="column left-column">
-      <section class="module-card">
-        <button class="module-header" type="button" aria-expanded="false">
-          <span>Module 1 : Systèmes Informatiques</span>
-          <span class="toggle-icon">+</span>
-        </button>
-        <div class="subMenu">
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 1 : Notions et représentation de l’information</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/chapitre1/definitions.html">Notions et définitions</a></li>
-              <li><a href="www/chapitre1/representation.html">Représentation de l’information dans un système informatique</a></li>
-            </ul>
-          </div>
+<div class="wrap tools">
+  <input type="search" id="q" placeholder="Chercher une leçon" aria-label="Chercher une leçon">
+  <button type="button" id="all">Tout ouvrir</button>
+</div>
 
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 2 : Structure et carte mère</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/chapitre1/structure.html">Structure de base d'un système informatique</a></li>
-              <li><a href="www/chapitre1/carte_mere.html">La carte mère</a></li>
-            </ul>
-          </div>
-
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 3 : Types de logiciels et évaluations</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/chapitre1/logiciels.html">Les types de logiciels</a></li>
-              <li><a href="www/chapitre1/eval_syst.html">Évaluations</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="module-card">
-        <button class="module-header" type="button" aria-expanded="false">
-          <span>Module 2 : Logiciels</span>
-          <span class="toggle-icon">+</span>
-        </button>
-        <div class="subMenu">
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 1 : Système d'exploitation (6h)</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/systeme_exploitation/seance1_notions_roles.html">Séance 1 (1h) — Notions, historique Windows &amp; TP1 (Bureau)</a></li>
-              <li><a href="www/systeme_exploitation/seance2_explorateur_windows.html">Séance 2 (1h) — Fenêtres, barre des tâches, Explorateur &amp; TP2</a></li>
-              <li><a href="www/systeme_exploitation/seance3_dossiers_fichiers.html">Séance 3 (1h) — Notion de dossier et de fichier &amp; TP3 (Structure)</a></li>
-              <li><a href="www/systeme_exploitation/seance4_operations_fichiers.html">Séance 4 (1h) — Opérations sur dossiers et fichiers &amp; TP4</a></li>
-              <li><a href="www/systeme_exploitation/seance5_gestion_bureau.html">Séance 5 (1h) — La gestion du Bureau &amp; TP5</a></li>
-              <li><a href="www/systeme_exploitation/seance6_evaluation.html">Séance 6 (1h) — Évaluation</a></li>
-            </ul>
-          </div>
-
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 2 : Traitement des textes (MS Word 2016)</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/chapitre3/fenetre.html">La fenêtre de l’application</a></li>
-              <li><a href="www/chapitre3/mise_en_forme.html">Mise en forme des textes et des paragraphes</a></li>
-              <li><a href="www/chapitre3/tableau.html">Insertion des tableaux</a></li>
-              <li><a href="www/chapitre3/les_formes.html">Formes, images, WordArt et SmartArt</a></li>
-              <li><a href="www/chapitre3/mise_en_page.html">Lettrine, puces, numéros, symboles et équations</a></li>
-              <li><a href="www/chapitre3/mise_en_page2.html">Mise en page, arrière-plan, en-tête et pied de page</a></li>
-              <li><a href="www/chapitre3/table_des_matieres.html">Table des matières</a></li>
-              <li><a href="www/chapitre3/evaluation.html">Évaluations</a></li>
-            </ul>
-          </div>
-
-          <div class="chapter-block">
-            <button class="chapter-btn" type="button" aria-expanded="false">
-              <span>Chapitre 3 : Tableurs (MS Excel 2016)</span>
-              <span class="chapter-icon">+</span>
-            </button>
-            <ul class="chapter-list">
-              <li><a href="www/chapitre4/definitions.html">Définitions</a></li>
-              <li><a href="www/chapitre4/gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
-              <li><a href="www/chapitre4/gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
-              <li><a href="www/chapitre4/format_cellule.html">Mise en forme des cellules</a></li>
-              <li><a href="www/chapitre4/formules.html">Formules et références</a></li>
-              <li><a href="www/chapitre4/fonction.html">Les fonctions</a></li>
-              <li><a href="www/chapitre4/graphe.html">Représentations graphiques des données</a></li>
-              <li><a href="www/chapitre4/evaluations.html">Évaluations</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
+<main class="wrap" id="menu-accordeon">
+<div class="col">
+  <details class="module m1">
+    <summary><div><h2>Module 1 : Systèmes informatiques</h2><small>Information, matériel et logiciels</small></div></summary>
+    <div class="body">
+      <details class="chapter"><summary>Chapitre 1 : Notions et représentation de l’information</summary><ul>
+        <li><a href="www/chapitre1/definitions.html">Notions et définitions</a></li>
+        <li><a href="www/chapitre1/representation.html">Représentation de l’information dans un système informatique</a></li>
+      </ul></details>
+      <details class="chapter"><summary>Chapitre 2 : Structure et carte mère</summary><ul>
+        <li><a href="www/chapitre1/structure.html">Structure de base d’un système informatique</a></li>
+        <li><a href="www/chapitre1/carte_mere.html">La carte mère</a></li>
+      </ul></details>
+      <details class="chapter"><summary>Chapitre 3 : Types de logiciels et évaluations</summary><ul>
+        <li><a href="www/chapitre1/logiciels.html">Les types de logiciels</a></li>
+        <li><a href="www/chapitre1/eval_syst.html">Évaluations du module 1</a></li>
+      </ul></details>
     </div>
+  </details>
 
-    <div class="column right-column">
-      <section class="module-card">
-        <button class="module-header" type="button" aria-expanded="false">
-          <span>Module 3 : Algorithmique et Programmation</span>
-          <span class="toggle-icon">+</span>
-        </button>
-        <ul class="subMenu">
-          <li><a href="www/chapitre2/algorithme.html">Qu’est-ce qu’un algorithme ?</a></li>
-          <li><a href="www/chapitre2/donnees.html">Notions de données</a></li>
-          <li><a href="www/chapitre2/structure.html">Structure d’un algorithme</a></li>
-          <li><a href="www/chapitre2/instructionsdebase.html">Les instructions de base</a></li>
-          <li><a href="www/chapitre2/instructionscontrole.html">Structures de contrôle de base</a></li>
-          <li><a href="www/chapitre2/ide.html">Mots clés et compilateurs Python</a></li>
-          <li><a href="www/chapitre2/evaluations.html">Évaluations</a></li>
-        </ul>
-      </section>
-
-      <section class="module-card">
-        <button class="module-header" type="button" aria-expanded="false">
-          <span>Module 4 : Réseaux informatiques</span>
-          <span class="toggle-icon">+</span>
-        </button>
-        <div class="subMenu">
-          <p class="empty-note">Module en préparation (dossier <code>www/reseau</code> prêt).</p>
-        </div>
-      </section>
+  <details class="module m2">
+    <summary><div><h2>Module 2 : Logiciels</h2><small>Windows, Word 2016 et Excel 2016</small></div></summary>
+    <div class="body">
+      <details class="chapter"><summary>Chapitre 1 : Système d’exploitation (6 h)</summary><ul>
+        <li><a href="www/systeme_exploitation/seance1_notions_roles.html">Séance 1 (1 h) : notions, historique de Windows et TP1 (Bureau)</a></li>
+        <li><a href="www/systeme_exploitation/seance2_explorateur_windows.html">Séance 2 (1 h) : fenêtres, barre des tâches, Explorateur et TP2</a></li>
+        <li><a href="www/systeme_exploitation/seance3_dossiers_fichiers.html">Séance 3 (1 h) : dossiers et fichiers, TP3 (structure)</a></li>
+        <li><a href="www/systeme_exploitation/seance4_operations_fichiers.html">Séance 4 (1 h) : opérations sur les dossiers et fichiers, TP4</a></li>
+        <li><a href="www/systeme_exploitation/seance5_gestion_bureau.html">Séance 5 (1 h) : gestion du Bureau et TP5</a></li>
+        <li><a href="www/systeme_exploitation/seance6_evaluation.html">Séance 6 (1 h) : évaluation</a></li>
+      </ul></details>
+      <details class="chapter"><summary>Chapitre 2 : Traitement de texte (Word 2016)</summary><ul>
+        <li><a href="www/chapitre3/fenetre.html">La fenêtre de l’application</a></li>
+        <li><a href="www/chapitre3/mise_en_forme.html">Mise en forme des textes et des paragraphes</a></li>
+        <li><a href="www/chapitre3/tableau.html">Insertion des tableaux</a></li>
+        <li><a href="www/chapitre3/les_formes.html">Formes, images, WordArt et SmartArt</a></li>
+        <li><a href="www/chapitre3/mise_en_page.html">Lettrine, puces, numéros, symboles et équations</a></li>
+        <li><a href="www/chapitre3/mise_en_page2.html">Mise en page, arrière-plan, en-tête et pied de page</a></li>
+        <li><a href="www/chapitre3/table_des_matieres.html">Table des matières</a></li>
+        <li><a href="www/chapitre3/evaluation.html">Évaluations Word</a></li>
+      </ul></details>
+      <details class="chapter"><summary>Chapitre 3 : Tableur (Excel 2016)</summary><ul>
+        <li><a href="www/chapitre4/definitions.html">Définitions</a></li>
+        <li><a href="www/chapitre4/gestion_feuil.html">Gestion d’une feuille de calcul</a></li>
+        <li><a href="www/chapitre4/gestion_lignes.html">Gestion des lignes et des colonnes</a></li>
+        <li><a href="www/chapitre4/format_cellule.html">Mise en forme des cellules</a></li>
+        <li><a href="www/chapitre4/formules.html">Formules et références</a></li>
+        <li><a href="www/chapitre4/fonction.html">Les fonctions</a></li>
+        <li><a href="www/chapitre4/graphe.html">Représentations graphiques des données</a></li>
+        <li><a href="www/chapitre4/evaluations.html">Évaluations Excel</a></li>
+      </ul></details>
     </div>
-  </main>
+  </details>
+</div>
+<div class="col">
+  <details class="module m3">
+    <summary><div><h2>Module 3 : Algorithmique et programmation</h2><small>Des algorithmes à Python</small></div></summary>
+    <ul class="body">
+      <li><a href="www/chapitre2/algorithme.html">Qu’est-ce qu’un algorithme ?</a></li>
+      <li><a href="www/chapitre2/donnees.html">Notions de données</a></li>
+      <li><a href="www/chapitre2/structure.html">Structure d’un algorithme</a></li>
+      <li><a href="www/chapitre2/instructionsdebase.html">Les instructions de base</a></li>
+      <li><a href="www/chapitre2/instructionscontrole.html">Structures de contrôle de base</a></li>
+      <li><a href="www/chapitre2/ide.html">Python : mots-clés et environnements de développement</a></li>
+      <li><a href="www/chapitre2/evaluations.html">Évaluations d’algorithmique</a></li>
+    </ul>
+  </details>
+  <details class="module m4">
+    <summary><div><h2>Module 4 : Réseaux informatiques</h2><small>Bientôt disponible</small></div></summary>
+    <p class="body">Les leçons de ce module sont en préparation.</p>
+  </details>
+</div>
+<p id="none" hidden>Aucune leçon trouvée. Essayez un autre mot.</p>
+</main>
 
-  <footer class="site-footer">
-    <p><strong>MOHAMED ELYAGAGOUBI</strong> • Lycée bnou alyassamine • Taza</p>
-    <p>Contact : <a href="mailto:mohamedelyaagoubi2013@gmail.com">mohamedelyaagoubi2013@gmail.com</a></p>
-  </footer>
+<footer>
+  <div class="wrap">
+    <strong>Mohamed Elyagagoubi</strong><br>
+    Lycée Ibn Al-Yassamine, Taza<br>
+    <a href="mailto:mohamedelyaagoubi2013@gmail.com">mohamedelyaagoubi2013@gmail.com</a>
+  </div>
+</footer>
 
-  <script>
-    document.querySelectorAll(".module-header").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var card = button.closest(".module-card");
-        var isOpen = card.classList.toggle("open");
-        button.setAttribute("aria-expanded", String(isOpen));
-        var icon = button.querySelector(".toggle-icon");
-        if (icon) icon.textContent = isOpen ? "−" : "+";
-      });
-    });
+<script>
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const q = document.getElementById('q'), all = document.getElementById('all');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'");
+let saved = null;
 
-    document.querySelectorAll(".chapter-btn").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var block = button.closest(".chapter-block");
-        var isOpen = block.classList.toggle("open");
-        button.setAttribute("aria-expanded", String(isOpen));
-        var icon = button.querySelector(".chapter-icon");
-        if (icon) icon.textContent = isOpen ? "−" : "+";
-      });
-    });
+q.addEventListener('input', () => {
+  const t = norm(q.value.trim());
+  if (t && !saved) saved = new Map($$('details').map(d => [d, d.open]));
+  $$('main li').forEach(li => {
+    const chapter = li.closest('.chapter'), mod = li.closest('.module');
+    const context = (chapter ? chapter.querySelector('summary').textContent : '') + mod.querySelector('summary').textContent;
+    li.hidden = !!t && !norm(li.textContent + context).includes(t);
+  });
+  $$('.chapter, .module').forEach(d => {
+    d.hidden = !!t && !$$('li', d).some(li => !li.hidden);
+    if (t) d.open = true;
+  });
+  if (!t && saved) { saved.forEach((open, d) => d.open = open); saved = null; }
+  document.getElementById('none').hidden = !t || $$('.module').some(d => !d.hidden);
+});
 
-    var links = document.querySelectorAll("#menu-accordeon a[href]");
-    var currentFile = window.location.pathname.split("/").pop();
-
-    function setActiveLink(link) {
-      links.forEach(function (item) {
-        item.classList.remove("active-link");
-        if (item.parentElement) {
-          item.parentElement.classList.remove("active-item");
-        }
-      });
-      if (!link) return;
-      link.classList.add("active-link");
-      if (link.parentElement) {
-        link.parentElement.classList.add("active-item");
-      }
-      var chapter = link.closest(".chapter-block");
-      if (chapter) {
-        chapter.classList.add("open");
-        var chBtn = chapter.querySelector(".chapter-btn");
-        var chIcon = chapter.querySelector(".chapter-icon");
-        if (chBtn) chBtn.setAttribute("aria-expanded", "true");
-        if (chIcon) chIcon.textContent = "−";
-      }
-      var moduleCard = link.closest(".module-card");
-      if (moduleCard) {
-        moduleCard.classList.add("open");
-        var modBtn = moduleCard.querySelector(".module-header");
-        var modIcon = moduleCard.querySelector(".toggle-icon");
-        if (modBtn) modBtn.setAttribute("aria-expanded", "true");
-        if (modIcon) modIcon.textContent = "−";
-      }
-    }
-
-    links.forEach(function (link) {
-      var hrefName = link.getAttribute("href").split("/").pop();
-      if (currentFile && hrefName === currentFile && currentFile !== "index.html") {
-        setActiveLink(link);
-      }
-      link.addEventListener("click", function () {
-        setActiveLink(link);
-      });
-    });
-  </script>
+all.addEventListener('click', () => {
+  const open = all.textContent === 'Tout ouvrir';
+  $$('details').forEach(d => d.open = open);
+  all.textContent = open ? 'Tout fermer' : 'Tout ouvrir';
+});
+</script>
 </body>
 </html>
